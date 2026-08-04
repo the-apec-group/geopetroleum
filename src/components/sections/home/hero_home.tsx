@@ -203,17 +203,22 @@ const Hero_Home: React.FC = () => {
             <div className="absolute -bottom-px -left-px w-5 h-5 bg-primary" />
             <div className="absolute -bottom-px -right-px w-5 h-5 bg-primary" />
 
-            {/* GIF */}
-            <div className="relative overflow-hidden h-80 lg:h-80 2xl:h-[420px] bg-[#f9f9f7]">
-              <motion.img
-                src="/images/home/GeoOneStopShop.gif"
-                alt="Geo Petroleum one-stop-shop animation"
+            {/* Video */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1, delay: 0.5 }}
+              className="relative overflow-hidden h-80 lg:h-80 2xl:h-[420px] bg-white"
+            >
+              <video
+                src="/images/home/GeoOneStopShop.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
                 className="w-full h-full object-contain"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 0.5 }}
               />
-            </div>
+            </motion.div>
 
             {/* Panel footer bar */}
             <div className="px-4 py-3 flex items-center justify-between bg-white border-t border-[#ebebeb]">
