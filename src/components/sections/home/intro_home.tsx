@@ -178,10 +178,11 @@ const Intro_Home: React.FC = () => {
 
             <div className="overflow-hidden">
               <Image
-                src="/images/home/intro_home.jpg"
+                src="/images/home/intro_home.webp"
                 alt="Geo Petroleum Operations"
                 width={600}
                 height={420}
+                sizes="(max-width: 1024px) 100vw, 600px"
                 className="w-full h-80 lg:h-[400px] object-cover hover:scale-[1.02] transition-transform duration-700"
               />
             </div>
