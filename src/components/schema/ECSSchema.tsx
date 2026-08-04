@@ -14,7 +14,7 @@ export default function ECSSchema() {
         email: "info@geopetroleum.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.geopetroleum.com/logos/components/Geo-Petroleum.webp",
+          url: "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp",
         },
         description:
           "Environmental compliance solutions for petroleum sites in Houston, TX — including inspections, testing, permitting, and spill prevention. Trusted by fuel retailers and industrial clients across Texas.",

@@ -14,7 +14,7 @@ export default function ERASchema() {
         email: "info@geopetroleum.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.geopetroleum.com/logos/components/Geo-Petroleum.webp",
+          url: "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp",
         },
         description:
           "Environmental risk assessment services for petroleum and industrial sites in Houston, TX. Soil testing, tank evaluation, and compliance reporting to prevent contamination and ensure safety.",

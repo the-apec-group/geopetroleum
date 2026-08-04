@@ -14,7 +14,7 @@ export default function ServicesSchema() {
         email: "info@geopetroleum.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.geopetroleum.com/logos/components/Geo-Petroleum.webp",
+          url: "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp",
         },
         description:
           "Geo Petroleum provides complete environmental operations and petroleum services including consulting, compliance management, canopy imaging, and fuel tank manufacturing. Based in Houston, TX, serving Texas and the Southeast.",

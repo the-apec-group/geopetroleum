@@ -25,7 +25,7 @@ export default function CareersSchema() {
         url: "https://www.geopetroleum.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.geopetroleum.com/logos/components/Geo-Petroleum.webp",
+          url: "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp",
         },
       },
     ],

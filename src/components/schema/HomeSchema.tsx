@@ -20,7 +20,7 @@ export default function HomeSchema() {
         url: "https://www.geopetroleum.com",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.geopetroleum.com/logos/components/Geo-Petroleum.webp",
+          url: "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp",
         },
         sameAs: [
           "https://www.linkedin.com/company/geopetroleum",
@@ -38,7 +38,7 @@ export default function HomeSchema() {
           "Houston-based petroleum and environmental company offering risk assessment, compliance, canopy imaging, and fuel tank manufacturing across Texas and the Southeast.",
         logo: {
           "@type": "ImageObject",
-          url: "https://www.geopetroleum.com/logos/components/Geo-Petroleum.webp",
+          url: "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp",
         },
         address: {
           "@type": "PostalAddress",
