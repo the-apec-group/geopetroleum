@@ -1,4 +1,4 @@
-"use client";
+
 import SchemaMarkup from "./SchemaMarkup";
 
 export default function CISSchema() {
