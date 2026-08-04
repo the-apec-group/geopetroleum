@@ -73,6 +73,7 @@ export default function MainContactForm() {
       {FIELDS.map(({ name, label, type, required }) => (
         <div key={name} className="relative">
           <label
+            htmlFor={name}
             className={`absolute left-4 transition-all duration-200 pointer-events-none
               ${focused === name || formData[name]
                 ? "top-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary"
@@ -84,6 +85,7 @@ export default function MainContactForm() {
             {required && " *"}
           </label>
           <input
+            id={name}
             type={type}
             name={name}
             value={formData[name]}
@@ -105,6 +107,7 @@ export default function MainContactForm() {
       {/* Message */}
       <div className="relative">
         <label
+          htmlFor="message"
           className={`absolute left-4 transition-all duration-200 pointer-events-none
             ${focused === "message" || formData.message
               ? "top-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary"
@@ -115,6 +118,7 @@ export default function MainContactForm() {
           Message *
         </label>
         <textarea
+          id="message"
           name="message"
           value={formData.message}
           onChange={handleChange}
@@ -165,6 +169,8 @@ export default function MainContactForm() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             className="flex items-center gap-3 p-4 bg-primary/10 border border-primary/30"
+            role="alert"
+            aria-live="polite"
           >
             <CheckCircle className="w-4 h-4 text-primary shrink-0" />
             <p
@@ -181,6 +187,8 @@ export default function MainContactForm() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             className="flex items-center gap-3 p-4 bg-red-50 border border-red-200"
+            role="alert"
+            aria-live="polite"
           >
             <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
             <p

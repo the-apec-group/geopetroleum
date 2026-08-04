@@ -43,6 +43,18 @@ const Header: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY, isLargeScreen]);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isOpen) {
+        setIsOpen(false);
+      }
+    };
+    if (isOpen) {
+      document.addEventListener("keydown", handleKeyDown);
+    }
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
+
   const isActive = (path: string) => {
     if (path === "/") return pathname === "/";
     return pathname === path || pathname.startsWith(path + "/");
@@ -108,6 +120,16 @@ const Header: React.FC = () => {
                 >
                   <Link
                     href={path}
+                    aria-expanded={showDropdown}
+                    aria-controls="desktop-services-menu"
+                    onKeyDown={(e) => {
+                      if (e.key === " " || e.key === "Enter") {
+                        e.preventDefault();
+                        setShowDropdown(!showDropdown);
+                      } else if (e.key === "Escape") {
+                        setShowDropdown(false);
+                      }
+                    }}
                     className={`relative flex items-center gap-1 h-full px-4 text-[13px] font-bold tracking-[0.12em] uppercase transition-colors duration-200
                       ${isActive(path) ? "text-primary" : "text-[#2c2c2c] hover:text-primary"}`}
                     style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -132,6 +154,7 @@ const Header: React.FC = () => {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 6 }}
                         transition={{ duration: 0.18 }}
+                        id="desktop-services-menu"
                         className="absolute top-full left-0 z-50 min-w-[280px] bg-white border border-[#e8e8e8] shadow-[0_8px_32px_rgba(0,0,0,0.1)]"
                       >
                         {/* Green top accent */}
@@ -201,6 +224,8 @@ const Header: React.FC = () => {
             className="lg:hidden flex items-center justify-center w-9 h-9 border border-[#d0d0d0] text-[#2c2c2c] hover:border-primary hover:text-primary transition-colors duration-200"
             onClick={() => setIsOpen((p) => !p)}
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             {isOpen ? (
               <X className="w-4 h-4" />
@@ -247,11 +272,13 @@ const Header: React.FC = () => {
                 }}
               />
 
-              <nav className="relative flex flex-col">
+              <nav id="mobile-menu" className="relative flex flex-col">
                 {NAV_LINKS.map(({ label, path }) =>
                   label === "SERVICES" ? (
                     <div key={path} className="border-b border-[#f0f0f0]">
                       <button
+                        aria-expanded={mobileServicesOpen}
+                        aria-controls="mobile-services-dropdown"
                         onClick={() => setMobileServicesOpen((p) => !p)}
                         className={`flex justify-between items-center w-full px-6 py-4 text-[13px] font-bold tracking-[0.14em] uppercase transition-colors duration-150
                           ${isActive(path) ? "text-primary border-l-[3px] border-primary bg-[#f9f9f7]" : "text-[#2c2c2c] border-l-[3px] border-transparent hover:text-primary hover:bg-[#f9f9f7]"}`}
@@ -268,6 +295,7 @@ const Header: React.FC = () => {
                       <AnimatePresence>
                         {mobileServicesOpen && (
                           <motion.div
+                            id="mobile-services-dropdown"
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
