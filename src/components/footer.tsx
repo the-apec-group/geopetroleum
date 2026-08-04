@@ -232,12 +232,19 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-5 flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
-          <span
-            className="text-[11px] text-[#555] tracking-wide"
-            style={{ fontFamily: "var(--font-body), sans-serif" }}
-          >
-            © {new Date().getFullYear()} Geo Petroleum. All rights reserved.
-          </span>
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6">
+            <span
+              className="text-[11px] text-[#555] tracking-wide"
+              style={{ fontFamily: "var(--font-body), sans-serif" }}
+            >
+              © {new Date().getFullYear()} Geo Petroleum. All rights reserved.
+            </span>
+            <div className="flex items-center gap-4 text-[11px] text-[#888]" style={{ fontFamily: "var(--font-body), sans-serif" }}>
+              <Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+              <span>|</span>
+              <Link href="/terms-of-use" className="hover:text-primary transition-colors">Terms of Use</Link>
+            </div>
+          </div>
           <div className="flex items-center gap-3">
             <div className="h-px w-6 bg-[#333]" />
             <span
