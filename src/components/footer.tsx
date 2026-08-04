@@ -1,11 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { SocialIcon } from "react-social-icons";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin } from "lucide-react";
-import { NAV_LINKS, SERVICE_LINKS, SOCIALS } from "@/components/constants";
+import { Phone, Mail, MapPin, Facebook, Linkedin, Instagram, Twitter } from "lucide-react";
+import { NAV_LINKS, SERVICE_LINKS } from "@/components/constants";
 
 const SectionLabel = ({ text }: { text: string }) => (
   <div className="flex items-center justify-center lg:justify-start gap-3 mb-4">
@@ -95,16 +94,18 @@ const Footer: React.FC = () => {
             </div>
 
             <div className="flex gap-2">
-              {SOCIALS.map((url, i) => (
-                <SocialIcon
-                  key={i}
-                  url={url}
-                  target="_blank"
-                  style={{ height: 32, width: 32, borderRadius: 0 }}
-                  bgColor="var(--color-primary)"
-                  className="hover:opacity-80 transition-opacity duration-200"
-                />
-              ))}
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
+                <Facebook size={18} />
+              </a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
+                <Linkedin size={18} />
+              </a>
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
+                <Instagram size={18} />
+              </a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
+                <Twitter size={18} />
+              </a>
             </div>
           </motion.div>
 

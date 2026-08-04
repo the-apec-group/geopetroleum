@@ -2,13 +2,13 @@ import Footer from "@/components/footer";
 import Header from "@/components/header";
 import { Metadata } from "next";
 import CTASection from "@/components/cta";
-import Hero_CIS from "./sections/hero_CIS";
-import FAQ_CIS from "./sections/faq_CIS";
-import Intro_CIS from "./sections/intro_CIS";
-import Choose_CIS from "./sections/choose_CIS";
-import Services_CIS from "./sections/services_CIS";
+import Hero_CIS from "@/components/sections/services/canopy-imaging-solutions/hero_CIS";
+import FAQ_CIS from "@/components/sections/services/canopy-imaging-solutions/faq_CIS";
+import Intro_CIS from "@/components/sections/services/canopy-imaging-solutions/intro_CIS";
+import Choose_CIS from "@/components/sections/services/canopy-imaging-solutions/choose_CIS";
+import Services_CIS from "@/components/sections/services/canopy-imaging-solutions/services_CIS";
 import CISSchema from "@/components/schema/CISSchema";
-import Testimonial_CIS from "./sections/testimonials_CIS";
+import Testimonial_CIS from "@/components/sections/services/canopy-imaging-solutions/testimonials_CIS";
 
 export const metadata: Metadata = {
   title: "Fuel Station Canopy Design & Branding | Geo Petroleum",

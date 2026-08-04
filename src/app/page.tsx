@@ -1,16 +1,16 @@
 import Header from "@/components/header";
 import type { Metadata } from "next";
 import Footer from "@/components/footer";
-import Hero_Home from "./home/hero_home";
-import Intro_Home from "./home/intro_home";
+import Hero_Home from "@/components/sections/home/hero_home";
+import Intro_Home from "@/components/sections/home/intro_home";
 import CTASection from "@/components/cta";
-import MissionAssocs_Home from "./home/missionAssocs_home";
+import MissionAssocs_Home from "@/components/sections/home/missionAssocs_home";
 import HomeSchema from "@/components/schema/HomeSchema";
-import Expertise_Home from "./home/expertise_home";
-import Core_Home from "./home/core_home";
-import Testimonial_Home from "./home/testimonials_home";
-import Industries_Home from "./home/industries_home";
-import FAQ_Home from "./home/faq_home";
+import Expertise_Home from "@/components/sections/home/expertise_home";
+import Core_Home from "@/components/sections/home/core_home";
+import Testimonial_Home from "@/components/sections/home/testimonials_home";
+import Industries_Home from "@/components/sections/home/industries_home";
+import FAQ_Home from "@/components/sections/home/faq_home";
 
 export const metadata: Metadata = {
   title: "Petroleum Company in Houston | Fuel & Environmental Experts",

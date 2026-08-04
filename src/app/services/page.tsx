@@ -1,13 +1,13 @@
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import { Metadata } from "next";
-import Hero_Services from "./sections/hero_services";
-import Intro_Services from "./sections/intro_services";
-import ExpertiseSection from "../home/expertise_home";
-import Services_Services from "./sections/services_services";
-import Testimonial_Services from "./sections/testimonials_services";
+import Hero_Services from "@/components/sections/services/main/hero_services";
+import Intro_Services from "@/components/sections/services/main/intro_services";
+import ExpertiseSection from "@/components/sections/home/expertise_home";
+import Services_Services from "@/components/sections/services/main/services_services";
+import Testimonial_Services from "@/components/sections/services/main/testimonials_services";
 import CTASection from "@/components/cta";
-import FAQ_Services from "./sections/faq_services";
+import FAQ_Services from "@/components/sections/services/main/faq_services";
 import ServicesSchema from "@/components/schema/ServicesSchema";
 
 export const metadata: Metadata = {

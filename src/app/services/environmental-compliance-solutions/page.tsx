@@ -3,12 +3,12 @@ import Header from "@/components/header";
 import { Metadata } from "next";
 import CTASection from "@/components/cta";
 import ECSSchema from "@/components/schema/ECSSchema";
-import Hero_ECS from "./sections/hero_ECS";
-import Intro_ECS from "./sections/intro_ECS";
-import Choose_ECS from "./sections/choose_ECS";
-import Services_ECS from "./sections/services_ECS";
-import Testimonial_ECS from "./sections/testimonials_ECS";
-import FAQ_ECS from "./sections/faq_ECS";
+import Hero_ECS from "@/components/sections/services/environmental-compliance-solutions/hero_ECS";
+import Intro_ECS from "@/components/sections/services/environmental-compliance-solutions/intro_ECS";
+import Choose_ECS from "@/components/sections/services/environmental-compliance-solutions/choose_ECS";
+import Services_ECS from "@/components/sections/services/environmental-compliance-solutions/services_ECS";
+import Testimonial_ECS from "@/components/sections/services/environmental-compliance-solutions/testimonials_ECS";
+import FAQ_ECS from "@/components/sections/services/environmental-compliance-solutions/faq_ECS";
 
 export const metadata: Metadata = {
   title: "Environmental Compliance Solutions | Houston Experts",
