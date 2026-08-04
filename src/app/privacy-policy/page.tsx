@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
           <p><strong>Last Updated:</strong> July 2026</p>
           
           <h2 className="text-xl font-bold text-[#222] mt-8 mb-4 uppercase tracking-wider" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>1. Information We Collect</h2>
-          <p>Geo Petroleum ("we", "our", "us") collects information that you provide directly to us, such as when you fill out a contact form, submit a job application, or communicate with us. This may include your name, email address, phone number, company information, and resume details.</p>
+          <p>Geo Petroleum (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;) collects information that you provide directly to us, such as when you fill out a contact form, submit a job application, or communicate with us. This may include your name, email address, phone number, company information, and resume details.</p>
           
           <h2 className="text-xl font-bold text-[#222] mt-8 mb-4 uppercase tracking-wider" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>2. How We Use Information</h2>
           <p>We use the collected information to respond to inquiries, process job applications, provide requested services, and improve our website experience. We do not sell or share your personal data with third-party marketers.</p>

@@ -74,7 +74,7 @@ export default function CookieConsent() {
                   className="text-sm text-[#555] leading-relaxed" 
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
                 >
-                  We use cookies and third-party analytics to improve your experience on our website. By clicking "Accept All", you consent to the use of these tracking technologies as outlined in our <Link href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>.
+                  We use cookies and third-party analytics to improve your experience on our website. By clicking &quot;Accept All&quot;, you consent to the use of these tracking technologies as outlined in our <Link href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>.
                 </p>
               </div>
               <div className="flex items-center gap-4 shrink-0 w-full md:w-auto">

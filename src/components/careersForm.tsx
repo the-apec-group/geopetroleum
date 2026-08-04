@@ -73,8 +73,9 @@ export default function CareersForm() {
       setFormData({ name: "", email: "", phone: "", department: "", message: "" });
       setFile(null);
       (e.target as HTMLFormElement).reset();
-    } catch (err: any) {
-      setError(err.message || "Something went wrong. Please try again later.");
+    } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : "Something went wrong. Please try again later.";
+      setError(errorMessage);
     } finally {
       setLoading(false);
     }
