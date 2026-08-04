@@ -5,12 +5,9 @@ import type { NextRequest } from "next/server";
 const goneUrls = [
   "/missing-page",
   "/sample-page",
-  "/home",
   "/hello-world",
   "/category/uncategorized",
   "/feed",
-  "/environmental-risk-assessment",
-  "/blog",
 ];
 
 const goneHtml = `<!DOCTYPE html>
@@ -105,7 +102,19 @@ const goneHtml = `<!DOCTYPE html>
 </html>`;
 
 export function middleware(request: NextRequest) {
-  if (goneUrls.includes(request.nextUrl.pathname)) {
+  const { pathname } = request.nextUrl;
+
+  if (pathname === "/environmental-risk-assessment") {
+    return NextResponse.redirect(new URL("/services/environmental-risk-assessment", request.url), 301);
+  }
+  if (pathname === "/blog") {
+    return NextResponse.redirect(new URL("/blogs", request.url), 301);
+  }
+  if (pathname === "/home") {
+    return NextResponse.redirect(new URL("/", request.url), 301);
+  }
+
+  if (goneUrls.includes(pathname)) {
     return new NextResponse(goneHtml, {
       status: 410,
       headers: { "Content-Type": "text/html" },
