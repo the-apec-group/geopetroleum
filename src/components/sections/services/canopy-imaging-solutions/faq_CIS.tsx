@@ -4,11 +4,11 @@ import FAQ from "@/components/faq";
 import { motion } from "framer-motion";
 
 const faqs = [
-  { question: "Do you handle both design and installation?", answer: "Yes — our in-house team handles every step, from concept and custom canopy design to fabrication and on-site installation." },
-  { question: "Can you refurbish or update an existing canopy?", answer: "Absolutely. We can rebrand, modernize, or retrofit your current canopy with new fascia, framing, or lighting systems." },
-  { question: "Where do you offer canopy imaging services?", answer: "We proudly serve Houston, TX, and surrounding regions across Texas and the Southeast." },
-  { question: "Are your materials weather- and UV-resistant?", answer: "Yes — all materials are engineered to withstand Texas sun, wind, and storms while retaining their vibrant colors." },
-  { question: "Can you integrate lighting or digital signage?", answer: "Yes — we specialize in LED canopy lighting, energy-efficient systems, and digital display integration that attract more customers." },
+  { question: "Do you handle both design and installation?", answer: "Yes, Geo Petroleum handles both design and installation. Our in-house team manages every step, from concept and custom canopy design to fabrication and on-site installation." },
+  { question: "Can you refurbish or update an existing canopy?", answer: "Absolutely. Geo Petroleum can refurbish, rebrand, modernize, or retrofit your current canopy with new fascia, framing, or lighting systems." },
+  { question: "Where do you offer canopy imaging services?", answer: "We proudly serve Houston, TX, and surrounding regions across Texas and the Southeast with our canopy imaging services." },
+  { question: "Are your materials weather- and UV-resistant?", answer: "Yes — all materials used by Geo Petroleum are engineered to withstand Texas sun, wind, and storms while retaining their vibrant colors over time." },
+  { question: "Can you integrate lighting or digital signage?", answer: "Yes — we specialize in LED canopy lighting, energy-efficient systems, and digital display integration that attract more customers to your station." },
 ];
 
 const FAQ_CIS = () => {

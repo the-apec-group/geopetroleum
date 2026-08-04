@@ -6,15 +6,15 @@ import { motion } from "framer-motion";
 const faqs = [
   {
     question: "Who do you serve with your environmental compliance services?",
-    answer: "We serve fuel retailers, distributors, fleet operators, and industrial clients throughout Houston and the Southeast.",
+    answer: "Geo Petroleum provides environmental compliance services to fuel retailers, distributors, fleet operators, and industrial clients throughout Houston and the Southeast.",
   },
   {
     question: "Can you handle all compliance paperwork and permitting?",
-    answer: "Yes — our experts manage all reports, permits, and documentation so your site remains 100% compliant and inspection-ready.",
+    answer: "Yes, our experts at Geo Petroleum manage all compliance paperwork, reports, permits, and documentation so your site remains 100% compliant and inspection-ready.",
   },
   {
     question: "Do you provide spill prevention and response?",
-    answer: "Absolutely. We develop spill prevention systems, emergency response plans, and cleanup strategies to minimize downtime and environmental risk.",
+    answer: "Absolutely. We develop comprehensive spill prevention systems, emergency response plans, and cleanup strategies to minimize downtime and environmental risk.",
   },
   {
     question: "Are your services specific to Texas regulations?",
@@ -22,11 +22,11 @@ const faqs = [
   },
   {
     question: "Do you test both underground and aboveground tanks?",
-    answer: "Yes — our certified technicians perform UST and AST testing, including leak detection and tank integrity evaluations.",
+    answer: "Yes — Geo Petroleum's certified technicians perform both UST (underground) and AST (aboveground) testing, including leak detection and tank integrity evaluations.",
   },
   {
     question: "What makes Geo Petroleum different from other environmental companies in Houston, TX?",
-    answer: "Unlike most environmental companies in Houston, TX, we provide end-to-end compliance support — from tank testing to remediation — under one roof.",
+    answer: "Unlike most environmental companies in Houston, TX, Geo Petroleum provides end-to-end compliance support — from tank testing to full remediation — under one roof.",
   },
 ];
 

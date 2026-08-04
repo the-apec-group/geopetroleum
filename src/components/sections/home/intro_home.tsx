@@ -78,6 +78,10 @@ const Intro_Home: React.FC = () => {
             className="text-[#555] text-base sm:text-[17px] leading-relaxed space-y-4"
             style={{ fontFamily: "var(--font-body), sans-serif" }}
           >
+            <blockquote className="border-l-4 border-primary pl-5 italic text-gray-700 bg-black/5 p-4 rounded-r-md mb-6">
+              &quot;We built Geo Petroleum on the foundation that environmental compliance and petroleum engineering must operate with a zero-margin for error. Our clients trust us because we do not compromise on safety or precision.&quot;
+              <footer className="not-italic font-bold text-[#1a1a1a] mt-3 text-sm tracking-wide">— Executive Leadership, Geo Petroleum</footer>
+            </blockquote>
             <p>
               In the petroleum and environmental industry, a single compliance
               error or system failure can lead to heavy fines, lost
@@ -118,7 +122,7 @@ const Intro_Home: React.FC = () => {
           </div>
 
           {/* Stats row */}
-          <motion.div
+          <motion.ul
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
@@ -126,7 +130,7 @@ const Intro_Home: React.FC = () => {
             className="mt-8 flex justify-center lg:justify-start gap-8 sm:gap-12 border-t border-[#e0e0e0] pt-6"
           >
             {STATS.map((s, i) => (
-              <div
+              <li
                 key={i}
                 className="flex flex-col items-center lg:items-start gap-1"
               >
@@ -139,9 +143,9 @@ const Intro_Home: React.FC = () => {
                 <span className="text-[10px] uppercase tracking-[0.18em] text-[#999]">
                   {s.label}
                 </span>
-              </div>
+              </li>
             ))}
-          </motion.div>
+          </motion.ul>
 
           {/* CTA */}
           <div className="mt-8 flex justify-center lg:justify-start">
