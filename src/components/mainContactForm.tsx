@@ -66,6 +66,9 @@ export default function MainContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Honeypot for spam protection */}
+      <input type="text" name="_gotcha" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+
       {/* Input fields */}
       {FIELDS.map(({ name, label, type, required }) => (
         <div key={name} className="relative">

@@ -57,17 +57,24 @@ export default function CareersForm() {
       Object.entries(formData).forEach(([key, value]) => data.append(key, value));
       if (file) data.append("resume", file);
 
-      await fetch("https://formspree.io/f/xeopjgpz?ajax=true", {
+      const response = await fetch("https://formspree.io/f/xeopjgpz?ajax=true", {
         method: "POST",
         body: data,
       });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(
+          errorData.error || `Server returned status ${response.status}`
+        );
+      }
 
       setSubmitted(true);
       setFormData({ name: "", email: "", phone: "", department: "", message: "" });
       setFile(null);
       (e.target as HTMLFormElement).reset();
-    } catch {
-      setError("Something went wrong. Please try again later.");
+    } catch (err: any) {
+      setError(err.message || "Something went wrong. Please try again later.");
     } finally {
       setLoading(false);
     }
@@ -101,6 +108,8 @@ export default function CareersForm() {
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Honeypot for spam protection */}
+          <input type="text" name="_gotcha" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
 
           {/* Input fields */}
           {FIELDS.map(({ name, label, type, required }) => (
