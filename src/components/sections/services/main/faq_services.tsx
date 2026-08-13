@@ -5,30 +5,29 @@ import { motion } from "framer-motion";
 
 const faqs = [
   {
-    question: "What are environmental operations?",
+    question: "What is involved in a Phase I Environmental Site Assessment (ESA)?",
     answer:
-      "Environmental operations include compliance management, site inspection, and risk mitigation to ensure your facility meets all state and federal environmental regulations.",
+      "A Phase I ESA identifies recognized environmental conditions (RECs) at a commercial property. We conduct historical research, site inspections, and regulatory record reviews to protect buyers from liability under the EPA's All Appropriate Inquiries (AAI) rule.",
   },
   {
-    question: "Do you provide environmental consulting in Houston?",
+    question: "How often do fuel retailers need to conduct Stage I and Stage II Vapor Recovery testing in Texas?",
     answer:
-      "Yes — our Houston-based experts offer environmental consulting services, including testing, permitting, and ongoing compliance support.",
+      "TCEQ regulations mandate that Stage I vapor recovery systems undergo pressure decay testing annually. While Stage II decommissioning is widespread, any active systems must pass rigorous functionality testing to prevent VOC emissions.",
   },
   {
-    question:
-      "What makes Geo Petroleum different from other environmental companies in Houston, TX?",
+    question: "What are the compliance requirements for Underground Storage Tanks (USTs)?",
     answer:
-      "We combine 35+ years of experience with full-scope capabilities — petroleum infrastructure, environmental compliance, canopy design, and fuel tank fabrication — all handled in-house.",
+      "UST operators must perform monthly walkthrough inspections, annual ATG system validations, and 3-year hydrostatic testing of spill buckets and containment sumps to remain compliant with state and federal EPA guidelines.",
   },
   {
-    question: "Are your consultants licensed in Texas?",
+    question: "Does Geo Petroleum manufacture UL-listed Aboveground Storage Tanks (ASTs)?",
     answer:
-      "Yes — every environmental consultant in Texas on our team is fully certified and trained to meet state and federal regulatory requirements.",
+      "Yes, through our dedicated manufacturing division, we engineer and fabricate custom ASTs that strictly adhere to UL 142, UL 2085, and API standards, ensuring maximum fire resistance and secondary containment.",
   },
   {
-    question: "Do you work with both small and large operations?",
+    question: "Why should a gas station upgrade to flush-mount LED canopy lighting?",
     answer:
-      "Absolutely. We support independent gas stations, multi-site retailers, and industrial operators across Texas and the Southeast.",
+      "Upgrading to high-efficiency LED flush mounts reduces energy consumption by up to 60%, drastically lowers maintenance costs by eliminating bug-catchers, and provides a brighter, safer forecourt that attracts more nighttime traffic.",
   },
 ];
 

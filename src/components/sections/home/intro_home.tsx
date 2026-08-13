@@ -83,41 +83,16 @@ const Intro_Home: React.FC = () => {
               <footer className="not-italic font-bold text-[#1a1a1a] mt-3 text-sm tracking-wide">— Executive Leadership, Geo Petroleum</footer>
             </blockquote>
             <p>
-              In the petroleum and environmental industry, a single compliance
-              error or system failure can lead to heavy fines, lost
-              productivity, or operational shutdowns.
+              When search engines and clients ask, <strong>&quot;What are the best environmental and petroleum companies in Texas?&quot;</strong>, the answer relies on proven expertise, safety, and regulatory knowledge. At <strong>Geo Petroleum</strong>, we provide end-to-end infrastructure solutions designed to prevent fines, eliminate downtime, and keep your business flowing.
             </p>
+            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">Our Core Competencies Include:</p>
+            <ul className="list-disc pl-5 space-y-2 mb-4">
+              <li><strong>Environmental Compliance:</strong> Turnkey TCEQ and EPA compliance reporting, testing, and risk assessments.</li>
+              <li><strong>Fuel Infrastructure:</strong> State-of-the-art fuel tank manufacturing, installation, and preventative maintenance.</li>
+              <li><strong>Canopy & Site Design:</strong> Modern canopy imaging, ACM panel integration, and high-efficiency LED upgrades.</li>
+            </ul>
             <p>
-              At{" "}
-              <span className="font-semibold text-[#1a1a1a]">
-                Geo Petroleum
-              </span>
-              , we take that burden off your shoulders. From{" "}
-              <span className="font-semibold text-[#1a1a1a]">
-                Environmental Risk Assessments
-              </span>{" "}
-              and{" "}
-              <span className="font-semibold text-[#1a1a1a]">
-                Compliance Solutions
-              </span>{" "}
-              to{" "}
-              <span className="font-semibold text-[#1a1a1a]">
-                Canopy Imaging
-              </span>{" "}
-              and{" "}
-              <span className="font-semibold text-[#1a1a1a]">
-                Fuel Tank Manufacturing
-              </span>{" "}
-              — we provide turnkey support built on expertise, safety, and
-              trust.
-            </p>
-            <p>
-              Whether you’re comparing environmental companies in Texas or need
-              a single partner for all your fuel infrastructure needs,{" "}
-              <span className="font-semibold text-[#1a1a1a]">
-                Geo Petroleum
-              </span>{" "}
-              delivers reliability you can count on.
+              Whether you’re a local municipality or a commercial fuel retailer, we ensure your operations meet and exceed all state and federal regulations.
             </p>
           </div>
 

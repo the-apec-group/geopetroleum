@@ -121,12 +121,7 @@ const Hero_Home: React.FC = () => {
             className="mt-8 text-[#5a5a5a] text-base sm:text-lg leading-relaxed max-w-xl"
             style={{ fontFamily: "var(--font-body), sans-serif" }}
           >
-            Backed by over{" "}
-            <span className="text-[#1a1a1a] font-semibold">35 years</span> of
-            proven industry experience and a{" "}
-            <span className="text-[#1a1a1a] font-semibold">zero-incident</span>{" "}
-            safety record. Trusted by fuel retailers, industrial operators, and
-            municipalities across Texas and the Southeast.
+            Geo Petroleum provides comprehensive <strong>fuel system installations</strong>, <strong>TCEQ/EPA environmental compliance</strong>, and <strong>infrastructure maintenance</strong> in Houston, TX. Backed by over <span className="text-[#1a1a1a] font-semibold">35 years</span> of proven industry experience and a <span className="text-[#1a1a1a] font-semibold">zero-incident</span> safety record, we are the trusted partner for fuel retailers, industrial operators, and municipalities across the Southeast.
           </motion.p>
 
           {/* Stats */}
