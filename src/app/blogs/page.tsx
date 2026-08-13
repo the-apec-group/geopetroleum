@@ -7,6 +7,7 @@ import Hero_Blogs from "./sections/hero_blogs";
 import Intro_Blogs from "./sections/intro_blogs";
 import Topics_Blogs from "./sections/topics_blogs";
 import Audience_Blogs from "./sections/audience_blogs";
+import BlogGrid from "./sections/blog_grid";
 import BlogsSchema from "@/components/schema/BlogsSchema";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ const Blogs: React.FC = () => {
       <Hero_Blogs />
       <Intro_Blogs />
       <Topics_Blogs />
+      <BlogGrid />
       <Audience_Blogs />
       <CTASection />
       <FAQ_Blogs />
