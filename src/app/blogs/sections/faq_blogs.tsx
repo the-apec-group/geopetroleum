@@ -4,7 +4,7 @@ import FAQ from "@/components/faq";
 import { motion } from "framer-motion";
 
 const faqs = [
-  { question: "How often is the blog updated?", answer: "We publish new content weekly, featuring the latest trends, compliance insights, and operational best practices." },
+  { question: "How often is the blog updated?", answer: "We publish new content regularly, featuring the latest trends, compliance insights, and operational best practices." },
   { question: "Is the content relevant to my region?", answer: "Yes — we tailor articles for Houston, Texas, and the Southeast U.S., aligning with both local and national petroleum regulations." },
   { question: "Can I request topics or ask questions?", answer: "Absolutely! Email info@geopetroleum.com — your question or idea may become our next featured post." },
   { question: "Is this content beginner-friendly?", answer: "Yes — every article balances technical accuracy with simple explanations for easy understanding, no matter your experience level." },

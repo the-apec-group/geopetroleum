@@ -62,7 +62,6 @@ const Hero_Blogs: React.FC = () => {
           <div className="grid grid-cols-2 gap-3">
             {[
               { value: "35+", label: "Years of Expertise" },
-              { value: "Weekly", label: "New Content" },
               { value: "6+", label: "Topic Areas" },
               { value: "TX+", label: "Regional Focus" },
             ].map((s, i) => (
