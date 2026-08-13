@@ -4,11 +4,10 @@ import FAQ from "@/components/faq";
 import { motion } from "framer-motion";
 
 const faqs = [
-  { question: "Do I need petroleum industry experience?", answer: "Not always. We provide full training for many roles — especially in manufacturing, service, and site compliance." },
-  { question: "How fast is the hiring process?", answer: "We typically review and respond to applications within one week." },
-  { question: "Do you provide safety and compliance training?", answer: "Yes — every employee receives safety and environmental compliance training based on current industry standards." },
-  { question: "Where do you operate?", answer: "Our headquarters are in Houston, TX, with active projects throughout Texas and the Southeast U.S." },
-  { question: "What types of petroleum jobs are available?", answer: "We hire for positions in service, fabrication, field operations, logistics, and environmental management." },
+  { question: "Do I need prior petroleum industry experience?", answer: "Not always. While we actively hire experienced engineers and environmental consultants, we provide comprehensive on-the-job training for entry-level manufacturing, service, and site compliance roles." },
+  { question: "Do you provide safety and compliance training (e.g., OSHA, HAZWOPER)?", answer: "Yes — every field employee receives rigorous safety and environmental compliance training, including OSHA 40 and industry-specific certifications to ensure safe operations." },
+  { question: "Where are Geo Petroleum's active jobs and projects located?", answer: "Our corporate headquarters and primary manufacturing facilities are located in Houston, TX, with active field operations spanning across Texas and the Southeast U.S." },
+  { question: "What types of petroleum and environmental jobs are available?", answer: "We regularly hire for a wide range of positions, including environmental compliance specialists, UST/AST installation technicians, canopy fabricators, field operations managers, and logistics coordinators." },
 ];
 
 const FAQ_Careers = () => {

@@ -93,7 +93,7 @@ const MissionAssocs_Home = () => {
             To deliver fast, compliant, and high-quality petroleum and
             environmental services that keep your operations{" "}
             <span className="font-semibold text-[#1a1a1a]">
-              safe, efficient, and environmentally responsible
+              safe, efficient, and fully TCEQ-compliant
             </span>{" "}
             — because your time, investment, and reputation deserve the highest
             standard of care.

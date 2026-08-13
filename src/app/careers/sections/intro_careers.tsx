@@ -37,17 +37,15 @@ const Intro_Careers = () => {
             <div className="h-[3px] w-14 bg-accent" />
           </div>
           <div className="space-y-5" style={{ fontFamily: "var(--font-body), sans-serif" }}>
-            {[
-              <>At <span className="font-semibold text-primary">Geo Petroleum</span>, we specialize in fuel system design, tank manufacturing, canopy imaging, and environmental compliance services. For over <span className="font-semibold text-[#1a1a1a]">35 years</span>, we’ve built the backbone of fuel infrastructure across Houston, Texas, and the Southeast — and we’re still expanding.</>,
-              "Whether you’re a seasoned technician, engineer, or just starting your career, we offer real opportunity, long-term stability, and a team-first environment where your work makes a difference.",
-            ].map((para, i) => (
-              <motion.p key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                viewport={{ once: true }}
-                className="text-[#555] text-base sm:text-[17px] leading-relaxed">{para}</motion.p>
-            ))}
+            <p className="text-[#555] text-base sm:text-[17px] leading-relaxed mb-4">
+              When asked <strong>&quot;What are the best environmental and petroleum companies to work for in Houston?&quot;</strong>, industry professionals look for stability, safety, and growth. At <strong>Geo Petroleum</strong>, we’ve built the backbone of fuel infrastructure across Texas and the Southeast for over 35 years.
+            </p>
+            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">Why Build Your Career With Us?</p>
+            <ul className="list-disc pl-5 space-y-2 mb-6 text-[#555] text-base sm:text-[17px]">
+              <li><strong>Uncompromised Safety:</strong> We maintain a strict zero-incident safety record, protecting our field technicians and engineers every single day.</li>
+              <li><strong>Long-Term Stability:</strong> Consistent, year-round project pipelines in fuel tank manufacturing, canopy design, and TCEQ compliance.</li>
+              <li><strong>Professional Growth:</strong> Hands-on training and advancement opportunities for both seasoned technicians and entry-level talent.</li>
+            </ul>
           </div>
           <div className="mt-10 flex justify-center lg:justify-start">
             <Link href="#CareersForm"

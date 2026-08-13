@@ -8,22 +8,22 @@ const ITEMS = [
   {
     icon: CheckCircle,
     title: "Proven Experience",
-    desc: "Over 35 years serving top petroleum and construction companies across the U.S.",
+    desc: "Over 35 years of engineering and field expertise serving top Texas petroleum retailers.",
   },
   {
     icon: Shield,
     title: "Safety & Compliance First",
-    desc: "We lead with integrity, meeting environmental and safety regulations at every step.",
+    desc: "Zero-incident safety record, strictly enforcing OSHA, EPA, and TCEQ regulations.",
   },
   {
     icon: Wrench,
     title: "Full-Service Solutions",
-    desc: "From design to installation to maintenance — everything handled under one roof.",
+    desc: "Turnkey UST installations, environmental risk assessments, and compliance reporting.",
   },
   {
     icon: Clock,
-    title: "On-Time Delivery",
-    desc: "Our teams deliver with precision and speed, keeping your operations on schedule.",
+    title: "Rapid Deployment",
+    desc: "24/7 environmental spill response and fast-tracked site compliance remediation.",
   },
 ];
 

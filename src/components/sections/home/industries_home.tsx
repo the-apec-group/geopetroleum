@@ -8,32 +8,32 @@ const INDUSTRIES = [
   {
     icon: Fuel,
     title: "Fuel Retail & Gas Stations",
-    desc: "End-to-end design, installation, and maintenance for fueling stations and retail forecourts.",
+    desc: "End-to-end canopy imaging, UST installation, and TCEQ compliance for fueling stations.",
   },
   {
     icon: Building2,
-    title: "Commercial & Industrial Facilities",
-    desc: "Reliable compliance and infrastructure support for warehouses, factories, and heavy operations.",
+    title: "Commercial Facilities",
+    desc: "Phase I/II Environmental Site Assessments and infrastructure support for heavy operations.",
   },
   {
     icon: Factory,
     title: "Manufacturing Plants",
-    desc: "Integrated environmental and equipment systems that streamline plant operations and safety.",
+    desc: "Integrated vapor recovery and hydrostatic testing to streamline plant safety.",
   },
   {
     icon: Truck,
     title: "Logistics & Transportation",
-    desc: "Fueling and containment solutions designed for fleet operations and bulk fuel storage sites.",
+    desc: "EPA-compliant spill prevention and bulk fuel storage solutions for fleet operations.",
   },
   {
     icon: Store,
-    title: "Retail Chains & Convenience Stores",
-    desc: "Sustainable infrastructure and canopy imaging for multi-site retail and convenience locations.",
+    title: "Convenience Stores",
+    desc: "Sustainable infrastructure and LED canopy upgrades for multi-site retail locations.",
   },
   {
     icon: Wrench,
-    title: "Service & Maintenance Providers",
-    desc: "Collaborating with contractors and maintenance firms to ensure seamless, compliant operation.",
+    title: "Service Providers",
+    desc: "Collaborating with contractors to ensure seamless regulatory and environmental compliance.",
   },
 ];
 

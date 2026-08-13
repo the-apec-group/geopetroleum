@@ -57,22 +57,15 @@ const Intro_ERA = () => {
           </div>
 
           <div className="space-y-5" style={{ fontFamily: "var(--font-body), sans-serif" }}>
-            {[
-              "When you operate a fueling site, industrial facility, or municipal yard, environmental risks are always present — from soil contamination and groundwater leaks to stormwater runoff and regulatory exposure. Ignoring these issues can lead to fines, cleanup costs, or permanent site damage.",
-              <>At <span className="font-semibold text-primary">Geo Petroleum</span>, we specialize in Environmental Risk Assessments (ERA) that identify potential hazards, evaluate environmental impact, and implement solutions before they escalate.</>,
-              "Whether you’re opening a new site, expanding operations, or maintaining an existing facility, we provide detailed assessments that keep your business safe, compliant, and proactive.",
-            ].map((para, i) => (
-              <motion.p
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                viewport={{ once: true }}
-                className="text-[#555] text-base sm:text-[17px] leading-relaxed"
-              >
-                {para}
-              </motion.p>
-            ))}
+            <p className="text-[#555] text-base sm:text-[17px] leading-relaxed mb-4">
+              When acquiring commercial real estate or managing an active fueling site, hidden environmental liabilities can lead to devastating cleanup costs. At <strong>Geo Petroleum</strong>, we conduct rigorous Environmental Risk Assessments to protect your investments and satisfy EPA All Appropriate Inquiries (AAI) requirements.
+            </p>
+            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">Our Risk Assessment Capabilities Include:</p>
+            <ul className="list-disc pl-5 space-y-2 mb-6 text-[#555] text-base sm:text-[17px]">
+              <li><strong>Phase I ESAs:</strong> Comprehensive historical research and site inspections to identify Recognized Environmental Conditions (RECs).</li>
+              <li><strong>Phase II ESAs:</strong> Intrusive soil and groundwater sampling to delineate contamination plumes and verify environmental safety.</li>
+              <li><strong>Remediation Planning:</strong> Turnkey corrective action plans and site closures in coordination with TCEQ and local regulators.</li>
+            </ul>
 
             {/* Pull quote */}
             <motion.div

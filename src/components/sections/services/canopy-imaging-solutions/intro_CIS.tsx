@@ -35,18 +35,15 @@ const Intro_CIS = () => {
             <div className="h-[3px] w-14 bg-accent" />
           </div>
           <div className="space-y-5" style={{ fontFamily: "var(--font-body), sans-serif" }}>
-            {[
-              "Your canopy isn’t just a roof — it’s your brand’s identity. It’s what draws drivers’ attention and defines your first impression.",
-              <>At <span className="font-semibold text-primary">Geo Petroleum</span>, we specialize in fuel station canopy solutions that blend performance with visual appeal. From <span className="font-semibold text-[#1a1a1a]">custom canopy design</span> and <span className="font-semibold text-[#1a1a1a]">fabrication</span> to <span className="font-semibold text-[#1a1a1a]">lighting integration</span> and <span className="font-semibold text-[#1a1a1a]">full installation</span>, we deliver end-to-end solutions that elevate your brand visibility and protect your investment.</>,
-              "Whether you’re upgrading your existing canopy or launching a new site, we make sure your station stands tall — sharp, safe, and unforgettable.",
-            ].map((para, i) => (
-              <motion.p key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                viewport={{ once: true }}
-                className="text-[#555] text-base sm:text-[17px] leading-relaxed">{para}</motion.p>
-            ))}
+            <p className="text-[#555] text-base sm:text-[17px] leading-relaxed mb-4">
+              When drivers search for a safe, well-lit fuel station at night, your canopy is your most powerful marketing tool. At <strong>Geo Petroleum</strong>, we provide end-to-end commercial canopy solutions designed to maximize brand visibility and structural safety.
+            </p>
+            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">Our Premium Canopy Services Include:</p>
+            <ul className="list-disc pl-5 space-y-2 mb-6 text-[#555] text-base sm:text-[17px]">
+              <li><strong>LED Flush Mount Upgrades:</strong> High-efficiency LED systems that reduce energy costs by up to 60% and eliminate bug-catchers.</li>
+              <li><strong>ACM Paneling & Fascia:</strong> Durable Aluminum Composite Material (ACM) installations that resist Texas weather and UV fading.</li>
+              <li><strong>Custom Fabrication & Branding:</strong> Full structural design, localized branding, and seamless on-site installation for fuel retailers.</li>
+            </ul>
             <motion.div
               initial={{ opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}

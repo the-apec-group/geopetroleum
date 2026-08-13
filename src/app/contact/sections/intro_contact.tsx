@@ -82,17 +82,10 @@ const Intro_Contact = () => {
             style={{ fontFamily: "var(--font-body), sans-serif" }}
           >
             <p>
-              At{" "}
-              <span className="font-semibold text-[#1a1a1a]">
-                Geo Petroleum
-              </span>
-              , we make it simple to connect with real professionals who
-              understand the complexity of petroleum operations.
+              When operations require immediate expertise, the <strong>Geo Petroleum</strong> team in Houston, TX is ready to deploy. We provide rapid support for <strong>24/7 environmental spill response</strong>, <strong>TCEQ compliance consulting</strong>, and comprehensive <strong>fuel system quotes</strong>.
             </p>
             <p>
-              Whether you’re planning a new fueling station, upgrading tanks or
-              canopy systems, or ensuring environmental compliance — our
-              Houston-based team is here to guide you every step of the way.
+              Bypass the middlemen. Connect directly with licensed environmental consultants, structural engineers, and field technicians who understand the complexities of Texas petroleum regulations.
             </p>
           </div>
 

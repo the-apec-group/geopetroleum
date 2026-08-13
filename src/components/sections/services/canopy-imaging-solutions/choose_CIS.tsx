@@ -4,12 +4,12 @@ import { motion } from "framer-motion";
 import { Award, Brush, CloudSun, Building2, Hammer, Users } from "lucide-react";
 
 const FEATURES = [
-  { icon: Award, text: "35+ years of design, engineering, and installation experience" },
-  { icon: Brush, text: "Custom branding tailored to your company identity" },
-  { icon: CloudSun, text: "Premium materials engineered to withstand Texas weather" },
-  { icon: Building2, text: "Local experts serving Houston and the Southeast U.S." },
-  { icon: Hammer, text: "Turnkey project delivery — from design to completion" },
-  { icon: Users, text: "Dedicated team focused on precision, safety, and brand impact" },
+  { icon: Award, text: "35+ years of engineering and canopy installation experience in Texas" },
+  { icon: Brush, text: "Custom ACM paneling and fascia branding tailored to your identity" },
+  { icon: CloudSun, text: "Premium structural materials engineered to withstand severe Texas weather" },
+  { icon: Building2, text: "End-to-end canopy imaging for Houston fuel retailers and fleets" },
+  { icon: Hammer, text: "Turnkey project delivery — from structural design to LED installation" },
+  { icon: Users, text: "Dedicated crews focused on safety, compliance, and brand impact" },
 ];
 
 const Choose_CIS = () => {

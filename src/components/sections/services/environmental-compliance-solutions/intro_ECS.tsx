@@ -41,18 +41,15 @@ const Intro_ECS = () => {
             <div className="h-[3px] w-14 bg-accent" />
           </div>
           <div className="space-y-5" style={{ fontFamily: "var(--font-body), sans-serif" }}>
-            {[
-              <>With 35+ years of experience, <span className="font-semibold text-primary">Geo Petroleum</span> provides trusted environmental compliance solutions in Houston and across Texas — keeping your operations safe, certified, and inspection-ready.</>,
-              <>The complex web of <span className="font-semibold text-[#1a1a1a]">EPA and TCEQ regulations</span> can overwhelm even experienced operators. A single missed inspection or incorrect report can lead to fines, delays, or serious environmental damage.</>,
-              <>At <span className="font-semibold text-primary">Geo Petroleum</span>, we take the complexity off your plate. Our team manages testing, permitting, documentation, remediation, and inspections to keep your business safe and in full regulatory compliance.</>,
-            ].map((para, i) => (
-              <motion.p key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                viewport={{ once: true }}
-                className="text-[#555] text-base sm:text-[17px] leading-relaxed">{para}</motion.p>
-            ))}
+            <p className="text-[#555] text-base sm:text-[17px] leading-relaxed mb-4">
+              Navigating the complex web of <strong>EPA and TCEQ regulations</strong> can overwhelm even experienced operators. A single missed inspection or incorrect report can result in Notices of Violation (NOVs), heavy fines, and operational shutdowns.
+            </p>
+            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">Our Comprehensive Compliance Services Include:</p>
+            <ul className="list-disc pl-5 space-y-2 mb-6 text-[#555] text-base sm:text-[17px]">
+              <li><strong>TCEQ & EPA Reporting:</strong> Full digital documentation management and permitting for underground and aboveground storage tanks.</li>
+              <li><strong>Vapor Recovery Testing:</strong> Annual Stage I and Stage II vapor recovery pressure decay and blockage testing.</li>
+              <li><strong>Hydrostatic Testing:</strong> Rigorous 3-year spill bucket and containment sump hydrostatic testing to prevent environmental contamination.</li>
+            </ul>
 
             <motion.div
               initial={{ opacity: 0, x: -12 }}
