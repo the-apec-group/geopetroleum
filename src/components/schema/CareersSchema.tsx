@@ -11,7 +11,7 @@ export default function CareersSchema() {
         url: "https://www.geopetroleum.com/careers",
         name: "Environmental Compliance Jobs | Careers at Geo Petroleum",
         description:
-          "Explore environmental compliance jobs and petroleum careers at Geo Petroleum in Houston — build your future with training, safety, and real growth.",
+          "Explore environmental compliance and petroleum careers at Geo Petroleum in Houston, TX. We provide paid OSHA 40, HAZWOPER, and UST training to build your future in the environmental services industry.",
         isPartOf: { "@id": "https://www.geopetroleum.com#website" },
         mainEntityOfPage: {
           "@type": "WebPage",

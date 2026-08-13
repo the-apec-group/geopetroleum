@@ -42,6 +42,37 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       
       <main className="flex-grow pt-28 pb-20">
         <article className="max-w-[800px] mx-auto px-6 sm:px-10">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "BlogPosting",
+                "mainEntityOfPage": {
+                  "@type": "WebPage",
+                  "@id": `https://www.geopetroleum.com/blogs/${post.slug}`
+                },
+                "headline": post.title,
+                "description": post.excerpt,
+                "image": `https://www.geopetroleum.com${post.image}`,
+                "author": {
+                  "@type": "Person",
+                  "name": post.author
+                },
+                "publisher": {
+                  "@type": "Organization",
+                  "name": "Geo Petroleum",
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp"
+                  }
+                },
+                "datePublished": new Date(post.date).toISOString().split('T')[0],
+                "dateModified": new Date(post.date).toISOString().split('T')[0]
+              })
+            }}
+          />
+
           
           <Link href="/blogs" className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#888] hover:text-primary transition-colors duration-300 mb-10"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>

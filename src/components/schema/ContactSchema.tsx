@@ -27,7 +27,7 @@ export default function ContactPageSchema() {
         addressCountry: "US",
       },
       description:
-        "Contact Geo Petroleum, a trusted petroleum services company based in Houston, TX. We provide environmental risk assessments, compliance, canopy design, and fuel tank manufacturing across Texas and the Southeast.",
+        "Contact Geo Petroleum for rapid 24/7 environmental spill response, comprehensive TCEQ compliance consulting, and turnkey UST fuel system installations across Texas and the Southeast.",
     },
     mainEntityOfPage: {
       "@type": "WebPage",

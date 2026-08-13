@@ -58,36 +58,60 @@ export default function ERASchema() {
         mainEntity: [
           {
             "@type": "Question",
-            name: "What is an environmental risk assessment?",
+            name: "Who do you serve with your environmental risk assessment services?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "An environmental risk assessment identifies and evaluates environmental hazards such as leaks, contamination, and compliance risks to prevent costly damage.",
+              text: "Geo Petroleum works with gas stations, fuel distributors, fleet operators, industrial sites, and municipalities throughout Houston, Texas, and the Southeast.",
             },
           },
           {
             "@type": "Question",
-            name: "Do you handle both aboveground and underground tanks?",
+            name: "What’s included in an Environmental Risk Assessment?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes — Geo Petroleum evaluates USTs and ASTs for safety, corrosion, and leak prevention per EPA and TCEQ standards.",
+              text: "Our environmental risk assessments include soil sampling, site inspection, tank integrity testing, and comprehensive site reporting to detect and mitigate environmental hazards before they become costly.",
             },
           },
           {
             "@type": "Question",
-            name: "Do you provide environmental site assessments?",
+            name: "Do you handle both aboveground and underground storage tanks?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes — we offer Phase I and II environmental site assessments to evaluate property conditions before purchase or development.",
+              text: "Yes — Geo Petroleum evaluates both USTs (underground) and ASTs (aboveground) for safety, corrosion, and leak prevention, ensuring compliance with EPA and TCEQ standards.",
             },
           },
           {
             "@type": "Question",
-            name: "Are your consultants based in Houston?",
+            name: "Can you provide compliance documentation for regulators?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes — our certified environmental consultants in Houston provide local expertise, ensuring compliance with all Texas and federal regulations.",
+              text: "Absolutely. Our risk assessment reports meet EPA, TCEQ, and federal documentation standards, satisfying requirements under the Environmental Impact Assessment Act.",
             },
           },
+          {
+            "@type": "Question",
+            name: "Do you assist with mitigation if issues are found?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes — if hazards are detected, the Geo Petroleum team develops complete remediation and corrective action plans to restore site safety and environmental compliance.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Do you offer environmental site assessments for property transactions?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes, Geo Petroleum provides Phase I and Phase II Environmental Site Assessments to help buyers, developers, and investors in Texas make informed decisions.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How do your consultants in Houston support clients?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Our certified environmental consultants in Houston provide local regulatory expertise, site evaluations, and tailored strategies for long-term environmental safety.",
+            },
+          }
         ],
       },
     ],

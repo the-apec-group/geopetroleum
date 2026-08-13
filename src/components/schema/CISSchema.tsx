@@ -49,8 +49,7 @@ export default function CISSchema() {
             "name": "Do you handle both design and installation?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "Yes — Geo Petroleum provides full-service canopy design, fabrication, and on-site installation for fuel stations."
+              "text": "Yes, Geo Petroleum handles both design and installation. Our in-house team manages every step, from concept and custom canopy design to fabrication and on-site installation."
             }
           },
           {
@@ -58,8 +57,15 @@ export default function CISSchema() {
             "name": "Can you refurbish or update an existing canopy?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "Absolutely. We offer canopy refurbishment, rebranding, and modernization to give your site a fresh, compliant look."
+              "text": "Absolutely. Geo Petroleum can refurbish, rebrand, modernize, or retrofit your current canopy with new fascia, framing, or lighting systems."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do you offer canopy imaging services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We proudly serve Houston, TX, and surrounding regions across Texas and the Southeast with our canopy imaging services."
             }
           },
           {
@@ -67,8 +73,7 @@ export default function CISSchema() {
             "name": "Are your materials weather- and UV-resistant?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "Yes — our canopies use durable, UV-resistant materials designed to withstand harsh Texas conditions while maintaining color and performance."
+              "text": "Yes — all materials used by Geo Petroleum are engineered to withstand Texas sun, wind, and storms while retaining their vibrant colors over time."
             }
           },
           {
@@ -76,8 +81,7 @@ export default function CISSchema() {
             "name": "Can you integrate lighting or digital signage?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text":
-                "Yes — Geo Petroleum specializes in LED canopy lighting and digital display integration to enhance visibility and attract customers."
+              "text": "Yes — we specialize in LED canopy lighting, energy-efficient systems, and digital display integration that attract more customers to your station."
             }
           }
         ]

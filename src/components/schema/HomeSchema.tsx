@@ -105,28 +105,52 @@ export default function HomeSchema() {
         mainEntity: [
           {
             "@type": "Question",
-            name: "Who do you serve?",
+            name: "What types of fuel retail and industrial clients does Geo Petroleum serve in Texas?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "We serve fuel retailers, distributors, fleet operators, municipalities, and industrial clients across Texas and the Southeast.",
+              text: "Geo Petroleum partners with commercial fuel retailers, independent distributors, heavy fleet operators, municipalities, and large-scale industrial facilities across Houston, Texas, and the greater Southeast region.",
             },
           },
           {
             "@type": "Question",
-            name: "Are you one of Houston’s leading environmental companies?",
+            name: "What are the core environmental and petroleum services provided by Geo Petroleum?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes — Geo Petroleum is recognized among top Houston environmental companies, known for innovation, safety, and reliability.",
+              text: "We provide end-to-end turnkey solutions, including TCEQ/EPA environmental compliance testing, fuel system installations, preventative maintenance, risk assessments, and modern gas station canopy design.",
             },
           },
           {
             "@type": "Question",
-            name: "Do you offer environmental services outside Houston?",
+            name: "How does Geo Petroleum ensure compliance with TCEQ and EPA regulations?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Absolutely — we offer comprehensive environmental services in Texas and neighboring states, providing inspection, compliance, and remediation expertise.",
+              text: "Our certified technicians conduct rigorous hydrostatic testing, Stage I/II vapor recovery checks, and ATG monitor validations. We handle all compliance paperwork and digital reporting to ensure you avoid notices of violation (NOVs) and costly fines.",
             },
           },
+          {
+            "@type": "Question",
+            name: "Do you offer preventative maintenance for fuel dispensers and UST systems?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. We offer customized, scheduled maintenance programs for Underground Storage Tanks (USTs) and fuel dispensers, including filter changes, meter calibration, and emergency spill response to eliminate costly operational downtime.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Can Geo Petroleum upgrade our existing gas station canopy and lighting?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Absolutely. Our design division specializes in canopy imaging, high-efficiency flush-mount LED upgrades, and custom Aluminum Composite Material (ACM) panel integration to enhance your brand's curb appeal and nighttime safety.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Are your environmental technicians available for emergency spill response?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes, our hazardous material and environmental response teams are available 24/7 to mitigate spills, repair active leaks, and coordinate immediate remediation efforts to protect your site and the surrounding environment.",
+            },
+          }
         ],
         mainEntityOfPage: {
           "@type": "WebPage",

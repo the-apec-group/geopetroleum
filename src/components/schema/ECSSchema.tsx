@@ -61,7 +61,7 @@ export default function ECSSchema() {
             name: "Who do you serve with your environmental compliance services?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "We work with fuel retailers, fleet operators, distributors, and industrial clients throughout Houston and the Southeast.",
+              text: "Geo Petroleum provides environmental compliance services to fuel retailers, distributors, fleet operators, and industrial clients throughout Houston and the Southeast.",
             },
           },
           {
@@ -69,7 +69,7 @@ export default function ECSSchema() {
             name: "Can you handle all compliance paperwork and permitting?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes — we manage all reports, permits, and documentation so your site stays 100% compliant and inspection-ready.",
+              text: "Yes, our experts at Geo Petroleum manage all compliance paperwork, reports, permits, and documentation so your site remains 100% compliant and inspection-ready.",
             },
           },
           {
@@ -77,7 +77,7 @@ export default function ECSSchema() {
             name: "Do you provide spill prevention and response?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Absolutely. We create prevention systems, emergency response plans, and cleanup strategies for fast recovery.",
+              text: "Absolutely. We develop comprehensive spill prevention systems, emergency response plans, and cleanup strategies to minimize downtime and environmental risk.",
             },
           },
           {
@@ -85,15 +85,15 @@ export default function ECSSchema() {
             name: "Are your services specific to Texas regulations?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes — our Houston-based experts know TCEQ, EPA, and local compliance standards inside and out.",
+              text: "Yes — our Houston-based team understands EPA, TCEQ, and city-level requirements across Texas, ensuring complete local compliance.",
             },
           },
           {
             "@type": "Question",
-            name: "Do you offer testing for underground and aboveground tanks?",
+            name: "Do you test both underground and aboveground tanks?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Yes — our certified technicians perform full UST and AST testing, including leak detection and integrity evaluations.",
+              text: "Yes — Geo Petroleum's certified technicians perform both UST (underground) and AST (aboveground) testing, including leak detection and tank integrity evaluations.",
             },
           },
           {
@@ -101,7 +101,7 @@ export default function ECSSchema() {
             name: "What makes Geo Petroleum different from other environmental companies in Houston, TX?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Unlike most environmental companies in Houston, TX, Geo Petroleum offers full-service compliance management, tank testing, and remediation under one trusted provider.",
+              text: "Unlike most environmental companies in Houston, TX, Geo Petroleum provides end-to-end compliance support — from tank testing to full remediation — under one roof.",
             },
           },
         ],

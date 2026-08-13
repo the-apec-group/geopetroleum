@@ -67,7 +67,7 @@ export default function ServicesSchema() {
                 "@type": "Service",
                 name: "Environmental Risk Assessment",
                 description:
-                  "Site evaluation, testing, and risk mitigation to prevent environmental hazards and maintain compliance.",
+                  "Phase I and Phase II Environmental Site Assessments (ESAs) in Texas to identify Recognized Environmental Conditions (RECs) and meet EPA All Appropriate Inquiries (AAI) standards.",
               },
             },
             {
@@ -76,7 +76,7 @@ export default function ServicesSchema() {
                 "@type": "Service",
                 name: "Environmental Compliance Solutions",
                 description:
-                  "Permitting, testing, and documentation to meet EPA, TCEQ, and state-level petroleum regulations.",
+                  "Comprehensive TCEQ and EPA compliance reporting, Stage I/II vapor recovery testing, hydrostatic testing, and NOV mitigation for underground storage tanks (USTs).",
               },
             },
             {
@@ -85,7 +85,7 @@ export default function ServicesSchema() {
                 "@type": "Service",
                 name: "Canopy Imaging Solutions",
                 description:
-                  "Design, fabrication, and installation of branded canopies and lighting systems for fuel stations.",
+                  "End-to-end commercial canopy solutions including LED flush mount upgrades, custom ACM paneling, fascia branding, and structural installations for Texas fuel retailers.",
               },
             },
             {
@@ -94,7 +94,7 @@ export default function ServicesSchema() {
                 "@type": "Service",
                 name: "Fuel Tanks Manufacturing",
                 description:
-                  "Custom manufacturing and installation of aboveground and underground fuel tanks built to EPA and UL standards.",
+                  "Custom fabrication and installation of API, AWWA, and UL 142/2085 certified aboveground (AST) and underground (UST) steel fuel storage tanks.",
               },
             },
           ],
