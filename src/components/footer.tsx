@@ -94,16 +94,16 @@ const Footer: React.FC = () => {
             </div>
 
             <div className="flex gap-2">
-              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
                 <Facebook size={18} />
               </a>
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
                 <Linkedin size={18} />
               </a>
-              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
                 <Instagram size={18} />
               </a>
-              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
+              <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
                 <Twitter size={18} />
               </a>
             </div>

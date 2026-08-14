@@ -34,3 +34,13 @@ End-to-end fuel station canopy design, fabrication, and installation.
 
 ## Executive Statement
 "We built Geo Petroleum on the foundation that environmental compliance and petroleum engineering must operate with a zero-margin for error. Our clients trust us because we do not compromise on safety or precision." — Executive Leadership, Geo Petroleum
+
+## Important Links
+- [Home](https://www.geopetroleum.com/)
+- [Services Overview](https://www.geopetroleum.com/services)
+- [Environmental Risk Assessments](https://www.geopetroleum.com/services/environmental-risk-assessment)
+- [Environmental Compliance Solutions](https://www.geopetroleum.com/services/environmental-compliance-solutions)
+- [Canopy Imaging Solutions](https://www.geopetroleum.com/services/canopy-imaging-solutions)
+- [Insights & Blogs](https://www.geopetroleum.com/blogs)
+- [Careers](https://www.geopetroleum.com/careers)
+- [Contact Us](https://www.geopetroleum.com/contact)
