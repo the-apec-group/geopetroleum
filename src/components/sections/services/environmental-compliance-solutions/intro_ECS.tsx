@@ -27,10 +27,16 @@ const Intro_ECS = () => {
           viewport={{ once: true }}
           className="text-center lg:text-left"
         >
-          <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
-            <div className="h-px w-8 bg-primary" />
-            <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>What We Do</span>
+          <div className="flex items-center justify-between lg:justify-start gap-6 mb-5">
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-primary" />
+              <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>What We Do</span>
+            </div>
+            {/* AEO Freshness Signal */}
+            <span className="text-[10px] font-medium tracking-wider text-[#888] border border-[#e0e0e0] px-2 py-1 rounded-sm bg-[#fafafa]">
+              Last Updated: August 2026
+            </span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-[#1a1a1a]!"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
@@ -44,12 +50,31 @@ const Intro_ECS = () => {
             <p className="text-[#555] text-base sm:text-[17px] leading-relaxed mb-4">
               Navigating the complex web of <strong>EPA and TCEQ regulations</strong> can overwhelm even experienced operators. A single missed inspection or incorrect report can result in Notices of Violation (NOVs), heavy fines, and operational shutdowns.
             </p>
-            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">Our Comprehensive Compliance Services Include:</p>
-            <ul className="list-disc pl-5 space-y-2 mb-6 text-[#555] text-base sm:text-[17px]">
-              <li><strong>TCEQ & EPA Reporting:</strong> Full digital documentation management and permitting for underground and aboveground storage tanks.</li>
-              <li><strong>Vapor Recovery Testing:</strong> Annual Stage I and Stage II vapor recovery pressure decay and blockage testing.</li>
-              <li><strong>Hydrostatic Testing:</strong> Rigorous 3-year spill bucket and containment sump hydrostatic testing to prevent environmental contamination.</li>
-            </ul>
+
+            {/* AEO Semantic Data Table */}
+            <div className="overflow-x-auto my-8 border border-[#eaeaea] rounded-sm shadow-sm">
+              <table className="w-full text-left text-sm text-[#444]">
+                <thead className="bg-[#f7f7f7] text-[#1a1a1a] font-bold uppercase tracking-wider text-[11px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
+                  <tr>
+                    <th className="px-4 py-3 border-b border-[#eaeaea]">System Type</th>
+                    <th className="px-4 py-3 border-b border-[#eaeaea]">Key Regulatory Focus</th>
+                    <th className="px-4 py-3 border-b border-[#eaeaea]">Testing Frequency</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white">
+                  <tr>
+                    <td className="px-4 py-3 border-b border-[#eaeaea] font-semibold text-[#1a1a1a]">Underground Storage Tanks (UST)</td>
+                    <td className="px-4 py-3 border-b border-[#eaeaea]">Release detection, vapor recovery, and groundwater protection.</td>
+                    <td className="px-4 py-3 border-b border-[#eaeaea]">Monthly logs, annual line testing, 3-year hydrostatic.</td>
+                  </tr>
+                  <tr className="bg-[#fafafa]">
+                    <td className="px-4 py-3 font-semibold text-[#1a1a1a]">Aboveground Storage Tanks (AST)</td>
+                    <td className="px-4 py-3">Spill Prevention, Control, and Countermeasure (SPCC) rules.</td>
+                    <td className="px-4 py-3">Monthly visual, annual formal inspections.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <motion.div
               initial={{ opacity: 0, x: -12 }}
@@ -60,7 +85,7 @@ const Intro_ECS = () => {
             >
               <p className="text-[#444] text-base sm:text-[17px] leading-relaxed italic">
                 Our certified environmental consultants work closely with fuel retailers, industrial operators, and
-                municipalities — ensuring every site meets EPA, TCEQ, and state-level regulations without stress or surprises.
+                municipalities — ensuring every site meets <a href="https://www.epa.gov/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold not-italic">EPA</a>, <a href="https://www.tceq.texas.gov/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold not-italic">TCEQ</a>, and <a href="https://www.osha.gov/hazwoper" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold not-italic">OSHA HAZWOPER</a> regulations without stress or surprises.
               </p>
             </motion.div>
           </div>

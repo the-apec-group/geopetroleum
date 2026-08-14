@@ -6,6 +6,8 @@ export type BlogPost = {
   content: string; // HTML string
   date: string;
   author: string;
+  authorRole?: string;
+  authorLinkedIn?: string;
   category: string;
   image: string;
 };
@@ -37,12 +39,14 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Beyond the financial penalties, non-compliance damages your brand's reputation and can cause significant operational downtime. If the EPA determines that a site poses an immediate threat to the environment, they have the authority to halt fuel deliveries entirely, completely crippling your primary revenue stream.</p>
 
       <h3>How Geo Petroleum Can Help</h3>
-      <p>At Geo Petroleum, we highly recommend scheduling a comprehensive compliance audit <em>before</em> your annual TCEQ inspection. Preventive maintenance is always cheaper than a fine. Our team of certified technicians can conduct thorough mock-inspections, test your ATG systems, verify your spill buckets, and ensure that your documentation is perfectly organized.</p>
+      <p>At Geo Petroleum, we highly recommend scheduling a comprehensive <a href="/services/environmental-compliance-solutions" class="text-primary hover:underline font-semibold">TCEQ compliance audit</a> <em>before</em> your annual inspection. Preventive maintenance is always cheaper than a fine. Our team of certified technicians can conduct thorough mock-inspections, test your ATG systems, verify your spill buckets, and ensure that your documentation is perfectly organized.</p>
       
-      <p>Don't wait for an inspector to point out your flaws. Take control of your compliance strategy today to protect your assets, your community, and your bottom line.</p>
+      <p>Don't wait for an inspector to point out your flaws. Take control of your compliance strategy today to protect your assets, your community, and your bottom line. Contact us for rapid <a href="/services/environmental-risk-assessment" class="text-primary hover:underline font-semibold">environmental risk assessments</a>.</p>
     `,
     date: "August 10, 2026",
     author: "Geo Petroleum Compliance Team",
+    authorRole: "Certified Environmental Consultant",
+    authorLinkedIn: "https://www.linkedin.com/company/geo-petroleum",
     category: "Compliance",
     image: "/images/blogs/compliance.jpg"
   },
@@ -73,10 +77,12 @@ export const BLOG_POSTS: BlogPost[] = [
       <h3>Material Choices and Durability</h3>
       <p>The materials used in modern canopy construction have also evolved. Aluminum composite materials (ACM) are replacing traditional steel or painted wood fascias. ACM is incredibly durable, resistant to fading from UV exposure, and can be molded into curved, aerodynamic shapes that give your site a futuristic edge.</p>
       
-      <p>Investing in your canopy design is investing in your brand's curb appeal. Speak with our design experts at Geo Petroleum to visualize your next upgrade and turn your forecourt into a destination.</p>
+      <p>Investing in your canopy design is investing in your brand's curb appeal. Speak with our design experts at Geo Petroleum about our <a href="/services/canopy-imaging-solutions" class="text-primary hover:underline font-semibold">turnkey canopy imaging solutions</a> to visualize your next upgrade and turn your forecourt into a destination.</p>
     `,
     date: "July 28, 2026",
     author: "Design & Construction Division",
+    authorRole: "Lead Architectural Engineer",
+    authorLinkedIn: "https://www.linkedin.com/company/geo-petroleum",
     category: "Design",
     image: "/images/blogs/canopy.jpg"
   },
@@ -107,10 +113,12 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>Ensure boots are intact and the system is pulling a vacuum. This is critical for both environmental compliance and customer safety. A torn vapor boot not only releases harmful VOCs into the air but can also trigger alarms on your ATG system, leading to forced pump shutdowns.</p>
       
       <h3>Partnering for Success</h3>
-      <p>Handling all of this in-house can be overwhelming for operators running multiple sites. Partnering with Geo Petroleum for routine maintenance ensures your equipment runs at peak efficiency year-round. Our customized maintenance plans take the guesswork out of forecourt management.</p>
+      <p>Handling all of this in-house can be overwhelming for operators running multiple sites. Partnering with Geo Petroleum for routine maintenance ensures your equipment runs at peak efficiency year-round. Our customized maintenance plans take the guesswork out of forecourt management. Explore our <a href="/services/environmental-compliance-solutions" class="text-primary hover:underline font-semibold">comprehensive compliance solutions</a> to learn more.</p>
     `,
     date: "July 15, 2026",
     author: "Geo Petroleum Service Team",
+    authorRole: "Senior UST Technician",
+    authorLinkedIn: "https://www.linkedin.com/company/geo-petroleum",
     category: "Maintenance",
     image: "/images/blogs/safety.jpg"
   }

@@ -21,10 +21,16 @@ const Intro_CIS = () => {
           viewport={{ once: true }}
           className="text-center lg:text-left"
         >
-          <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
-            <div className="h-px w-8 bg-primary" />
-            <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>Our Approach</span>
+          <div className="flex items-center justify-between lg:justify-start gap-6 mb-5">
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-primary" />
+              <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>Our Approach</span>
+            </div>
+            {/* AEO Freshness Signal */}
+            <span className="text-[10px] font-medium tracking-wider text-[#888] border border-[#e0e0e0] px-2 py-1 rounded-sm bg-[#fafafa]">
+              Last Updated: August 2026
+            </span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-[#1a1a1a]!"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>

@@ -79,6 +79,7 @@ export default function HomeSchema() {
         ],
         mainEntityOfPage: {
           "@type": "WebPage",
+          "dateModified": "2026-08-14T00:00:00Z",
           "@id": "https://www.geopetroleum.com",
         },
       },
@@ -96,6 +97,7 @@ export default function HomeSchema() {
           "Comprehensive petroleum and environmental services — from risk assessment and compliance management to canopy imaging and tank fabrication.",
         mainEntityOfPage: {
           "@type": "WebPage",
+          "dateModified": "2026-08-14T00:00:00Z",
           "@id": "https://www.geopetroleum.com",
         },
       },
@@ -154,6 +156,7 @@ export default function HomeSchema() {
         ],
         mainEntityOfPage: {
           "@type": "WebPage",
+          "dateModified": "2026-08-14T00:00:00Z",
           "@id": "https://www.geopetroleum.com",
         },
       },

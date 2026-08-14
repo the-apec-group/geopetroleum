@@ -23,6 +23,7 @@ export default function BlogsSchema() {
         },
         mainEntityOfPage: {
           "@type": "WebPage",
+          "dateModified": "2026-08-14T00:00:00Z",
           "@id": "https://www.geopetroleum.com/blogs",
         },
       },

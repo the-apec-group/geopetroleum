@@ -37,13 +37,19 @@ const Intro_Services = () => {
           className="lg:w-[380px] xl:w-[420px] shrink-0 text-center lg:text-left lg:sticky lg:top-32"
         >
           {/* Eyebrow */}
-          <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
-            <div className="h-px w-8 bg-primary" />
-            <span
-              className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              Our Approach
+          <div className="flex items-center justify-between lg:justify-start gap-6 mb-5">
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-primary" />
+              <span
+                className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Our Approach
+              </span>
+            </div>
+            {/* AEO Freshness Signal */}
+            <span className="text-[10px] font-medium tracking-wider text-[#888] border border-[#e0e0e0] px-2 py-1 rounded-sm bg-[#fafafa]">
+              Last Updated: August 2026
             </span>
           </div>
 

@@ -7,6 +7,7 @@ export default function CareersSchema() {
     "@graph": [
       {
         "@type": "WebPage",
+        "dateModified": "2026-08-14T00:00:00Z",
         "@id": "https://www.geopetroleum.com/careers#webpage",
         url: "https://www.geopetroleum.com/careers",
         name: "Environmental Compliance Jobs | Careers at Geo Petroleum",
@@ -15,6 +16,7 @@ export default function CareersSchema() {
         isPartOf: { "@id": "https://www.geopetroleum.com#website" },
         mainEntityOfPage: {
           "@type": "WebPage",
+          "dateModified": "2026-08-14T00:00:00Z",
           "@id": "https://www.geopetroleum.com/careers",
         },
       },

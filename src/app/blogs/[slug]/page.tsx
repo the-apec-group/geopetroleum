@@ -79,7 +79,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 "image": `https://www.geopetroleum.com${post.image}`,
                 "author": {
                   "@type": "Person",
-                  "name": post.author
+                  "name": post.author,
+                  ...(post.authorRole && { "jobTitle": post.authorRole }),
+                  ...(post.authorLinkedIn && { "url": post.authorLinkedIn })
                 },
                 "publisher": {
                   "@type": "Organization",
@@ -114,7 +116,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             
             <div className="flex flex-wrap items-center gap-6 py-5 border-y border-[#eaeaea] text-[12px] text-[#666]"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-              <span className="flex items-center gap-2"><User className="w-4 h-4" /> {post.author}</span>
+              <div className="flex flex-col gap-1">
+                <span className="flex items-center gap-2 font-bold text-[#1a1a1a]"><User className="w-4 h-4" /> {post.author}</span>
+                {post.authorRole && <span className="text-[10px] text-[#888] tracking-widest uppercase ml-6">{post.authorRole}</span>}
+              </div>
               <span className="flex items-center gap-2"><Calendar className="w-4 h-4" /> {post.date}</span>
               <span className="flex items-center gap-2"><Clock className="w-4 h-4" /> {readTime} min read</span>
             </div>

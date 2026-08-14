@@ -34,13 +34,19 @@ const Intro_ERA = () => {
           viewport={{ once: true }}
           className="text-center lg:text-left"
         >
-          <div className="flex items-center justify-center lg:justify-start gap-3 mb-5">
-            <div className="h-px w-8 bg-primary" />
-            <span
-              className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              What We Do
+          <div className="flex items-center justify-between lg:justify-start gap-6 mb-5">
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-primary" />
+              <span
+                className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                What We Do
+              </span>
+            </div>
+            {/* AEO Freshness Signal */}
+            <span className="text-[10px] font-medium tracking-wider text-[#888] border border-[#e0e0e0] px-2 py-1 rounded-sm bg-[#fafafa]">
+              Last Updated: August 2026
             </span>
           </div>
 
@@ -58,14 +64,33 @@ const Intro_ERA = () => {
 
           <div className="space-y-5" style={{ fontFamily: "var(--font-body), sans-serif" }}>
             <p className="text-[#555] text-base sm:text-[17px] leading-relaxed mb-4">
-              When acquiring commercial real estate or managing an active fueling site, hidden environmental liabilities can lead to devastating cleanup costs. At <strong>Geo Petroleum</strong>, we conduct rigorous Environmental Risk Assessments to protect your investments and satisfy EPA All Appropriate Inquiries (AAI) requirements.
+              When acquiring commercial real estate or managing an active fueling site, hidden environmental liabilities can lead to devastating cleanup costs. At <strong>Geo Petroleum</strong>, we conduct rigorous Environmental Risk Assessments to protect your investments and satisfy <a href="https://www.epa.gov/brownfields/brownfields-all-appropriate-inquiries" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">EPA All Appropriate Inquiries (AAI)</a> requirements and <a href="https://www.tceq.texas.gov/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-semibold">TCEQ regulations</a>.
             </p>
-            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">Our Risk Assessment Capabilities Include:</p>
-            <ul className="list-disc pl-5 space-y-2 mb-6 text-[#555] text-base sm:text-[17px]">
-              <li><strong>Phase I ESAs:</strong> Comprehensive historical research and site inspections to identify Recognized Environmental Conditions (RECs).</li>
-              <li><strong>Phase II ESAs:</strong> Intrusive soil and groundwater sampling to delineate contamination plumes and verify environmental safety.</li>
-              <li><strong>Remediation Planning:</strong> Turnkey corrective action plans and site closures in coordination with TCEQ and local regulators.</li>
-            </ul>
+
+            {/* AEO Semantic Data Table */}
+            <div className="overflow-x-auto my-8 border border-[#eaeaea] rounded-sm shadow-sm">
+              <table className="w-full text-left text-sm text-[#444]">
+                <thead className="bg-[#f7f7f7] text-[#1a1a1a] font-bold uppercase tracking-wider text-[11px]" style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
+                  <tr>
+                    <th className="px-4 py-3 border-b border-[#eaeaea]">Assessment Type</th>
+                    <th className="px-4 py-3 border-b border-[#eaeaea]">Purpose</th>
+                    <th className="px-4 py-3 border-b border-[#eaeaea]">Scope of Work</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white">
+                  <tr>
+                    <td className="px-4 py-3 border-b border-[#eaeaea] font-semibold text-[#1a1a1a]">Phase I ESA</td>
+                    <td className="px-4 py-3 border-b border-[#eaeaea]">Identify Recognized Environmental Conditions (RECs)</td>
+                    <td className="px-4 py-3 border-b border-[#eaeaea]">Historical research, site inspections, and database reviews without physical sampling.</td>
+                  </tr>
+                  <tr className="bg-[#fafafa]">
+                    <td className="px-4 py-3 font-semibold text-[#1a1a1a]">Phase II ESA</td>
+                    <td className="px-4 py-3">Verify and delineate contamination</td>
+                    <td className="px-4 py-3">Intrusive soil and groundwater sampling, lab analysis, and plume mapping.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             {/* Pull quote */}
             <motion.div
