@@ -14,7 +14,7 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#111111", // Dark background
+          backgroundColor: "#ffffff", // Light background
           position: "relative",
           fontFamily: "sans-serif",
           padding: "60px 80px",
@@ -30,7 +30,7 @@ export default async function Image() {
             right: 0,
             bottom: 0,
             backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+              "linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px)",
             backgroundSize: "40px 40px",
             zIndex: 0,
           }}
@@ -44,7 +44,7 @@ export default async function Image() {
               fontSize: "18px",
               fontWeight: 700,
               letterSpacing: "0.2em",
-              color: "#a0a0a0",
+              color: "#666666",
               marginTop: "40px",
               marginBottom: "50px",
             }}
@@ -61,7 +61,7 @@ export default async function Image() {
                 margin: 0,
                 lineHeight: 1.1,
                 letterSpacing: "-0.02em",
-                color: "white",
+                color: "#111111",
               }}
             >
               ONE STOP SHOP
@@ -76,17 +76,17 @@ export default async function Image() {
                 color: "#00a651", // Geo Petroleum Green
               }}
             >
-              ENVIRONMENTAL COMPLIANCE
+              PETROLEUM EQUIPMENT
             </h1>
           </div>
 
           {/* Location & Divider line */}
           <div style={{ display: "flex", flexDirection: "column", marginBottom: "auto", width: "700px" }}>
             <div style={{ display: "flex", gap: "80px", marginBottom: "15px" }}>
-              <span style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "0.1em", color: "#e0e0e0" }}>
+              <span style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "0.1em", color: "#333333" }}>
                 HOUSTON, TX
               </span>
-              <span style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "0.1em", color: "#e0e0e0" }}>
+              <span style={{ fontSize: "22px", fontWeight: 700, letterSpacing: "0.1em", color: "#333333" }}>
                 SOUTHEAST USA
               </span>
             </div>
@@ -100,10 +100,10 @@ export default async function Image() {
 
           {/* Bottom Left Branding */}
           <div style={{ display: "flex", flexDirection: "column", marginTop: "auto", paddingBottom: "20px" }}>
-            <div style={{ fontSize: "36px", fontWeight: 800, letterSpacing: "0.05em", color: "white", marginBottom: "10px" }}>
+            <div style={{ fontSize: "36px", fontWeight: 800, letterSpacing: "0.05em", color: "#111111", marginBottom: "10px" }}>
               GEO PETROLEUM
             </div>
-            <div style={{ fontSize: "20px", fontWeight: 500, color: "#888888", letterSpacing: "0.02em" }}>
+            <div style={{ fontSize: "20px", fontWeight: 500, color: "#666666", letterSpacing: "0.02em" }}>
               Risk Assessment • Compliance • Tank Manufacturing • Canopy Imaging
             </div>
           </div>
@@ -117,29 +117,43 @@ export default async function Image() {
               width: "350px",
               height: "400px",
               display: "flex",
-              opacity: 0.2, // Subtle wireframe
+              opacity: 0.15, // Subtle wireframe
             }}
           >
             {/* SVG Wireframe of an industrial fuel tank */}
             <svg width="100%" height="100%" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
               {/* Ground line */}
-              <line x1="20" y1="450" x2="380" y2="450" stroke="white" strokeWidth="4" />
-              {/* Tank body */}
-              <rect x="80" y="100" width="240" height="350" rx="20" stroke="white" strokeWidth="4" />
-              {/* Tank top cap */}
-              <path d="M 80 120 Q 200 40 320 120" stroke="white" strokeWidth="4" />
-              {/* Level indicator */}
-              <rect x="340" y="150" width="10" height="250" stroke="white" strokeWidth="4" />
-              <line x1="330" y1="200" x2="350" y2="200" stroke="white" strokeWidth="4" />
-              <line x1="330" y1="250" x2="350" y2="250" stroke="white" strokeWidth="4" />
-              <line x1="330" y1="300" x2="350" y2="300" stroke="white" strokeWidth="4" />
-              <line x1="330" y1="350" x2="350" y2="350" stroke="white" strokeWidth="4" />
-              {/* Piping */}
-              <path d="M 120 100 L 120 50 L 50 50 L 50 450" stroke="white" strokeWidth="4" />
-              <path d="M 280 100 L 280 70 L 360 70 L 360 450" stroke="white" strokeWidth="4" />
-              {/* Base supports */}
-              <rect x="100" y="450" width="40" height="20" stroke="white" strokeWidth="4" />
-              <rect x="260" y="450" width="40" height="20" stroke="white" strokeWidth="4" />
+              <line x1="20" y1="450" x2="380" y2="450" stroke="#111111" strokeWidth="4" />
+              
+              {/* Canopy Roof */}
+              <rect x="40" y="60" width="320" height="40" stroke="#111111" strokeWidth="4" />
+              
+              {/* Canopy Pillars */}
+              <line x1="100" y1="100" x2="100" y2="450" stroke="#111111" strokeWidth="4" />
+              <line x1="300" y1="100" x2="300" y2="450" stroke="#111111" strokeWidth="4" />
+              
+              {/* Pump Island (Base) */}
+              <rect x="150" y="420" width="100" height="30" stroke="#111111" strokeWidth="4" />
+              
+              {/* Pump Body */}
+              <rect x="165" y="240" width="70" height="180" stroke="#111111" strokeWidth="4" />
+              
+              {/* Pump Top / Display Area */}
+              <rect x="165" y="240" width="70" height="70" stroke="#111111" strokeWidth="4" />
+              
+              {/* Display Screens */}
+              <rect x="175" y="255" width="50" height="15" stroke="#111111" strokeWidth="4" />
+              <rect x="175" y="280" width="50" height="15" stroke="#111111" strokeWidth="4" />
+              
+              {/* Pump Hose loop */}
+              <path d="M 235 320 C 280 320, 280 400, 245 400" stroke="#111111" strokeWidth="4" fill="none" />
+              
+              {/* Nozzle resting on the pump */}
+              <rect x="235" y="380" width="12" height="25" stroke="#111111" strokeWidth="4" />
+              
+              {/* Diagonal support beams for canopy */}
+              <line x1="100" y1="140" x2="140" y2="100" stroke="#111111" strokeWidth="4" />
+              <line x1="300" y1="140" x2="260" y2="100" stroke="#111111" strokeWidth="4" />
             </svg>
           </div>
         </div>
