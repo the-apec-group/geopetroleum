@@ -16,8 +16,25 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "GeoPetroleum",
-  description: "Your one-stop shop for petroleum solutions with an eco-friendly approach.",
+  metadataBase: new URL("https://www.geopetroleum.com"),
+  title: {
+    default: "Geo Petroleum | Environmental & Petroleum Solutions",
+    template: "%s | Geo Petroleum",
+  },
+  description: "Houston-based petroleum and environmental company offering risk assessment, compliance, canopy imaging, and fuel tank manufacturing across Texas and the Southeast.",
+  openGraph: {
+    title: "Geo Petroleum",
+    description: "Your one-stop shop for environmental operations and petroleum services.",
+    url: "https://www.geopetroleum.com",
+    siteName: "Geo Petroleum",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Geo Petroleum",
+    description: "Your one-stop shop for environmental operations and petroleum services.",
+  },
 };
 
 export default function RootLayout({
