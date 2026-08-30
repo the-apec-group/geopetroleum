@@ -131,3 +131,5 @@ Commit your code and push to the `main` branch. If using Vercel, it will auto-de
 * **Important design decisions**: The site relies heavily on Tailwind CSS for styling and Framer Motion for micro-interactions. Keep animations subtle and professional.
 * **Middleware**: Be careful when adding new routes. Check `src/middleware.ts` to ensure your new route doesn't clash with the legacy `goneUrls` list.
 * **Areas that need refactoring**: As the site grows, consider extracting shared UI elements (like buttons and inputs) into a dedicated UI library (e.g., shadcn/ui) within `src/components/ui/` rather than keeping everything in the root `components` folder.
+
+<!-- Vercel Trigger 20260831063339 -->
