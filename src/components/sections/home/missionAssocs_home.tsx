@@ -8,18 +8,21 @@ const ASSOCIATIONS = [
     src: "/logos/associations/PEI.webp",
     alt: "Petroleum Equipment Institute",
     name: "Petroleum Equipment Institute (PEI)",
+    href: "https://pei.org/",
     width: 80,
   },
   {
     src: "/logos/associations/TFFA.webp",
     alt: "Texas Food & Fuel Association",
     name: "Texas Food & Fuel Association",
+    href: "https://www.tffa.com/",
     width: 100,
   },
   {
     src: "/logos/associations/GHRA.webp",
     alt: "GHRA",
     name: "Greater Houston Retailers Cooperative (GHRA)",
+    href: "https://www.ghraonline.com/",
     width: 90,
   },
 ];
@@ -129,15 +132,18 @@ const MissionAssocs_Home = () => {
 
           {/* Association list */}
           <ul className="flex flex-col items-center lg:items-start gap-3 mb-6">
-            {ASSOCIATIONS.map(({ alt, name }) => (
+            {ASSOCIATIONS.map(({ alt, name, href }) => (
               <li key={alt} className="flex items-center gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                <span
-                  className="text-[#555]"
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#555] hover:text-primary transition-colors underline-offset-4 hover:underline"
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
                 >
                   {name}
-                </span>
+                </a>
               </li>
             ))}
           </ul>
@@ -150,17 +156,25 @@ const MissionAssocs_Home = () => {
             professional excellence in every project we deliver.
           </p>
 
-          {/* Logos — big, clean, no container */}
+          {/* Logos — big, clean, linked */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8">
-            {ASSOCIATIONS.map(({ src, alt, width }) => (
-              <Image
+            {ASSOCIATIONS.map(({ src, alt, width, href }) => (
+              <a
                 key={alt}
-                src={src}
-                alt={alt}
-                width={width * 1.6}
-                height={width * 1.6}
-                className="object-contain hover:scale-110 transition-transform duration-300"
-              />
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={alt}
+                className="inline-block transition-transform duration-300 hover:scale-110"
+              >
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={width * 1.6}
+                  height={width * 1.6}
+                  className="object-contain"
+                />
+              </a>
             ))}
           </div>
         </motion.div>

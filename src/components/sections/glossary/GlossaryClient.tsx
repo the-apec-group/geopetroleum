@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, BookOpen, ShieldCheck, ChevronRight, X, ArrowUpRight, BookMarked } from "lucide-react";
+import { Search, BookOpen, ShieldCheck, ChevronRight, X, ArrowUpRight, BookMarked, Table } from "lucide-react";
 import { GLOSSARY_CATEGORIES, GLOSSARY_TERMS } from "@/data/glossary";
 
 export default function GlossaryClient() {
@@ -188,6 +188,15 @@ export default function GlossaryClient() {
                           >
                             {item.category}
                           </span>
+                          {item.comparisonTable && (
+                            <span
+                              className="inline-flex items-center gap-1 text-[11px] text-primary font-bold uppercase tracking-wider bg-primary/10 px-2.5 py-1 border border-primary/25"
+                              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                            >
+                              <Table className="w-3 h-3" />
+                              Spec Table Included
+                            </span>
+                          )}
                         </div>
                         <span className="text-[11px] font-bold text-[#aaa]">
                           #{String(index + 1).padStart(2, "0")}
@@ -231,6 +240,51 @@ export default function GlossaryClient() {
                               </span>
                               <p className="text-[#444] text-[13.5px] leading-relaxed">{item.fullDetails}</p>
                             </div>
+
+                            {/* Structured Comparison Table */}
+                            {item.comparisonTable && (
+                              <div className="pt-2">
+                                <span
+                                  className="font-bold text-[#1a1a1a] block mb-2 uppercase tracking-wider text-[11px]"
+                                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                                >
+                                  {item.comparisonTable.caption || "Technical Specification & Comparison Matrix:"}
+                                </span>
+                                <div className="overflow-x-auto border border-[#e0e0e0] bg-[#faf9f5] shadow-xs">
+                                  <table className="w-full text-left text-xs border-collapse">
+                                    <thead>
+                                      <tr className="bg-[#1a1a1a] text-white">
+                                        {item.comparisonTable.headers.map((h, idx) => (
+                                          <th
+                                            key={idx}
+                                            className="py-2.5 px-3 font-semibold uppercase tracking-wider border-b border-[#333] whitespace-nowrap"
+                                            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                                          >
+                                            {h}
+                                          </th>
+                                        ))}
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-[#e5e4de]">
+                                      {item.comparisonTable.rows.map((row, rIdx) => (
+                                        <tr key={rIdx} className={rIdx % 2 === 0 ? "bg-white" : "bg-[#f5f4f0]"}>
+                                          {row.map((cell, cIdx) => (
+                                            <td
+                                              key={cIdx}
+                                              className={`py-2 px-3 text-[#333] align-top ${
+                                                cIdx === 0 ? "font-semibold text-[#1a1a1a]" : ""
+                                              }`}
+                                            >
+                                              {cell}
+                                            </td>
+                                          ))}
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            )}
 
                             {/* Standards / Authorities */}
                             {item.standards.length > 0 && (
