@@ -26,6 +26,16 @@ export default function HomeSchema() {
           "https://www.linkedin.com/company/geopetroleum",
           "https://www.facebook.com/geopetroleum",
         ],
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
+        subOrganization: {
+          "@type": "Organization",
+          name: "Metal Products USA",
+          url: "https://www.metalproductsusa.com",
+        },
       },
       {
         "@type": ["LocalBusiness", "ProfessionalService"],

@@ -27,7 +27,7 @@ const SERVICES = [
   {
     icon: Factory,
     title: "Fuel Tanks Manufacturing",
-    desc: "Precision-built aboveground and underground tanks for maximum safety and performance.",
+    desc: "Custom UL-142 & UL-2085 fuel storage tanks manufactured by our division Metal Products USA and installed to EPA & TCEQ standards by Geo Petroleum.",
     href: "https://www.metalproductsusa.com/",
   },
 ];

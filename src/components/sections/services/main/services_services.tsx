@@ -37,8 +37,8 @@ const SERVICES = [
   {
     icon: Droplets,
     num: "04",
-    title: "Fuel Tank Manufacturing",
-    desc: "We engineer, fabricate, and install heavy-duty Aboveground Storage Tanks (ASTs) and Underground Storage Tanks (USTs). Built strictly to API, UL, and EPA standards to guarantee structural integrity and spill prevention.",
+    title: "Fuel Tank Manufacturing & Installation",
+    desc: "Custom fuel storage tanks manufactured by our division Metal Products USA and turnkey installed to strict EPA and TCEQ standards by Geo Petroleum. We engineer heavy-duty Aboveground (AST) and Underground (UST) tanks built to UL-142, UL-2085, Fireguard®, and Flameshield® specifications.",
     link: "https://www.metalproductsusa.com/",
     external: true,
   },
@@ -206,6 +206,49 @@ const Services_Services = () => {
             ),
           )}
         </div>
+
+        {/* ── Integrated Ecosystem Callout ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="mt-16 relative border border-[#d8d6ce] bg-white p-6 sm:p-8 max-w-4xl mx-auto shadow-sm"
+        >
+          <div className="absolute top-0 left-0 w-full h-[3px] bg-primary" />
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="flex-1 text-center sm:text-left">
+              <span
+                className="text-[11px] font-bold tracking-[0.2em] uppercase text-primary block mb-1"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Integrated Petroleum Supply Chain
+              </span>
+              <h4
+                className="text-lg sm:text-xl font-black text-[#1a1a1a] mb-2"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                The APEC Group &middot; Geo Petroleum &middot; Metal Products USA
+              </h4>
+              <p
+                className="text-xs sm:text-sm text-[#555] leading-relaxed"
+                style={{ fontFamily: "var(--font-body), sans-serif" }}
+              >
+                Custom fuel storage tanks manufactured by <strong>Metal Products USA</strong> and installed to EPA &amp; TCEQ standards by <strong>Geo Petroleum</strong> and <strong>The APEC Group</strong>. Our integrated corporate ecosystem provides seamless, single-source accountability from precision steel tank fabrication to turnkey field installation, testing, and compliance across Texas and the Southeast.
+              </p>
+            </div>
+            <a
+              href="https://www.metalproductsusa.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#1a1a1a] text-white hover:bg-primary transition-colors text-xs font-bold uppercase tracking-wider shrink-0"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              <span>Visit Metal Products USA</span>
+              <span className="text-primary text-sm font-normal">↗</span>
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
