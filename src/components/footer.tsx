@@ -93,6 +93,31 @@ const Footer: React.FC = () => {
               </span>
             </div>
 
+            <p
+              className="text-[11.5px] text-[#777] leading-relaxed max-w-[280px]"
+              style={{ fontFamily: "var(--font-body), sans-serif" }}
+            >
+              Member of{" "}
+              <a
+                href="https://www.theapecgroup.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#aaa] hover:text-primary transition-colors underline-offset-2 hover:underline"
+              >
+                The APEC Group
+              </a>{" "}
+              &middot; Partnered with{" "}
+              <a
+                href="https://www.metalproductsusa.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#aaa] hover:text-primary transition-colors underline-offset-2 hover:underline"
+              >
+                Metal Products USA
+              </a>{" "}
+              for custom UL tank fabrication.
+            </p>
+
             <div className="flex gap-2">
               <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex items-center justify-center w-8 h-8 bg-primary text-white hover:opacity-80 transition-opacity duration-200">
                 <Facebook size={18} />

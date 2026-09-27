@@ -76,6 +76,16 @@ export default function ServicesSchema() {
             sameAs: "https://www.ghraonline.com/",
           },
         ],
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
+        subOrganization: {
+          "@type": "Organization",
+          name: "Metal Products USA",
+          url: "https://www.metalproductsusa.com",
+        },
         serviceType: "Environmental Operations and Petroleum Services",
         hasOfferCatalog: {
           "@type": "OfferCatalog",
@@ -112,9 +122,9 @@ export default function ServicesSchema() {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Fuel Tanks Manufacturing",
+                name: "Fuel Tank Manufacturing & Installation",
                 description:
-                  "Custom fabrication and installation of API, AWWA, and UL 142/2085 certified aboveground (AST) and underground (UST) steel fuel storage tanks.",
+                  "Custom fuel storage tanks manufactured by division Metal Products USA and installed to EPA & TCEQ standards by Geo Petroleum and The APEC Group. Fabrication of UL 142, UL 2085, Fireguard®, and Flameshield® tanks.",
               },
             },
             {
