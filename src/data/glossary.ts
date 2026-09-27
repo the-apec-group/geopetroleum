@@ -1,3 +1,9 @@
+export interface ComparisonTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface GlossaryItem {
   id: string;
   term: string;
@@ -7,6 +13,7 @@ export interface GlossaryItem {
   fullDetails: string;
   standards: string[];
   relatedTerms?: string[];
+  comparisonTable?: ComparisonTable;
   serviceLink?: {
     label: string;
     href: string;
@@ -33,6 +40,19 @@ export const GLOSSARY_TERMS: GlossaryItem[] = [
       "Choosing between UST and AST systems depends on site acreage, fuel throughput, local zoning codes, and regulatory oversight. USTs require interstitial brine or vacuum sensors, cathodic protection, and triennial hydrostatic sump testing. ASTs require secondary dike containment, collision bollards, emergency venting under UL 142/2085, and Spill Prevention, Control, and Countermeasure (SPCC) engineering plans.",
     standards: ["TCEQ 30 TAC §334", "EPA 40 CFR Part 280", "EPA 40 CFR Part 112 (SPCC)", "PEI RP100", "PEI RP200"],
     relatedTerms: ["Underground Storage Tank (UST)", "Aboveground Storage Tank (AST)", "SPCC Plan"],
+    comparisonTable: {
+      caption: "UST vs. AST Engineering & Regulatory Comparison Matrix",
+      headers: ["Parameter / Feature", "Underground Storage Tank (UST)", "Aboveground Storage Tank (AST)"],
+      rows: [
+        ["Governing Fabrication Standard", "UL 58, UL 1316, STI-P3®, ACT-100U®", "UL 142, UL 2085, STI Fireguard®, Flameshield®"],
+        ["Real Estate / Siting Footprint", "100% Sub-surface; forecourt fully drivable", "Requires dedicated surface pad & NFPA property setbacks"],
+        ["Release Detection Method", "Continuous electronic interstitial probe & ATG (0.1/0.2 GPH)", "Direct visual inspection, interstitial vacuum/liquid gauge"],
+        ["Secondary Containment", "Double-wall tank + containment sumps (hydrostatic tested)", "Double-wall steel envelope or concrete dike / vault"],
+        ["Primary Regulatory Mandate", "TCEQ Title 30 TAC Chapter 334 / EPA 40 CFR 280", "EPA 40 CFR Part 112 (SPCC Plan) / NFPA 30 & 30A"],
+        ["Installation Capital Cost", "Higher (excavation, shoring, backfill, piping sumps)", "Lower (concrete pad, electrical hookup, impact bollards)"],
+        ["Primary Retail/Commercial Use", "High-volume retail gas stations & truck stops", "Commercial fleet yards, emergency generators, aviation depots"],
+      ],
+    },
     serviceLink: {
       label: "Explore Compliance Solutions",
       href: "/services/environmental-compliance-solutions",
@@ -81,6 +101,18 @@ export const GLOSSARY_TERMS: GlossaryItem[] = [
       "Enforced by the Texas Commission on Environmental Quality (TCEQ), Chapter 334 establishes strict requirements to prevent petroleum spills into Texas groundwater aquifers. Regulated tank owners must maintain active financial assurance, conduct 30-day periodic walkthrough inspections, submit annual tank registration renewals, and report suspected releases within 24 hours to avoid administrative enforcement penalties.",
     standards: ["30 TAC Chapter 334", "Texas Water Code Chapter 26", "EPA 40 CFR Part 280"],
     relatedTerms: ["Notice of Violation (NOV)", "Underground Storage Tank (UST)"],
+    comparisonTable: {
+      caption: "TCEQ Title 30 TAC Chapter 334 Compliance & Testing Schedule",
+      headers: ["Inspection / Testing Mandate", "Regulatory Section", "Mandatory Frequency", "Enforcement & Operational Risk"],
+      rows: [
+        ["Electronic Line Leak Detector (ELLD)", "30 TAC §334.50(b)(2)", "Annual (Every 12 mos)", "Pump shutdown; failure to trigger at 3.0 GPH incurs civil penalty"],
+        ["Stage I Vapor Recovery Pressure Decay", "30 TAC §115.221", "Annual (Every 12 mos)", "Vapor leakage violation; potential delivery hold / TCEQ NOV"],
+        ["Hydrostatic Spill Bucket Integrity", "30 TAC §334.48(g)", "Triennial (Every 36 mos)", "Cracked buckets fail liquid test; mandatory replacement"],
+        ["Containment Sump Hydrostatic Testing", "30 TAC §334.45(c)", "Triennial (Every 36 mos)", "STP and dispenser sumps must hold water level 1 hour under PEI RP1200"],
+        ["Automatic Tank Gauge (ATG) Recertification", "30 TAC §334.50(e)", "Annual (Every 12 mos)", "Console calibration, backup battery & alarm validation"],
+        ["Routine Visual Walkthrough Inspection", "30 TAC §334.48", "Every 30 Days", "Check spill buckets for fuel/debris; log ATG passing status"],
+      ],
+    },
     serviceLink: {
       label: "TCEQ Compliance Consulting",
       href: "/services/environmental-compliance-solutions",
@@ -113,6 +145,21 @@ export const GLOSSARY_TERMS: GlossaryItem[] = [
       "Municipal fire marshals and IBC/IFC building codes strictly govern where UL 142 and UL 2085 tanks may be sited. UL 142 tanks require substantial property line setbacks and secondary containment dikes. Conversely, UL 2085 insulated tanks allow reduced setbacks to property lines and public buildings, making them ideal for urban fueling facilities, commercial depots, and generator day tanks without requiring exterior concrete dikes.",
     standards: ["Underwriters Laboratories UL 142", "Underwriters Laboratories UL 2085", "NFPA 30", "NFPA 30A", "Uniform Fire Code"],
     relatedTerms: ["Fireguard® vs. Flameshield®", "Aboveground Storage Tank (AST)"],
+    comparisonTable: {
+      caption: "UL 142 vs. UL 2085 Specification & Building Code Comparison",
+      headers: ["Specification Attribute", "UL 142 Standard Tank", "UL 2085 Protected Tank", "STI Flameshield®", "STI Fireguard®"],
+      rows: [
+        ["Primary Certification", "UL 142 Steel Atmospheric", "UL 2085 Protected / Insulated", "UL 142 & SwRI 97-04 (2-hr)", "UL 2085 & SwRI 93-01 (Insulated)"],
+        ["Wall Construction", "Single or Double-Wall Steel", "Double-Wall Steel w/ Concrete Insulation", "Tight-wrap Double Steel Walls", "Double Steel w/ Lightweight Porous Concrete"],
+        ["Thermal Fire Resistance", "None (Atmospheric steel only)", "2-Hour 2,000°F furnace fire exposure", "2-Hour fire endurance (no insulation)", "2-Hour 2,000°F furnace fire endurance (75% less heat transfer)"],
+        ["Ballistic Projectile Test", "Not Tested / No Rating", "Passed 5-round .30-06 ballistic test", "Not Tested", "Passed .30-06 caliber rifle bullet test"],
+        ["Vehicle Collision Impact", "No Impact Protection", "Passed 12,000 lb truck at 10 mph test", "No Collision Protection", "Passed 12,000 lb impact test without leakage"],
+        ["Secondary Dike Required?", "Yes (or double-wall w/ setback)", "No secondary dike required", "Subject to local fire marshal AHJ", "No exterior concrete dike required"],
+        ["Property Line Setback", "Full NFPA 30 property setback", "Up to 50% setback reduction allowed", "Standard NFPA 30 setback", "Minimum property setback under IFC / NFPA 30A"],
+        ["Typical Capacity Range", "300 to 50,000 Gallons", "500 to 30,000 Gallons", "300 to 25,000 Gallons", "500 to 30,000 Gallons"],
+        ["Primary Applications", "Bulk oil, industrial waste fluids", "Commercial fleets, urban day tanks", "Farm fuel, commercial diesel", "Hospitals, mission-critical backup generators, retail depots"],
+      ],
+    },
     serviceLink: {
       label: "UL Certified Tank Fabrication",
       href: "https://www.metalproductsusa.com/",
@@ -129,6 +176,19 @@ export const GLOSSARY_TERMS: GlossaryItem[] = [
       "Both tank designs are licensed through the Steel Tank Institute (STI). Fireguard® provides 75% lower heat transfer than standard double-wall tanks, protecting fuel from boiling, auto-ignition, and vaporization during catastrophic external fires. Flameshield® provides 100% secondary containment and 2-hour fire exposure rating in a lighter-weight, lower-cost profile where full UL 2085 vehicle impact and ballistic ratings are not locally mandated.",
     standards: ["STI Fireguard®", "STI Flameshield®", "UL 2085", "UL 142", "SwRI 97-04"],
     relatedTerms: ["UL 142 vs. UL 2085", "Aboveground Storage Tank (AST)"],
+    comparisonTable: {
+      caption: "STI Fireguard® vs. STI Flameshield® Engineering Spec Comparison",
+      headers: ["Engineering Criteria", "STI Fireguard® Protected Tank", "STI Flameshield® Fire-Tested Tank"],
+      rows: [
+        ["STI License & Standard", "STI Fireguard® / UL 2085", "STI Flameshield® / UL 142 / SwRI 97-04"],
+        ["Insulation Layer", "Lightweight cellular porous concrete aggregate between walls", "Air space / tight-wrap double steel (no concrete core)"],
+        ["Furnace Fire Endurance", "2-Hour 2,000°F furnace fire test with < 260°F internal temp rise", "2-Hour fire exposure test without secondary containment rupture"],
+        ["Heat Transfer Reduction", "Reduces thermal conduction by 75% vs. raw steel", "Standard thermal conductivity through steel envelope"],
+        ["Ballistics & Impact Proof", "Certified bullet-resistant and 12,000 lb vehicle impact proof", "Fire endurance only; no vehicle impact certification"],
+        ["Weight Profile", "Heavier due to internal insulating concrete layer", "Significantly lighter; reduced shipping & rigging expense"],
+        ["Typical Siting Context", "Urban zones, lot lines, retail fueling depots, mission-critical gensets", "Industrial yards, fleet parking, rural fueling facilities"],
+      ],
+    },
     serviceLink: {
       label: "Metal Products USA Division",
       href: "https://www.metalproductsusa.com/",
@@ -145,6 +205,18 @@ export const GLOSSARY_TERMS: GlossaryItem[] = [
       "Commercial real estate lenders, petroleum station buyers, and property developers mandate Phase I ESAs to qualify for Landowner Liability Protections (LLPs) under the federal Comprehensive Environmental Response, Compensation, and Liability Act (CERCLA). The assessment does not include physical sampling but concludes with an authoritative determination of whether intrusive Phase II subsurface testing is warranted.",
     standards: ["ASTM E1527-21", "EPA 40 CFR Part 312 (AAI)", "CERCLA §101(35)(B)"],
     relatedTerms: ["Phase II ESA", "Recognized Environmental Condition (REC)"],
+    comparisonTable: {
+      caption: "Phase I ESA vs. Phase II ESA Environmental Due Diligence Comparison",
+      headers: ["Due Diligence Parameter", "Phase I ESA (Preliminary Investigation)", "Phase II ESA (Subsurface Delineation)"],
+      rows: [
+        ["Governing Industry Standard", "ASTM E1527-21 & EPA AAI (40 CFR Part 312)", "ASTM E1903-19 & TCEQ Texas Risk Reduction Program (TRRP)"],
+        ["Investigation Methodology", "Non-invasive: Historical aerials, Sanborn maps, agency databases, site inspection", "Intrusive: Soil borings, groundwater monitoring wells, sub-slab soil vapor pins"],
+        ["Laboratory Chemical Assay", "No sampling or chemical laboratory analysis performed", "VOC, BTEX, TPH, PAHs, and heavy metal chromatography testing"],
+        ["Core Objective", "Identify Recognized Environmental Conditions (RECs) and historical releases", "Confirm presence, concentration, and spatial extent of contamination plume"],
+        ["Legal Protection Conferred", "Establishes CERCLA Landowner Liability Protection (Bona Fide Prospective Purchaser)", "Quantifies environmental remediation liability and clean-up cost exposure"],
+        ["Standard Project Timeline", "10 to 15 Business Days", "3 to 5 Weeks (contingent upon laboratory assay turnaround)"],
+      ],
+    },
     serviceLink: {
       label: "Environmental Risk Assessment",
       href: "/services/environmental-risk-assessment",

@@ -28,9 +28,9 @@ export const BLOG_POSTS: BlogPost[] = [
       <p>This year introduces stricter penalties for lapsed inspections. Facilities must now ensure that their monthly walkthrough inspections are not just completed, but digitally logged in real-time. Paper logs are rapidly becoming a thing of the past.</p>
       
       <ul>
-        <li><strong>Enhanced Release Detection:</strong> Your Automatic Tank Gauge (ATG) systems must pass the new 0.1 GPH threshold tests with zero false alarms. Regulators are cracking down on older systems that produce inconclusive readings.</li>
-        <li><strong>Spill Prevention & Containment:</strong> Catch basins and spill buckets require hydrostatic testing every 3 years instead of 5 in certain high-risk zones, particularly in areas near protected groundwater sources.</li>
-        <li><strong>Stage I Vapor Recovery:</strong> Pressure decay testing requirements are becoming more rigorous. If your site utilizes Stage I vapor recovery, annual testing is critical to ensure no volatile organic compounds (VOCs) are escaping into the atmosphere.</li>
+        <li><strong>Enhanced Release Detection:</strong> Your Automatic Tank Gauge (ATG) systems—such as <strong>Veeder-Root TLS-450PLUS / TLS-350</strong> or <strong>Franklin Fueling INCON</strong> consoles—must pass the new 0.1 GPH threshold tests with zero false alarms. Regulators are cracking down on older consoles and malfunctioning magnetostrictive probes that produce inconclusive readings.</li>
+        <li><strong>Spill Prevention & Containment:</strong> Under <strong>PEI RP1200</strong> testing protocols, catch basins and <strong>OPW spill containment buckets</strong> require hydrostatic liquid testing every 3 years. Any hairline fracture that permits liquid seepage constitutes an immediate failure requiring bucket replacement.</li>
+        <li><strong>Stage I Vapor Recovery:</strong> Pressure decay testing requirements under <strong>TCEQ Title 30 TAC Chapter 115</strong> are becoming more rigorous. If your site utilizes Stage I vapor recovery, annual testing of vapor adapters, poppet valves, and pressure-vacuum (PV) vent caps is critical to ensure zero fugitive volatile organic compounds (VOCs) escape into the atmosphere.</li>
       </ul>
 
       <h3>The True Cost of Non-Compliance</h3>
@@ -93,27 +93,27 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "Keep your pumps flowing and your customers happy. These 5 simple maintenance checks prevent costly downtime.",
     content: `
       <h2>Downtime is Lost Revenue</h2>
-      <p>When a fuel dispenser goes down, you lose more than just a sale; you lose customer trust. Implementing a rigorous preventive maintenance schedule is the secret to uninterrupted operations. In today's fast-paced retail environment, customers have zero tolerance for out-of-order signs, slow flow rates, or malfunctioning card readers.</p>
+      <p>When a fuel dispenser goes down—whether a <strong>Wayne Ovation®</strong>, <strong>Wayne Helix™</strong>, or <strong>Gilbarco Encore® 700 S</strong>—you lose more than just a sale; you lose customer trust. Implementing a rigorous preventive maintenance schedule is the secret to uninterrupted operations. In today's fast-paced retail environment, customers have zero tolerance for out-of-order signs, slow flow rates, or malfunctioning card readers.</p>
       
       <p>A proactive approach to maintenance ensures that small issues are caught before they snowball into catastrophic failures. Below are the top five checks every station owner should incorporate into their monthly routine.</p>
       
       <h3>1. Filter Changes</h3>
-      <p>Clogged fuel filters lead to slow flow rates. Customers hate slow pumps and will actively avoid stations known for them. Change your particulate and water-sensing filters based on throughput (gallons pumped), not just time. If a pump starts dispensing slower than 10 gallons per minute, it's time for a filter change.</p>
+      <p>Clogged fuel filters lead to slow flow rates. Customers hate slow pumps and will actively avoid stations known for them. Change your particulate and water-sensing spin-on filters (such as PetroClear® or Cim-Tek®) based on throughput (gallons pumped), not just time. If a pump starts dispensing slower than 10 gallons per minute, it's time for an immediate filter replacement.</p>
 
-      <h3>2. Hose and Nozzle Inspections</h3>
-      <p>Your hoses and nozzles endure incredible wear and tear, being dragged across concrete and pulled at extreme angles daily. Inspect hoses daily for cracks, bulges, or leaks. Ensure the nozzle shuts off properly and the breakaway valve is fully engaged. A small leak can turn into a massive environmental hazard instantly.</p>
+      <h3>2. Hose, Breakaway, and Nozzle Inspections</h3>
+      <p>Your forecourt hoses and nozzles endure incredible mechanical wear and tear, being dragged across concrete and pulled at extreme angles daily. Daily visual inspections should verify that <strong>OPW 11A / 11B automatic shut-off nozzles</strong>, whip hoses, and safety breakaway valves are free of hairline cracks, weep hole seepage, or outer casing tears. A damaged breakaway can trigger an uncontrolled product release during a customer drive-off.</p>
 
-      <h3>3. Meter Calibration</h3>
-      <p>Over-dispensing costs you money. Under-dispensing costs you your license (and incurs massive fines from the Department of Agriculture). Mechanical wear in the meter over time will cause drift. Have your meters professionally calibrated annually by a certified technician to ensure you are giving the customer exactly what they pay for—nothing more, nothing less.</p>
+      <h3>3. Meter Calibration & Precision Proving</h3>
+      <p>Over-dispensing costs you money; under-dispensing incurs massive civil fines and license suspension from the <strong>Texas Department of Agriculture (TDA) Weights & Measures Division</strong>. Mechanical wear inside Wayne and Gilbarco hydraulic positive displacement meters causes drift over time. Have your meters professionally calibrated and serially proved annually by a certified technician using volumetric test measures.</p>
       
-      <h3>4. Point of Sale (POS) Connectivity</h3>
-      <p>Keep your card readers clean and ensure network connections are secure. Slow payment processing is a major friction point for modern consumers. Regularly inspect EMV chip readers for skimming devices, and use approved cleaning cards to keep the contacts free of dust and grime.</p>
+      <h3>4. Point of Sale (POS) & EMV Forecourt Connectivity</h3>
+      <p>Keep your dispenser payment terminals clean and ensure network connections to your <strong>Verifone Commander™</strong> or <strong>Gilbarco Passport®</strong> forecourt site controller are stable. Slow payment processing and intermittent card read errors are primary friction points for motorists. Regularly inspect outdoor EMV hybrid chip readers for tampering or skimmer overlays, and use approved technical cleaning cards to keep electronic contacts free of conductive grit.</p>
 
-      <h3>5. Vapor Recovery Checks</h3>
-      <p>Ensure boots are intact and the system is pulling a vacuum. This is critical for both environmental compliance and customer safety. A torn vapor boot not only releases harmful VOCs into the air but can also trigger alarms on your ATG system, leading to forced pump shutdowns.</p>
+      <h3>5. Vapor Recovery & Containment Sump Checks</h3>
+      <p>Ensure vapor recovery boots are intact and the system is pulling a vacuum. A torn vapor boot not only vents harmful VOCs into the forecourt air but can also trigger pressure decay alarms on your <strong>Veeder-Root TLS-450PLUS</strong> console. Simultaneously, verify that under-dispenser containment (UDC) sumps and <strong>OPW Fibrelite sumps</strong> are dry and free of pooled fuel or storm runoff.</p>
       
-      <h3>Partnering for Success</h3>
-      <p>Handling all of this in-house can be overwhelming for operators running multiple sites. Partnering with Geo Petroleum for routine maintenance ensures your equipment runs at peak efficiency year-round. Our customized maintenance plans take the guesswork out of forecourt management. Explore our <a href="/services/environmental-compliance-solutions" class="text-primary hover:underline font-semibold">comprehensive compliance solutions</a> to learn more.</p>
+      <h3>Partnering for Certified Forecourt Support</h3>
+      <p>Managing ongoing compliance across multiple sites and equipment generations is challenging for independent c-store operators and retail chains. Geo Petroleum's certified technicians provide full warranty service, meter calibrations, and preventative maintenance across major equipment manufacturers including <strong>Wayne (Dover Fueling Solutions)</strong>, <strong>OPW</strong>, <strong>Franklin Fueling Systems (FE Petro)</strong>, <strong>Veeder-Root</strong>, and <strong>Verifone</strong>. Explore our <a href="/services/environmental-compliance-solutions" class="text-primary hover:underline font-semibold">turnkey compliance solutions</a> or call 844-GEO-4040 for emergency dispatch.</p>
     `,
     date: "July 15, 2026",
     author: "Geo Petroleum Service Team",

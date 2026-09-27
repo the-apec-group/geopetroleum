@@ -59,6 +59,37 @@ export default function ECSSchema() {
           { "@type": "Place", name: "Texas" },
           { "@type": "Place", name: "Southeast USA" },
         ],
+        memberOf: [
+          {
+            "@type": "Organization",
+            name: "Petroleum Equipment Institute (PEI)",
+            sameAs: "https://pei.org/",
+          },
+          {
+            "@type": "Organization",
+            name: "Texas Food & Fuel Association",
+            sameAs: "https://www.tffa.com/",
+          },
+          {
+            "@type": "Organization",
+            name: "Greater Houston Retailers Cooperative Association (GHRA)",
+            sameAs: "https://www.ghraonline.com/",
+          },
+        ],
+        knowsAbout: [
+          "TCEQ Title 30 TAC Chapter 334",
+          "EPA 40 CFR Part 280",
+          "Underground Storage Tank (UST) Compliance",
+          "Line Leak Detector (ELLD) Annual Testing",
+          "PEI RP1200 Sump & Spill Bucket Testing",
+          "Stage I Vapor Recovery Pressure Decay",
+          "Wayne Fuel Dispensers",
+          "Dover Fueling Solutions",
+          "OPW Containment Sumps & Nozzles",
+          "Franklin Fueling Systems (FE Petro)",
+          "Veeder-Root Automatic Tank Gauges (ATG)",
+          "Verifone Forecourt POS Controllers",
+        ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Geo Petroleum Industrial Services",
@@ -69,7 +100,16 @@ export default function ECSSchema() {
                 "@type": "Service",
                 name: "Environmental Compliance Solutions",
                 description:
-                  "Comprehensive TCEQ and EPA compliance reporting, Stage I/II vapor recovery testing, hydrostatic testing, and NOV mitigation for underground storage tanks (USTs).",
+                  "Comprehensive TCEQ Title 30 TAC Chapter 334 and EPA compliance reporting, Stage I/II vapor recovery testing, hydrostatic containment testing, and NOV mitigation for underground storage tanks (USTs).",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Forecourt Equipment Preventative Maintenance & Testing",
+                description:
+                  "Authorized testing and preventative maintenance for Wayne and Dover fuel dispensers, OPW containment sumps, Franklin Fueling pumps, Veeder-Root ATGs, and Verifone site controllers across Texas.",
               },
             },
           ],

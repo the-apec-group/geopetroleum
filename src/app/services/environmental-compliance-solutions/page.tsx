@@ -7,6 +7,7 @@ import Hero_ECS from "@/components/sections/services/environmental-compliance-so
 import Intro_ECS from "@/components/sections/services/environmental-compliance-solutions/intro_ECS";
 import Choose_ECS from "@/components/sections/services/environmental-compliance-solutions/choose_ECS";
 import Services_ECS from "@/components/sections/services/environmental-compliance-solutions/services_ECS";
+import ComplianceTable_ECS from "@/components/sections/services/environmental-compliance-solutions/complianceTable_ECS";
 import Testimonial_ECS from "@/components/sections/services/environmental-compliance-solutions/testimonials_ECS";
 import FAQ_ECS from "@/components/sections/services/environmental-compliance-solutions/faq_ECS";
 
@@ -28,6 +29,7 @@ const ECS: React.FC = () => {
       <Intro_ECS />
       <Choose_ECS />
       <Services_ECS />
+      <ComplianceTable_ECS />
       <CTASection />
       <Testimonial_ECS />
       <FAQ_ECS />
