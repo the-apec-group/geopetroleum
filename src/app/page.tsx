@@ -13,11 +13,24 @@ import Industries_Home from "@/components/sections/home/industries_home";
 import FAQ_Home from "@/components/sections/home/faq_home";
 
 export const metadata: Metadata = {
-  title: "Petroleum Company in Houston | Fuel & Environmental Experts",
+  title: "Houston Petroleum Equipment, UST Installation & TCEQ Compliance | Geo Petroleum",
   description: "Geo Petroleum delivers safe, reliable petroleum and environmental services in Houston. Trusted experts for fuel systems, compliance, and infrastructure.",
   robots: "index, follow",
   alternates: {
     canonical: "https://www.geopetroleum.com/",
+  },
+  openGraph: {
+    title: "Houston Petroleum Equipment, UST Installation & TCEQ Compliance | Geo Petroleum",
+    description: "Geo Petroleum delivers safe, reliable petroleum and environmental services in Houston. Trusted experts for fuel systems, compliance, and infrastructure.",
+    url: "https://www.geopetroleum.com/",
+    siteName: "Geo Petroleum",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Houston Petroleum Equipment, UST Installation & TCEQ Compliance | Geo Petroleum",
+    description: "Geo Petroleum delivers safe, reliable petroleum and environmental services in Houston. Trusted experts for fuel systems, compliance, and infrastructure.",
   },
 };
 
