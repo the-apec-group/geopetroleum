@@ -7,27 +7,27 @@ const faqs = [
   {
     question: "What is involved in a Phase I Environmental Site Assessment (ESA)?",
     answer:
-      "A Phase I ESA identifies recognized environmental conditions (RECs) at a commercial property. We conduct historical research, site inspections, and regulatory record reviews to protect buyers from liability under the EPA's All Appropriate Inquiries (AAI) rule.",
+      "A Phase I Environmental Site Assessment (ESA) conducted by Geo Petroleum investigates historical property records, aerial photography, regulatory databases, and physical site conditions to identify Recognized Environmental Conditions (RECs). This standardized investigation satisfies EPA All Appropriate Inquiries (AAI) and ASTM E1527 standards, protecting purchasers and commercial lenders from legacy environmental liability.",
   },
   {
     question: "How often do fuel retailers need to conduct Stage I and Stage II Vapor Recovery testing in Texas?",
     answer:
-      "TCEQ regulations mandate that Stage I vapor recovery systems undergo pressure decay testing annually. While Stage II decommissioning is widespread, any active systems must pass rigorous functionality testing to prevent VOC emissions.",
+      "TCEQ regulations mandate that Texas fuel retailers perform Stage I vapor recovery testing—including pressure decay and dynamic backpressure checks—on an annual basis. For facilities retaining active Stage II recovery or completing decommissioning, Geo Petroleum performs certified validation testing to ensure full compliance with Texas Title 30 TAC Chapter 115 air quality standards.",
   },
   {
     question: "What are the compliance requirements for Underground Storage Tanks (USTs)?",
     answer:
-      "UST operators must perform monthly walkthrough inspections, annual ATG system validations, and 3-year hydrostatic testing of spill buckets and containment sumps to remain compliant with state and federal EPA guidelines.",
+      "Underground Storage Tank (UST) compliance under TCEQ Title 30 TAC Chapter 334 requires 30-day walkthrough inspections, annual automatic tank gauge (ATG) functionality calibrations, line leak detector testing, and triennial hydrostatic sump and spill bucket testing. Geo Petroleum provides certified full-cycle monitoring, recordkeeping, and testing to prevent tank system failures and administrative enforcement actions.",
   },
   {
     question: "Does Geo Petroleum manufacture UL-listed Aboveground Storage Tanks (ASTs)?",
     answer:
-      "Yes, through our dedicated manufacturing division, we engineer and fabricate custom ASTs that strictly adhere to UL 142, UL 2085, and API standards, ensuring maximum fire resistance and secondary containment.",
+      "Geo Petroleum engineers and fabricates custom aboveground storage tanks (ASTs) adhering strictly to Underwriters Laboratories UL 142, UL 2085 2-hour fire-rated (Fireguard®), and Flameshield® standards. Our Houston manufacturing facility produces single-wall and double-wall steel storage vessels equipped with emergency venting, interstitial monitoring, and turn-key fuel dispenser skid assemblies.",
   },
   {
     question: "Why should a gas station upgrade to flush-mount LED canopy lighting?",
     answer:
-      "Upgrading to high-efficiency LED flush mounts reduces energy consumption by up to 60%, drastically lowers maintenance costs by eliminating bug-catchers, and provides a brighter, safer forecourt that attracts more nighttime traffic.",
+      "Commercial gas stations upgrading to flush-mount LED canopy fixtures reduce forecourt electrical power demand by up to 65% while delivering uniform, glare-free luminaire coverage exceeding 30 foot-candles. Geo Petroleum’s IP65-rated LED retrofits eliminate ongoing ballasting maintenance, seal canopy decking against moisture and insect infiltration, and enhance driver safety.",
   },
 ];
 

@@ -38,5 +38,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/services/canopy-imaging-solutions`,
       lastModified: new Date(),
     },
+    {
+      url: `${baseUrl}/glossary`,
+      lastModified: new Date(),
+    },
   ]
 }

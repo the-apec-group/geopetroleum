@@ -4,11 +4,31 @@ import FAQ from "@/components/faq";
 import { motion } from "framer-motion";
 
 const faqs = [
-  { question: "Do you handle both design and installation?", answer: "Yes, Geo Petroleum handles both design and installation. Our in-house team manages every step, from concept and custom canopy design to fabrication and on-site installation." },
-  { question: "Can you refurbish or update an existing canopy?", answer: "Absolutely. Geo Petroleum can refurbish, rebrand, modernize, or retrofit your current canopy with new fascia, framing, or lighting systems." },
-  { question: "Where do you offer canopy imaging services?", answer: "We proudly serve Houston, TX, and surrounding regions across Texas and the Southeast with our canopy imaging services." },
-  { question: "Are your materials weather- and UV-resistant?", answer: "Yes — all materials used by Geo Petroleum are engineered to withstand Texas sun, wind, and storms while retaining their vibrant colors over time." },
-  { question: "Can you integrate lighting or digital signage?", answer: "Yes — we specialize in LED canopy lighting, energy-efficient systems, and digital display integration that attract more customers to your station." },
+  {
+    question: "Do you handle both design and installation?",
+    answer:
+      "Geo Petroleum provides fully integrated architectural design, precision engineering, custom fabrication, and turnkey on-site installation for commercial gas station canopies across Texas. Our dedicated construction teams manage civil foundations, structural steel framing, electrical rough-ins, and final brand fascia cladding under a single accountable contract.",
+  },
+  {
+    question: "Can you refurbish or update an existing canopy?",
+    answer:
+      "Geo Petroleum engineers custom canopy retrofits, structural reinforcement, fascia replacement, and complete brand conversions over existing forecourt structures without requiring total teardowns. We upgrade aging sheet-metal framing with premium architectural ACM composite panels and modern high-output LED lighting to revitalize commercial forecourts cost-effectively.",
+  },
+  {
+    question: "Where do you offer canopy imaging services?",
+    answer:
+      "Geo Petroleum delivers commercial canopy design, fabrication, and installation services throughout Houston, the State of Texas, and across the Southeast United States. Our mobile installation crews and specialized equipment fleet provide rapid project turnaround for multi-site retail fueling chains and independent service stations.",
+  },
+  {
+    question: "Are your materials weather- and UV-resistant?",
+    answer:
+      "Geo Petroleum fabricates canopies utilizing premium fluoropolymer-coated Aluminum Composite Material (ACM) panels engineered to resist intense Texas ultraviolet exposure, coastal salt fog, and 140+ MPH hurricane-force winds. Our structural materials carry Class A fire ratings and warrantied colorfast finishes that prevent chalking, peeling, and corrosion.",
+  },
+  {
+    question: "Can you integrate lighting or digital signage?",
+    answer:
+      "Geo Petroleum integrates high-output flush-mount LED canopy luminaires, perimeter LED contour banding, and dynamic digital price signs directly into your forecourt canopy architecture. Our energy-efficient photometric lighting layouts maximize illumination at dispenser bays, eliminate forecourt shadow zones, and lower commercial electric utility overhead.",
+  },
 ];
 
 const FAQ_CIS = () => {

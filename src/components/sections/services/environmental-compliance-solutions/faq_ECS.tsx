@@ -6,27 +6,33 @@ import { motion } from "framer-motion";
 const faqs = [
   {
     question: "Who do you serve with your environmental compliance services?",
-    answer: "Geo Petroleum provides environmental compliance services to fuel retailers, distributors, fleet operators, and industrial clients throughout Houston and the Southeast.",
+    answer:
+      "Geo Petroleum delivers environmental compliance services to commercial fuel retailers, convenience store chains, petroleum jobbers, fleet operations, municipal transit authorities, and industrial petrochemical plants throughout Houston and Texas. Our credentialed environmental compliance specialists tailor testing, monitoring, and compliance documentation to meet each facility's unique operational profile.",
   },
   {
     question: "Can you handle all compliance paperwork and permitting?",
-    answer: "Yes, our experts at Geo Petroleum manage all compliance paperwork, reports, permits, and documentation so your site remains 100% compliant and inspection-ready.",
+    answer:
+      "Geo Petroleum manages complete regulatory paperwork, state operating registrations, spill prevention plans, and annual compliance submissions directly with the Texas Commission on Environmental Quality (TCEQ) and EPA. We prepare, submit, and archive digital documentation to ensure your fueling facility maintains an active, violation-free operating certificate.",
   },
   {
     question: "Do you provide spill prevention and response?",
-    answer: "Absolutely. We develop comprehensive spill prevention systems, emergency response plans, and cleanup strategies to minimize downtime and environmental risk.",
+    answer:
+      "Geo Petroleum engineers comprehensive Spill Prevention, Control, and Countermeasure (SPCC) plans, containment inspections, and 24/7 rapid emergency spill remediation services for commercial and industrial fueling operations across Texas. In the event of a release, our HAZMAT response technicians immediately contain petroleum discharges, isolate leaks, and fulfill mandatory state reporting.",
   },
   {
     question: "Are your services specific to Texas regulations?",
-    answer: "Yes — our Houston-based team understands EPA, TCEQ, and city-level requirements across Texas, ensuring complete local compliance.",
+    answer:
+      "Geo Petroleum specializes in Texas environmental regulations, strictly aligning all field testing and compliance monitoring with TCEQ Title 30 TAC Chapter 334 and Texas Health and Safety Codes. Our deep institutional knowledge of regional TCEQ offices across Houston, Austin, and San Antonio ensures rapid resolution of municipal and state regulatory requirements.",
   },
   {
     question: "Do you test both underground and aboveground tanks?",
-    answer: "Yes — Geo Petroleum's certified technicians perform both UST (underground) and AST (aboveground) testing, including leak detection and tank integrity evaluations.",
+    answer:
+      "Geo Petroleum certified technicians perform diagnostic testing and integrity evaluations for both Underground Storage Tanks (USTs) and Aboveground Storage Tanks (ASTs) in compliance with EPA, PEI RP100/RP200, and STI SP001 standards. Our diagnostic suite covers hydrostatic spill bucket testing, interstitial vacuum checks, overfill prevention inspections, and cathodic corrosion protection monitoring.",
   },
   {
     question: "What makes Geo Petroleum different from other environmental companies in Houston, TX?",
-    answer: "Unlike most environmental companies in Houston, TX, Geo Petroleum provides end-to-end compliance support — from tank testing to full remediation — under one roof.",
+    answer:
+      "Geo Petroleum is a single-source petroleum contractor in Houston providing turnkey integration across environmental compliance, tank testing, in-house tank manufacturing, and commercial canopy imaging under one organization. Rather than outsourcing repairs, our licensed specialists diagnose violations, fabricate replacement infrastructure, and execute environmental remediation with zero third-party delay.",
   },
 ];
 
