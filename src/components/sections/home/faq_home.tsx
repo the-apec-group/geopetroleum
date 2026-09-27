@@ -8,32 +8,32 @@ const FAQ_Home = () => {
     {
       question: "What types of fuel retail and industrial clients does Geo Petroleum serve in Texas?",
       answer:
-        "Geo Petroleum partners with commercial fuel retailers, independent distributors, heavy fleet operators, municipalities, and large-scale industrial facilities across Houston, Texas, and the greater Southeast region.",
+        "Geo Petroleum serves commercial fuel retailers, independent c-store operators, bulk petroleum distributors, fleet fueling depots, municipalities, and industrial facilities across Houston, Texas, and the Gulf Coast region. Our turnkey solutions support both private enterprises and public sector infrastructure with dedicated regulatory, engineering, and maintenance expertise.",
     },
     {
       question: "What are the core environmental and petroleum services provided by Geo Petroleum?",
       answer:
-        "We provide end-to-end turnkey solutions, including TCEQ/EPA environmental compliance testing, fuel system installations, preventative maintenance, risk assessments, and modern gas station canopy design.",
+        "Geo Petroleum provides comprehensive petroleum infrastructure and environmental engineering services, including Phase I/II Environmental Site Assessments (ESAs), TCEQ compliance testing, custom UL-certified fuel tank fabrication, and turnkey canopy imaging systems. We oversee projects from initial environmental due diligence through commercial commissioning and ongoing compliance management.",
     },
     {
       question: "How does Geo Petroleum ensure compliance with TCEQ and EPA regulations?",
       answer:
-        "Our certified technicians conduct rigorous hydrostatic testing, Stage I/II vapor recovery checks, and ATG monitor validations. We handle all compliance paperwork and digital reporting to ensure you avoid notices of violation (NOVs) and costly fines.",
+        "Geo Petroleum ensures compliance with Texas Commission on Environmental Quality (TCEQ) standards through certified Stage I/II vapor recovery testing, hydrostatic tank testing, ATG monitor certifications, and direct submission of regulatory documentation. Our certified inspectors resolve compliance gaps proactively to prevent notices of violation (NOVs) and costly municipal fines.",
     },
     {
       question: "Do you offer preventative maintenance for fuel dispensers and UST systems?",
       answer:
-        "Yes. We offer customized, scheduled maintenance programs for Underground Storage Tanks (USTs) and fuel dispensers, including filter changes, meter calibration, and emergency spill response to eliminate costly operational downtime.",
+        "Geo Petroleum provides structured preventative maintenance programs for underground storage tank (UST) systems and retail fuel dispensers, including precision meter calibration, filter changes, leak detector validation, and cathodic protection monitoring. Scheduled routine service keeps fueling operations continuous, safe, and fully compliant with state and federal fire safety standards.",
     },
     {
       question: "Can Geo Petroleum upgrade our existing gas station canopy and lighting?",
       answer:
-        "Absolutely. Our design division specializes in canopy imaging, high-efficiency flush-mount LED upgrades, and custom Aluminum Composite Material (ACM) panel integration to enhance your brand's curb appeal and nighttime safety.",
+        "Geo Petroleum modernizes commercial gas station canopies through high-efficiency flush-mount LED fixture retrofits, architectural Aluminum Composite Material (ACM) fascia panels, structural repairs, and complete brand reimaging. Our engineered upgrades dramatically reduce commercial utility costs while improving nighttime forecourt visibility, customer safety, and retail sales volume.",
     },
     {
       question: "Are your environmental technicians available for emergency spill response?",
       answer:
-        "Yes, our hazardous material and environmental response teams are available 24/7 to mitigate spills, repair active leaks, and coordinate immediate remediation efforts to protect your site and the surrounding environment.",
+        "Geo Petroleum deploys 24/7 emergency environmental response teams across Houston and Texas to contain hazardous fuel releases, repair active piping and tank leaks, and execute immediate site mitigation. Our certified technicians rapidly stabilize the spill perimeter, coordinate regulatory notifications, and initiate required soil and groundwater remediation protocols.",
     },
   ];
 

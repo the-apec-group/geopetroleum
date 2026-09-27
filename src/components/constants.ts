@@ -3,6 +3,7 @@ export const NAV_LINKS = [
   { label: "Services", path: "/services" },
   { label: "Careers", path: "/careers" },
   { label: "Blog", path: "/blogs" },
+  { label: "Glossary", path: "/glossary" },
   { label: "Contact", path: "/contact" },
 ];
 

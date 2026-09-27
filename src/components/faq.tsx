@@ -32,6 +32,9 @@ const FAQItemComponent: React.FC<{
 
   return (
     <div
+      itemScope
+      itemProp="mainEntity"
+      itemType="https://schema.org/Question"
       className={`relative border bg-white overflow-hidden transition-all duration-300
         ${
           isOpen
@@ -69,6 +72,7 @@ const FAQItemComponent: React.FC<{
             {String(index + 1).padStart(2, "0")}
           </span>
           <span
+            itemProp="name"
             className={`text-[15px] font-bold transition-colors duration-200 ${
               isOpen ? "text-primary" : "text-[#1a1a1a]"
             }`}
@@ -102,10 +106,13 @@ const FAQItemComponent: React.FC<{
       >
         <div
           ref={contentRef}
+          itemScope
+          itemProp="acceptedAnswer"
+          itemType="https://schema.org/Answer"
           className="pl-16 pr-6 pb-5 text-[#555] text-[14px] leading-relaxed"
           style={{ fontFamily: "var(--font-body), sans-serif" }}
         >
-          {faq.answer}
+          <div itemProp="text">{faq.answer}</div>
         </div>
       </motion.div>
     </div>
@@ -122,7 +129,11 @@ const FAQ: React.FC<FAQProps> = ({ faqs }) => {
   };
 
   return (
-    <div className="space-y-3">
+    <div
+      itemScope
+      itemType="https://schema.org/FAQPage"
+      className="space-y-3"
+    >
       {faqs.map((faq, index) => (
         <FAQItemComponent
           key={index}

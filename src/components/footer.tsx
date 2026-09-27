@@ -241,6 +241,8 @@ const Footer: React.FC = () => {
               © {new Date().getFullYear()} Geo Petroleum. All rights reserved.
             </span>
             <div className="flex items-center gap-4 text-[11px] text-[#888]" style={{ fontFamily: "var(--font-body), sans-serif" }}>
+              <Link href="/glossary" className="hover:text-primary transition-colors">Glossary</Link>
+              <span>|</span>
               <Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link>
               <span>|</span>
               <Link href="/terms-of-use" className="hover:text-primary transition-colors">Terms of Use</Link>
