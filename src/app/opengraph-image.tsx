@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "Geo Petroleum - Environmental & Petroleum Solutions";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -32,11 +31,10 @@ export default async function Image() {
             backgroundImage:
               "linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px)",
             backgroundSize: "40px 40px",
-            zIndex: 0,
           }}
         />
 
-        <div style={{ display: "flex", flexDirection: "column", zIndex: 1, width: "100%", height: "100%", position: "relative" }}>
+        <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", position: "relative" }}>
           
           {/* Top small text */}
           <div
