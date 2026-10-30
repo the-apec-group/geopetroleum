@@ -46,7 +46,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "August 10, 2026",
     author: "Geo Petroleum Compliance Team",
     authorRole: "Certified Environmental Consultant",
-    authorLinkedIn: "https://www.linkedin.com/company/geo-petroleum",
+    authorLinkedIn: "https://www.linkedin.com/company/geopetroleum",
     category: "Compliance",
     image: "/images/blogs/compliance.jpg"
   },
@@ -82,7 +82,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "July 28, 2026",
     author: "Design & Construction Division",
     authorRole: "Lead Architectural Engineer",
-    authorLinkedIn: "https://www.linkedin.com/company/geo-petroleum",
+    authorLinkedIn: "https://www.linkedin.com/company/geopetroleum",
     category: "Design",
     image: "/images/blogs/canopy.jpg"
   },
@@ -118,7 +118,7 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "July 15, 2026",
     author: "Geo Petroleum Service Team",
     authorRole: "Senior UST Technician",
-    authorLinkedIn: "https://www.linkedin.com/company/geo-petroleum",
+    authorLinkedIn: "https://www.linkedin.com/company/geopetroleum",
     category: "Maintenance",
     image: "/images/blogs/safety.jpg"
   }

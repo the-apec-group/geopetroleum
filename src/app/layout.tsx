@@ -1,39 +1,64 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
-import CookieConsent from "@/components/cookieConsent";
+import { Montserrat, Open_Sans } from "next/font/google";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+import Header from "@/components/header";
+import Footer from "@/components/footer";
+import CookieConsent from "@/components/cookieConsent";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
-  display: "swap",
+  weight: ["600", "700", "800"],
+});
+
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  variable: "--font-body",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.geopetroleum.com"),
   title: {
-    default: "Geo Petroleum | Environmental & Petroleum Solutions",
+    default: "Geo Petroleum | Environmental & Petroleum Solutions in Houston, TX",
     template: "%s | Geo Petroleum",
   },
-  description: "Houston-based petroleum and environmental company offering risk assessment, compliance, canopy imaging, and fuel tank manufacturing across Texas and the Southeast.",
+  description:
+    "Geo Petroleum delivers environmental risk assessments, TCEQ compliance solutions, UL-certified fuel tank manufacturing, and custom gas station canopy imaging across Houston, Texas, and the Southeast.",
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+    other: [
+      {
+        rel: "android-chrome",
+        url: "/android-chrome-192x192.png",
+        sizes: "192x192",
+      },
+      {
+        rel: "android-chrome",
+        url: "/android-chrome-512x512.png",
+        sizes: "512x512",
+      },
+    ],
+  },
   openGraph: {
-    title: "Geo Petroleum",
-    description: "Your one-stop shop for environmental operations and petroleum services.",
+    type: "website",
+    locale: "en_US",
     url: "https://www.geopetroleum.com",
     siteName: "Geo Petroleum",
-    locale: "en_US",
-    type: "website",
+    title: "Geo Petroleum | Environmental & Petroleum Solutions in Houston, TX",
+    description:
+      "Turnkey environmental compliance, Phase I & II ESAs, custom fuel tank fabrication, and commercial gas station canopy imaging across Texas and the Southeast.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Geo Petroleum",
-    description: "Your one-stop shop for environmental operations and petroleum services.",
+    title: "Geo Petroleum | Environmental & Petroleum Solutions in Houston, TX",
+    description:
+      "Turnkey environmental compliance, Phase I & II ESAs, custom fuel tank fabrication, and commercial gas station canopy imaging across Texas and the Southeast.",
   },
 };
 
@@ -43,9 +68,41 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${montserrat.variable} antialiased`}>
-        {children}
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${openSans.variable}`}
+      data-scroll-behavior="smooth"
+    >
+      <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms.txt"
+          title="LLM Context Summary"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          href="/llms-full.txt"
+          title="LLM Full Knowledge Corpus"
+        />
+        <link
+          rel="alternate"
+          type="application/json"
+          href="/api/llm"
+          title="Structured AI Knowledge API"
+        />
+      </head>
+      <body className="antialiased flex flex-col min-h-screen">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-3 focus:bg-primary focus:text-white focus:font-bold focus:text-xs focus:uppercase focus:tracking-widest focus:shadow-lg"
+        >
+          Skip to main content
+        </a>
+        <Header />
+        <div className="grow">{children}</div>
+        <Footer />
         <CookieConsent />
       </body>
     </html>

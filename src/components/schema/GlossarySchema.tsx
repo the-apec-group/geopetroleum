@@ -1,39 +1,48 @@
 import SchemaMarkup from "./SchemaMarkup";
 
-interface GlossaryTermData {
+export interface GlossaryTermData {
   name: string;
   termCode: string;
   description: string;
   category: string;
 }
 
-export default function GlossarySchema({ terms }: { terms: GlossaryTermData[] }) {
+export default function GlossarySchema({
+  terms,
+}: {
+  terms: GlossaryTermData[];
+}) {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": ["LocalBusiness", "ProfessionalService"],
-        "@id": "https://www.geopetroleum.com#localbusiness",
+        "@id": "https://www.geopetroleum.com/#localbusiness",
         name: "Geo Petroleum",
         url: "https://www.geopetroleum.com",
         telephone: "844-GEO-4040",
         email: "info@geopetroleum.com",
+        parentOrganization: {
+          "@type": "Organization",
+          name: "The APEC Group",
+          url: "https://www.theapecgroup.com",
+        },
         logo: {
           "@type": "ImageObject",
           url: "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp",
         },
         address: {
           "@type": "PostalAddress",
-          streetAddress: "40 Lyerly Street",
+          streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
           addressLocality: "Houston",
           addressRegion: "TX",
-          postalCode: "77022",
+          postalCode: "77086",
           addressCountry: "US",
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 29.834282,
-          longitude: -95.381341,
+          latitude: 29.9381,
+          longitude: -95.5186,
         },
         openingHoursSpecification: [
           {
@@ -99,7 +108,8 @@ export default function GlossarySchema({ terms }: { terms: GlossaryTermData[] })
           name: term.name,
           termCode: term.termCode,
           description: term.description,
-          inDefinedTermSet: "https://www.geopetroleum.com/glossary#definedTermSet",
+          inDefinedTermSet:
+            "https://www.geopetroleum.com/glossary#definedTermSet",
         })),
       },
     ],

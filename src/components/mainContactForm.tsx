@@ -1,44 +1,60 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle, AlertCircle } from "lucide-react";
+import React, { useState } from "react";
+import { Send } from "lucide-react";
 
-interface ContactFormData {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-}
+const COOLDOWN_MS = 30_000;
 
-const FIELDS = [
-  { name: "name", label: "Your Name", type: "text", required: true },
-  { name: "email", label: "Email Address", type: "email", required: true },
-  { name: "phone", label: "Phone Number", type: "text", required: false },
-] as const;
-
-export default function MainContactForm() {
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: "",
+const MainContactForm: React.FC = () => {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    companyName: "",
     email: "",
     phone: "",
     message: "",
   });
+
+  const [focused, setFocused] = useState<{ [key: string]: boolean }>({});
   const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [focused, setFocused] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [lastSubmittedAt, setLastSubmittedAt] = useState<number>(0);
+
+  const handleFocus = (field: string) =>
+    setFocused({ ...focused, [field]: true });
+  const handleBlur = (field: string) => {
+    if (!formData[field as keyof typeof formData]) {
+      setFocused({ ...focused, [field]: false });
+    }
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(false);
-    setLoading(true);
+    setSubmitting(true);
+    setError(null);
+
+    const formElement = e.target as HTMLFormElement;
+    const honeypot = (
+      formElement.elements.namedItem("_gotcha") as HTMLInputElement | null
+    )?.value;
+    if (honeypot) {
+      setSubmitting(false);
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastSubmittedAt < COOLDOWN_MS) {
+      setError("Please wait 30 seconds before submitting another message.");
+      setSubmitting(false);
+      return;
+    }
 
     try {
       const response = await fetch("https://formspree.io/f/xvgwjjke", {
@@ -51,155 +67,230 @@ export default function MainContactForm() {
       });
 
       if (response.ok) {
+        setLastSubmittedAt(Date.now());
         setSubmitted(true);
-        setFormData({ name: "", email: "", phone: "", message: "" });
-        setTimeout(() => setSubmitted(false), 5000);
+        setFormData({
+          fullName: "",
+          companyName: "",
+          email: "",
+          phone: "",
+          message: "",
+        });
+        setFocused({});
       } else {
-        setError(true);
+        setError("Oops! Something went wrong. Please try again.");
       }
     } catch {
-      setError(true);
+      setError("Network error. Please try again.");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Honeypot for spam protection */}
-      <input type="text" name="_gotcha" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+  const fields = [
+    {
+      name: "fullName",
+      label: "Full Name",
+      type: "text",
+      required: true,
+      maxLength: 100,
+      autoComplete: "name",
+    },
+    {
+      name: "companyName",
+      label: "Company Name",
+      type: "text",
+      required: true,
+      maxLength: 100,
+      autoComplete: "organization",
+    },
+    {
+      name: "email",
+      label: "Email Address",
+      type: "email",
+      required: true,
+      maxLength: 150,
+      autoComplete: "email",
+    },
+    {
+      name: "phone",
+      label: "Phone Number",
+      type: "tel",
+      required: false,
+      maxLength: 30,
+      autoComplete: "tel",
+    },
+  ];
 
-      {/* Input fields */}
-      {FIELDS.map(({ name, label, type, required }) => (
-        <div key={name} className="relative">
-          <label
-            htmlFor={name}
-            className={`absolute left-4 transition-all duration-200 pointer-events-none
-              ${focused === name || formData[name]
-                ? "top-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary"
-                : "top-4 text-[13px] text-[#999]"
-              }`}
+  const isActive = (name: string) =>
+    focused[name] || !!formData[name as keyof typeof formData];
+
+  return (
+    <div id="MainContactForm" className="w-full">
+      <div className="relative border border-[#d8d8d8] bg-white p-8 sm:p-10">
+        {/* Corner notches */}
+        <div className="absolute -top-px -left-px w-5 h-5 bg-primary" />
+        <div className="absolute -top-px -right-px w-5 h-5 bg-primary" />
+        <div className="absolute -bottom-px -left-px w-5 h-5 bg-primary" />
+        <div className="absolute -bottom-px -right-px w-5 h-5 bg-primary" />
+        {/* Top bar */}
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-primary" />
+
+        {/* Form header */}
+        <div className="mb-8">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="h-px w-6 bg-primary" />
+            <span
+              className="text-[10px] font-bold tracking-[0.22em] uppercase text-primary"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Get In Touch
+            </span>
+          </div>
+          <h3
+            className="text-xl sm:text-2xl font-black text-[#1a1a1a]"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            {label}
-            {required && " *"}
-          </label>
-          <input
-            id={name}
-            type={type}
-            name={name}
-            value={formData[name]}
-            onChange={handleChange}
-            onFocus={() => setFocused(name)}
-            onBlur={() => setFocused(null)}
-            required={required}
-            className={`w-full pt-6 pb-2 px-4 bg-[#f9f9f7] border-b-2 outline-none
-                        text-[14px] text-[#1a1a1a] transition-all duration-200
-                        ${focused === name
-                ? "border-primary bg-white"
-                : "border-[#e0e0e0] hover:border-[#ccc]"
-              }`}
-            style={{ fontFamily: "var(--font-body), sans-serif" }}
-          />
+            Send Us a Message
+          </h3>
         </div>
-      ))}
 
-      {/* Message */}
-      <div className="relative">
-        <label
-          htmlFor="message"
-          className={`absolute left-4 transition-all duration-200 pointer-events-none
-            ${focused === "message" || formData.message
-              ? "top-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-primary"
-              : "top-4 text-[13px] text-[#999]"
-            }`}
-          style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-        >
-          Message *
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          value={formData.message}
-          onChange={handleChange}
-          onFocus={() => setFocused("message")}
-          onBlur={() => setFocused(null)}
-          required
-          rows={4}
-          className={`w-full pt-6 pb-3 px-4 bg-[#f9f9f7] border-b-2 outline-none resize-none
-                      text-[14px] text-[#1a1a1a] transition-all duration-200
-                      ${focused === "message"
-              ? "border-primary bg-white"
-              : "border-[#e0e0e0] hover:border-[#ccc]"
-            }`}
-          style={{ fontFamily: "var(--font-body), sans-serif" }}
-        />
-      </div>
-
-      {/* Submit */}
-      <button
-        type="submit"
-        disabled={loading}
-        className="group w-full flex items-center justify-center gap-3 px-7 py-4
-                   bg-primary text-white
-                   font-bold text-sm uppercase tracking-widest
-                   transition-all duration-300 hover:bg-[#008f45] disabled:opacity-60 disabled:cursor-not-allowed"
-        style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-      >
-        {loading ? (
-          <>
-            <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
-            Sending...
-          </>
-        ) : (
-          <>
-            Send Message
-            <span className="text-base leading-none transition-transform duration-300 group-hover:translate-x-1">
-              →
-            </span>
-          </>
-        )}
-      </button>
-
-      {/* Feedback */}
-      <AnimatePresence>
+        {/* Status messages */}
         {submitted && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="flex items-center gap-3 p-4 bg-primary/10 border border-primary/30"
+          <div
             role="alert"
             aria-live="polite"
+            className="mb-6 p-4 border-l-4 border-primary bg-primary/5 text-[#1a1a1a] text-sm font-medium"
           >
-            <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-            <p
-              className="text-[13px] text-primary font-semibold"
-              style={{ fontFamily: "var(--font-body), sans-serif" }}
-            >
-              Thank you! Your message has been sent successfully.
-            </p>
-          </motion.div>
+            ✓ Thank you! Your message has been sent. We&apos;ll be in touch
+            shortly.
+          </div>
         )}
         {error && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="flex items-center gap-3 p-4 bg-red-50 border border-red-200"
+          <div
             role="alert"
-            aria-live="polite"
+            aria-live="assertive"
+            className="mb-6 p-4 border-l-4 border-red-500 bg-red-50 text-red-700 text-sm font-medium"
           >
-            <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
-            <p
-              className="text-[13px] text-red-600 font-semibold"
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-5">
+          {/* Anti-spam Honeypot */}
+          <input
+            type="text"
+            name="_gotcha"
+            style={{ display: "none" }}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+
+          {/* 2-col grid for top 4 fields */}
+          <div className="grid sm:grid-cols-2 gap-5">
+            {fields.map(
+              ({ name, label, type, required, maxLength, autoComplete }) => (
+                <div key={name} className="relative">
+                  <label
+                    htmlFor={`contact-${name}`}
+                    className={`absolute left-4 pointer-events-none transition-all duration-200 font-medium z-10
+                    ${
+                      isActive(name)
+                        ? "-top-2.5 text-[11px] bg-white px-1 text-primary font-bold"
+                        : "top-3.5 text-sm text-[#595959]"
+                    }`}
+                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  >
+                    {label}
+                    {required && " *"}
+                  </label>
+                  <input
+                    id={`contact-${name}`}
+                    type={type}
+                    name={name}
+                    value={formData[name as keyof typeof formData]}
+                    onFocus={() => handleFocus(name)}
+                    onBlur={() => handleBlur(name)}
+                    onChange={handleChange}
+                    required={required}
+                    maxLength={maxLength}
+                    autoComplete={autoComplete}
+                    className={`w-full px-4 py-3.5 text-sm text-[#1a1a1a] bg-[#f9f9f7] border transition-colors duration-200 focus:outline-none focus:bg-white
+                    ${
+                      isActive(name)
+                        ? "border-primary bg-white"
+                        : "border-[#e0e0e0] hover:border-[#c0c0c0]"
+                    }`}
+                    style={{ fontFamily: "var(--font-body), sans-serif" }}
+                  />
+                </div>
+              ),
+            )}
+          </div>
+
+          {/* Message textarea */}
+          <div className="relative">
+            <label
+              htmlFor="contact-message"
+              className={`absolute left-4 pointer-events-none transition-all duration-200 font-medium z-10
+                ${
+                  isActive("message")
+                    ? "-top-2.5 text-[11px] bg-white px-1 text-primary font-bold"
+                    : "top-3.5 text-sm text-[#595959]"
+                }`}
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Project Details or Message *
+            </label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={5}
+              value={formData.message}
+              onFocus={() => handleFocus("message")}
+              onBlur={() => handleBlur("message")}
+              onChange={handleChange}
+              required
+              maxLength={2000}
+              className={`w-full px-4 py-3.5 text-sm text-[#1a1a1a] bg-[#f9f9f7] border transition-colors duration-200 focus:outline-none focus:bg-white resize-none
+                ${
+                  isActive("message")
+                    ? "border-primary bg-white"
+                    : "border-[#e0e0e0] hover:border-[#c0c0c0]"
+                }`}
+              style={{ fontFamily: "var(--font-body), sans-serif" }}
+            />
+          </div>
+
+          {/* Submit */}
+          <div className="flex items-center justify-between gap-4 pt-1">
+            <span
+              className="text-[11px] text-[#595959]"
               style={{ fontFamily: "var(--font-body), sans-serif" }}
             >
-              Something went wrong. Please try again later.
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </form>
+              * Required fields
+            </span>
+            <button
+              type="submit"
+              disabled={submitting}
+              className={`group inline-flex items-center gap-3 px-8 py-4
+                         bg-primary text-white font-bold text-xs uppercase tracking-widest
+                         transition-all duration-300 cursor-pointer
+                         ${
+                           submitting
+                             ? "opacity-50 cursor-not-allowed"
+                             : "hover:bg-[#008f45] hover:gap-4"
+                         }`}
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              {submitting ? "Sending..." : "Send Message"}
+              <Send className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
   );
-}
+};
+
+export default MainContactForm;

@@ -1,24 +1,53 @@
-// app/robots.txt/route.ts
-import { NextResponse } from 'next/server'
+import { NextResponse } from "next/server";
 
-export function GET() {
-  const body = `
-User-agent: *
-Disallow: /cgi-bin/
+export async function GET() {
+  const content = `User-agent: *
+Allow: /
 Disallow: /admin/
-Disallow: /login
-Disallow: /register
-Disallow: /cart
-Disallow: /checkout
-Disallow: /*?*
+Disallow: /_next/
+
+# Explicit AI & Answer Engine Crawler Access (GEO / AEO)
+User-agent: GPTBot
 Allow: /
 
-Sitemap: ${process.env.NEXT_PUBLIC_SITE_URL || 'https://www.geopetroleum.com'}/sitemap.xml
-  `.trim()
+User-agent: OAI-SearchBot
+Allow: /
 
-  return new NextResponse(body, {
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# Sitemaps & AI Knowledge Discovery
+Sitemap: https://www.geopetroleum.com/sitemap.xml
+# LLMs-Txt: https://www.geopetroleum.com/llms.txt
+# LLMs-Full-Txt: https://www.geopetroleum.com/llms-full.txt
+# AI-Knowledge-API: https://www.geopetroleum.com/api/llm
+`;
+
+  return new NextResponse(content, {
     headers: {
-      'Content-Type': 'text/plain',
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800",
     },
-  })
+  });
 }

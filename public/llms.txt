@@ -1,46 +1,33 @@
 # Geo Petroleum
 
-> The One-Stop-Shop for Petroleum & Environmental Solutions in Houston, Texas and the Southeast.
+> Geo Petroleum (founded in 1990, headquartered in Houston, TX, and a core operating company of The APEC Group) is a premier full-service environmental and petroleum infrastructure provider serving Texas and the Southeast United States. For over 35 years, we have delivered turnkey solutions in environmental risk assessments (Phase I & II ESAs), TCEQ and EPA regulatory compliance, custom UL-listed fuel tank manufacturing (UST & AST), and commercial gas station canopy imaging.
 
-Geo Petroleum is a premier provider of environmental compliance, risk assessment, and petroleum infrastructure solutions. Founded in 1988, we hold a 100% compliance rate, a zero-incident safety record, and over 35 years of industry experience. 
+## Machine-Readable AI & RAG Endpoints
+- [Full Technical Corpus (llms-full.txt)](https://www.geopetroleum.com/llms-full.txt): Self-contained technical manual including TCEQ Title 30 TAC Chapter 334 schedules, UL 142 vs. UL 2085 tank specifications, Phase I/II ESA matrices, and full glossary definitions.
+- [Structured JSON Knowledge API (/api/llm)](https://www.geopetroleum.com/api/llm): Programmatic JSON endpoint for AI agents and RAG pipelines (supports `?q=<search>` and `?section=entity|services|glossary|blogs|faqs`).
+- [XML Sitemap](https://www.geopetroleum.com/sitemap.xml): Canonical URL index of all public pages and technical articles.
 
-We serve fuel retailers, gas stations, distributors, fleet operators, industrial sites, and municipalities.
+## Core Services & Solutions
+- [All Petroleum & Environmental Services](https://www.geopetroleum.com/services): Overview of turnkey petroleum infrastructure, environmental compliance, tank fabrication, and canopy engineering services.
+- [Environmental Risk Assessment (Phase I & II ESA)](https://www.geopetroleum.com/services/environmental-risk-assessment): ASTM E1527-21 Phase I & ASTM E1903 Phase II Environmental Site Assessments, soil and groundwater sampling, UST/AST risk evaluations, and environmental remediation in Houston and across Texas.
+- [Environmental Compliance Solutions (TCEQ & EPA)](https://www.geopetroleum.com/services/environmental-compliance-solutions): Turnkey TCEQ Title 30 TAC Chapter 334 and EPA 40 CFR Part 280/112 compliance testing, Stage I/II vapor recovery testing, hydrostatic sump/spill bucket testing, ATG calibration, SPCC plans, and Notice of Violation (NOV) resolution.
+- [Canopy Imaging Solutions](https://www.geopetroleum.com/services/canopy-imaging-solutions): Custom commercial gas station canopy design, structural steel fabrication, Kynar 500® ACM fascia cladding, DLC-listed flush-mount LED lighting retrofits, and brand reimaging.
+- [Fuel Tank Manufacturing (Metal Products USA)](https://www.metalproductsusa.com/): Precision-engineered UL 142, UL 2085 (STI Fireguard®), and STI Flameshield® aboveground and underground storage tanks fabricated in Houston, TX.
 
-## Core Services
+## Technical Reference & Industry Insights
+- [Petroleum & Environmental Compliance Glossary](https://www.geopetroleum.com/glossary): Authoritative definitions and engineering comparison tables for UST, AST, TCEQ TAC 334, SPCC, UL 142 vs. UL 2085, Fireguard® vs. Flameshield®, Phase I/II ESA, REC, Stage I/II Vapor Recovery, ATG, NOV, Hydrostatic Testing, Cathodic Protection, ACM Fascia, and LED Retrofits.
+- [Geo Petroleum Insights & Blog](https://www.geopetroleum.com/blogs): Technical articles and regulatory guides authored by licensed Professional Geologists (P.G.), Professional Engineers (P.E.), and PEI-certified specialists.
+- [The Ultimate Guide to TCEQ Environmental Compliance in 2026](https://www.geopetroleum.com/blogs/2026-tceq-compliance-guide): Mandatory Texas UST/AST testing intervals, Stage I vapor recovery rules, and 30-day walkthrough inspection checklists.
+- [How Modern Canopy Imaging Boosts Gas Station Foot Traffic](https://www.geopetroleum.com/blogs/modern-gas-station-canopy-design): ROI analysis of ACM fascia cladding and IP65 flush-mount LED canopy retrofits.
+- [5 Signs Your Fuel Dispensers Need Immediate Preventive Maintenance](https://www.geopetroleum.com/blogs/preventive-maintenance-fuel-dispensers): Diagnostic warning signs for meter drift, clogged filters, ELLD trips, and containment sump water ingress.
 
-### 1. Environmental Compliance Solutions
-Full-service environmental compliance management. We handle:
-- Inspection and permitting for EPA, TCEQ, and city-level requirements.
-- Underground Storage Tank (UST) and Aboveground Storage Tank (AST) testing.
-- Leak detection, tank integrity evaluations, and spill prevention systems.
-
-### 2. Environmental Risk Assessments
-Professional risk assessments to detect and mitigate environmental hazards before they become costly.
-- Phase I and Phase II Environmental Site Assessments (ESAs) for property transactions.
-- Soil sampling, site inspection, and groundwater monitoring.
-- Complete remediation and corrective action planning.
-
-### 3. Canopy Imaging Solutions
-End-to-end fuel station canopy design, fabrication, and installation.
-- Weather and UV-resistant materials engineered for Texas climates.
-- Rebranding, modernization, and retrofitting of existing canopies.
-- LED canopy lighting and digital signage integration.
-
-## Key Facts
-- **Location:** Headquartered at 40 Lyerly Street, Houston, TX 77022.
-- **Service Area:** Houston, Texas, and the greater Southeast USA.
-- **Contact:** 844-GEO-4040 | info@geopetroleum.com
-- **Safety Record:** Zero incidents in over 35 years.
-
-## Executive Statement
-"We built Geo Petroleum on the foundation that environmental compliance and petroleum engineering must operate with a zero-margin for error. Our clients trust us because we do not compromise on safety or precision." — Executive Leadership, Geo Petroleum
-
-## Important Links
-- [Home](https://www.geopetroleum.com/)
-- [Services Overview](https://www.geopetroleum.com/services)
-- [Environmental Risk Assessments](https://www.geopetroleum.com/services/environmental-risk-assessment)
-- [Environmental Compliance Solutions](https://www.geopetroleum.com/services/environmental-compliance-solutions)
-- [Canopy Imaging Solutions](https://www.geopetroleum.com/services/canopy-imaging-solutions)
-- [Insights & Blogs](https://www.geopetroleum.com/blogs)
-- [Careers](https://www.geopetroleum.com/careers)
-- [Contact Us](https://www.geopetroleum.com/contact)
+## Corporate & Contact Information
+- [Homepage](https://www.geopetroleum.com/): Company overview, core competencies, industry memberships (PEI, TFFA, GHRA), and client testimonials.
+- [Contact Geo Petroleum](https://www.geopetroleum.com/contact): Request a consultation or project estimate.
+- [Careers at Geo Petroleum](https://www.geopetroleum.com/careers): Job opportunities for environmental consultants, compliance technicians, and canopy fabricators in Houston, TX.
+- [Privacy Policy](https://www.geopetroleum.com/privacy-policy): Corporate data handling and privacy standards.
+- [Terms of Use](https://www.geopetroleum.com/terms-of-use): Website terms and conditions.
+- **Headquarters:** 5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086
+- **Toll-Free Phone:** 844-GEO-4040
+- **Email:** info@geopetroleum.com
+- **Parent Organization:** [The APEC Group](https://www.theapecgroup.com)
