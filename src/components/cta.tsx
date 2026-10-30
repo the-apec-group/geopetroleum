@@ -22,6 +22,7 @@ const ScrollToContactButton = () => {
 
   return (
     <button
+      type="button"
       onClick={handleClick}
       className="group inline-flex items-center gap-3 bg-white text-[#1a1a1a]
                  px-8 py-4 font-bold text-sm uppercase tracking-widest cursor-pointer
@@ -103,7 +104,7 @@ const CTASection = () => {
           </h2>
 
           <p
-            className="mt-4 text-[#aaa] text-base sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed"
+            className="mt-4 text-[#b5b5b5] text-base sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed"
             style={{ fontFamily: "var(--font-body), sans-serif" }}
           >
             At <span className="text-white font-semibold">Geo Petroleum</span>,
@@ -121,7 +122,7 @@ const CTASection = () => {
                 <Phone className="w-3.5 h-3.5" />
               </span>
               <span
-                className="text-[13px] text-[#999] group-hover:text-white transition-colors duration-200"
+                className="text-[13px] text-[#b5b5b5] group-hover:text-white transition-colors duration-200"
                 style={{ fontFamily: "var(--font-body), sans-serif" }}
               >
                 844-GEO-4040
@@ -138,7 +139,7 @@ const CTASection = () => {
                 <Mail className="w-3.5 h-3.5" />
               </span>
               <span
-                className="text-[13px] text-[#999] group-hover:text-white transition-colors duration-200"
+                className="text-[13px] text-[#b5b5b5] group-hover:text-white transition-colors duration-200"
                 style={{ fontFamily: "var(--font-body), sans-serif" }}
               >
                 info@geopetroleum.com
@@ -159,7 +160,7 @@ const CTASection = () => {
 
           {/* Small reassurance line */}
           <p
-            className="mt-3 text-center text-[11px] text-[#555] tracking-wide uppercase"
+            className="mt-3 text-center text-[11px] text-[#a3a3a3] tracking-wide uppercase"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
             No commitment required

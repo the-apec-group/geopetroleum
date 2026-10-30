@@ -6,7 +6,6 @@ import Image from "next/image";
 const Hero_ERA: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-[#f5f4f0] flex items-center">
-
       {/* ── Engineering grid texture ── */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.18]"
@@ -38,6 +37,7 @@ const Hero_ERA: React.FC = () => {
           alt="Environmental Risk Assessment"
           fill
           priority
+          sizes="100vw"
           className="object-cover object-center opacity-40 hidden lg:block"
         />
       </div>
@@ -51,10 +51,11 @@ const Hero_ERA: React.FC = () => {
       </div>
 
       {/* ── Main content ── */}
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16
+      <div
+        className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16
                       pt-32 pb-24 lg:pt-40 lg:pb-28
-                      flex flex-col lg:flex-row items-center justify-between gap-14 lg:gap-16">
-
+                      flex flex-col lg:flex-row items-center justify-between gap-14 lg:gap-16"
+      >
         {/* LEFT: Text */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -84,18 +85,34 @@ const Hero_ERA: React.FC = () => {
             <div className="h-[3px] w-14 bg-accent" />
           </div>
 
-          <div className="space-y-4 text-[#555] text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0"
-            style={{ fontFamily: "var(--font-body), sans-serif" }}>
+          <div
+            className="space-y-4 text-[#555] text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0"
+            style={{ fontFamily: "var(--font-body), sans-serif" }}
+          >
             <p>
-              With <span className="font-semibold text-[#1a1a1a]">35+ years of experience</span> in petroleum
-              systems and environmental safety, <span className="font-semibold text-[#1a1a1a]">Geo Petroleum</span> helps
-              businesses across <span className="font-semibold text-[#1a1a1a]">Houston, Texas, and the Southeast</span> identify,
-              manage, and mitigate environmental risks before they become costly problems.
+              With{" "}
+              <span className="font-semibold text-[#1a1a1a]">
+                35+ years of experience
+              </span>{" "}
+              in petroleum systems and environmental safety,{" "}
+              <span className="font-semibold text-[#1a1a1a]">
+                Geo Petroleum
+              </span>{" "}
+              helps businesses across{" "}
+              <span className="font-semibold text-[#1a1a1a]">
+                Houston, Texas, and the Southeast
+              </span>{" "}
+              identify, manage, and mitigate environmental risks before they
+              become costly problems.
             </p>
             <p>
-              Our <span className="font-semibold text-[#1a1a1a]">environmental consultants in Houston</span> combine
-              field-tested expertise with data-driven analysis to help you maintain compliance, protect assets,
-              and safeguard your community.
+              Our{" "}
+              <span className="font-semibold text-[#1a1a1a]">
+                environmental consultants in Houston
+              </span>{" "}
+              combine field-tested expertise with data-driven analysis to help
+              you maintain compliance, protect assets, and safeguard your
+              community.
             </p>
           </div>
         </motion.div>
@@ -131,7 +148,7 @@ const Hero_ERA: React.FC = () => {
                   {s.value}
                 </span>
                 <span
-                  className="text-[10px] uppercase tracking-[0.2em] text-[#999]"
+                  className="text-[10px] uppercase tracking-[0.2em] text-[#595959]"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   {s.label}
@@ -154,13 +171,20 @@ const Hero_ERA: React.FC = () => {
             <div className="h-[3px] w-full bg-primary" />
             <div className="px-5 py-4">
               <p
-                className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#aaa] mb-2"
+                className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-2"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 Compliance Standards Met
               </p>
               <div className="flex flex-wrap gap-2">
-                {["EPA", "TCEQ", "Phase I ESA", "Phase II ESA", "SPCC", "LPST"].map((tag) => (
+                {[
+                  "EPA",
+                  "TCEQ",
+                  "Phase I ESA",
+                  "Phase II ESA",
+                  "SPCC",
+                  "LPST",
+                ].map((tag) => (
                   <span
                     key={tag}
                     className="text-[11px] font-bold px-2.5 py-1 border border-primary/30
@@ -183,8 +207,10 @@ const Hero_ERA: React.FC = () => {
         transition={{ duration: 0.7, delay: 0.5 }}
         className="absolute bottom-0 left-0 right-0 z-20 bg-primary"
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-4
-                        flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div
+          className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-4
+                        flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
           <p
             className="text-white text-sm font-bold uppercase tracking-wider text-center sm:text-left"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -193,13 +219,12 @@ const Hero_ERA: React.FC = () => {
           </p>
           <div className="flex items-center gap-3 shrink-0">
             <div className="h-px w-8 bg-white opacity-30" />
-            <span className="text-white text-[10px] uppercase tracking-widest opacity-70">
+            <span className="text-white text-[10px] uppercase tracking-widest opacity-85">
               Licensed · Certified · Insured
             </span>
           </div>
         </div>
       </motion.div>
-
     </section>
   );
 };

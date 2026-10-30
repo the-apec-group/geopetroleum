@@ -79,10 +79,10 @@ const Hero_Services = () => {
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
             Petroleum &amp; Environmental
-            <span className="text-primary">&nbsp;Services That Power,&nbsp;</span>
-            <span className="text-primary">Protect, </span> and
-            Future-Proof
-
+            <span className="text-primary">
+              &nbsp;Services That Power,&nbsp;
+            </span>
+            <span className="text-primary">Protect, </span> and Future-Proof
             Your Business
           </h1>
 
@@ -110,6 +110,7 @@ const Hero_Services = () => {
             className="mt-10 flex justify-center xl:justify-start"
           >
             <button
+              type="button"
               onClick={scrollToServices}
               className="group inline-flex items-center gap-3 px-7 py-4
                          bg-primary text-white
@@ -176,6 +177,7 @@ const Hero_Services = () => {
               },
             ].map(({ num, title, sub }, i) => (
               <motion.button
+                type="button"
                 key={i}
                 initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -186,7 +188,7 @@ const Hero_Services = () => {
                            hover:bg-[#f9fdf9] transition-colors duration-200 text-left"
               >
                 <span
-                  className="text-[11px] font-black text-primary opacity-50 group-hover:opacity-100 transition-opacity w-6 shrink-0"
+                  className="text-[11px] font-black text-primary opacity-70 group-hover:opacity-100 transition-opacity w-6 shrink-0"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   {num}
@@ -199,13 +201,13 @@ const Hero_Services = () => {
                     {title}
                   </p>
                   <p
-                    className="text-[11px] text-[#999] mt-0.5"
+                    className="text-[11px] text-[#595959] mt-0.5"
                     style={{ fontFamily: "var(--font-body), sans-serif" }}
                   >
                     {sub}
                   </p>
                 </div>
-                <span className="text-[#ccc] group-hover:text-primary group-hover:translate-x-1 transition-all duration-200 text-sm shrink-0">
+                <span className="text-[#595959] group-hover:text-primary group-hover:translate-x-1 transition-all duration-200 text-sm shrink-0">
                   →
                 </span>
               </motion.button>
@@ -214,7 +216,7 @@ const Hero_Services = () => {
             {/* Panel footer */}
             <div className="px-6 py-3 bg-[#f9f9f7] border-t border-[#f0f0f0] flex items-center justify-between">
               <span
-                className="text-[10px] uppercase tracking-[0.18em] text-[#aaa]"
+                className="text-[10px] uppercase tracking-[0.18em] text-[#595959]"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 4 Service Areas
@@ -248,7 +250,7 @@ const Hero_Services = () => {
           </p>
           <div className="flex items-center gap-3 shrink-0">
             <div className="h-px w-8 bg-white opacity-30" />
-            <span className="text-white text-[10px] uppercase tracking-widest opacity-70">
+            <span className="text-white text-[10px] uppercase tracking-widest opacity-85">
               Licensed · Insured · Certified
             </span>
           </div>

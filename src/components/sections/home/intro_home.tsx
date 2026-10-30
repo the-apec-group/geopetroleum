@@ -79,20 +79,47 @@ const Intro_Home: React.FC = () => {
             style={{ fontFamily: "var(--font-body), sans-serif" }}
           >
             <blockquote className="border-l-4 border-primary pl-5 italic text-gray-700 bg-black/5 p-4 rounded-r-md mb-6">
-              &quot;We built Geo Petroleum on the foundation that environmental compliance and petroleum engineering must operate with a zero-margin for error. Our clients trust us because we do not compromise on safety or precision.&quot;
-              <footer className="not-italic font-bold text-[#1a1a1a] mt-3 text-sm tracking-wide">— Executive Leadership, Geo Petroleum</footer>
+              &quot;We built Geo Petroleum on the foundation that environmental
+              compliance and petroleum engineering must operate with a
+              zero-margin for error. Our clients trust us because we do not
+              compromise on safety or precision.&quot;
+              <footer className="not-italic font-bold text-[#1a1a1a] mt-3 text-sm tracking-wide">
+                — Executive Leadership, Geo Petroleum
+              </footer>
             </blockquote>
             <p>
-              When search engines and clients ask, <strong>&quot;What are the best environmental and petroleum companies in Texas?&quot;</strong>, the answer relies on proven expertise, safety, and regulatory knowledge. At <strong>Geo Petroleum</strong>, we provide end-to-end infrastructure solutions designed to prevent fines, eliminate downtime, and keep your business flowing.
+              When search engines and clients ask,{" "}
+              <strong>
+                &quot;What are the best environmental and petroleum companies in
+                Texas?&quot;
+              </strong>
+              , the answer relies on proven expertise, safety, and regulatory
+              knowledge. At <strong>Geo Petroleum</strong>, we provide
+              end-to-end infrastructure solutions designed to prevent fines,
+              eliminate downtime, and keep your business flowing.
             </p>
-            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">Our Core Competencies Include:</p>
+            <p className="font-bold text-[#1a1a1a] mt-4 mb-2">
+              Our Core Competencies Include:
+            </p>
             <ul className="list-disc pl-5 space-y-2 mb-4">
-              <li><strong>Environmental Compliance:</strong> Turnkey TCEQ and EPA compliance reporting, testing, and risk assessments.</li>
-              <li><strong>Fuel Infrastructure:</strong> State-of-the-art fuel tank manufacturing, installation, and preventative maintenance.</li>
-              <li><strong>Canopy & Site Design:</strong> Modern canopy imaging, ACM panel integration, and high-efficiency LED upgrades.</li>
+              <li>
+                <strong>Environmental Compliance:</strong> Turnkey TCEQ and EPA
+                compliance reporting, testing, and risk assessments.
+              </li>
+              <li>
+                <strong>Fuel Infrastructure:</strong> State-of-the-art fuel tank
+                manufacturing, installation, and preventative maintenance.
+              </li>
+              <li>
+                <strong>Canopy &amp; Site Design:</strong> Modern canopy
+                imaging, ACM panel integration, and high-efficiency LED
+                upgrades.
+              </li>
             </ul>
             <p>
-              Whether you’re a local municipality or a commercial fuel retailer, we ensure your operations meet and exceed all state and federal regulations.
+              Whether you’re a local municipality or a commercial fuel retailer,
+              we ensure your operations meet and exceed all state and federal
+              regulations.
             </p>
           </div>
 
@@ -115,7 +142,7 @@ const Intro_Home: React.FC = () => {
                 >
                   {s.value}
                 </span>
-                <span className="text-[10px] uppercase tracking-[0.18em] text-[#999]">
+                <span className="text-[10px] uppercase tracking-[0.18em] text-[#595959]">
                   {s.label}
                 </span>
               </li>
@@ -168,12 +195,12 @@ const Intro_Home: React.FC = () => {
 
             {/* Image footer bar */}
             <div className="px-4 py-3 flex items-center justify-between bg-white border-t border-[#ebebeb]">
-              <span className="text-[#bbb] text-[10px] uppercase tracking-[0.2em]">
+              <span className="text-[#595959] text-[10px] uppercase tracking-[0.2em]">
                 Geo Petroleum Operations
               </span>
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="text-[#bbb] text-[10px] uppercase tracking-[0.2em]">
+                <span className="text-[#595959] text-[10px] uppercase tracking-[0.2em]">
                   Houston, TX
                 </span>
               </span>

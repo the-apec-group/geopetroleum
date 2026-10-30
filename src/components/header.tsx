@@ -1,367 +1,420 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { Phone, Menu, X, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import { NAV_LINKS as _NAV_LINKS, SERVICE_LINKS } from "@/components/constants";
-
-const NAV_LINKS = _NAV_LINKS.map(({ label, path }) => ({
-  label: label.toUpperCase(),
-  path,
-}));
+import { usePathname } from "next/navigation";
+import { NAV_ITEMS } from "@/components/constants";
+import { ChevronDown, Menu, X, Phone } from "lucide-react";
 
 const Header: React.FC = () => {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
+  const [desktopSubOpen, setDesktopSubOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [isLargeScreen, setIsLargeScreen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const checkScreenSize = () => setIsLargeScreen(window.innerWidth >= 1024);
-    checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
-    return () => window.removeEventListener("resize", checkScreenSize);
-  }, []);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 10);
-      if (isLargeScreen) {
-        setIsVisible(lastScrollY > currentScrollY || currentScrollY < 10);
-      }
-      setLastScrollY(currentScrollY);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY, isLargeScreen]);
+  const toggleSubMenu = (label: string) =>
+    setOpenSubMenu(openSubMenu === label ? null : label);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setDesktopSubOpen(null);
       }
     };
-    if (isOpen) {
-      document.addEventListener("keydown", handleKeyDown);
-    }
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen]);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
-  const isActive = (path: string) => {
-    if (path === "/") return pathname === "/";
-    return pathname === path || pathname.startsWith(path + "/");
-  };
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+    setOpenSubMenu(null);
+    setDesktopSubOpen(null);
+  }, [pathname]);
+
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(href));
 
   return (
     <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isLargeScreen
-          ? isVisible
-            ? "translate-y-0"
-            : "-translate-y-full"
-          : "translate-y-0"
-      } ${scrolled ? "shadow-[0_2px_20px_rgba(0,0,0,0.08)]" : ""}`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300
+        ${
+          scrolled
+            ? "bg-white border-b border-[#e0e0e0] shadow-[0_2px_20px_rgba(0,0,0,0.07)]"
+            : "bg-white/95 backdrop-blur-md border-b border-[#ebebeb]"
+        }`}
     >
-      {/* ── Thin primary accent line at very top ── */}
-      <div className="h-[3px] w-full bg-primary" />
-
-      {/* ── Main bar ── */}
+      {/* ── Top utility bar — collapses on scroll ── */}
       <div
-        className={`relative flex items-center justify-between px-4 lg:px-8 xl:px-14 h-16 lg:h-[68px] transition-all duration-300 ${
-          scrolled ? "bg-white/95 backdrop-blur-md" : "bg-[#f5f4f0]"
+        className={`bg-[#1a1a1a] text-white overflow-hidden transition-all duration-300 ${
+          scrolled ? "max-h-0 py-0" : "max-h-10 py-2"
         }`}
       >
-        {/* Subtle grid texture overlay */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.18]"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px)
-            `,
-            backgroundSize: "32px 32px",
-          }}
-        />
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
+          <span
+            className="text-[11px] text-[#b5b5b5] tracking-widest uppercase hidden sm:block"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Trusted Environmental &amp; Petroleum Solutions — Houston, TX
+          </span>
+          <div className="flex items-center gap-6 ml-auto">
+            <a
+              href="tel:844-GEO-4040"
+              className="flex items-center gap-2 text-[11px] font-bold text-primary hover:text-white transition-colors duration-200 tracking-wider"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              <Phone className="w-3 h-3" />
+              844-GEO-4040
+            </a>
+            <span className="text-[#666] text-xs hidden sm:block">|</span>
+            <a
+              href="mailto:info@geopetroleum.com"
+              className="text-[11px] text-[#b5b5b5] hover:text-white transition-colors duration-200 hidden sm:block"
+              style={{ fontFamily: "var(--font-body), sans-serif" }}
+            >
+              info@geopetroleum.com
+            </a>
+          </div>
+        </div>
+      </div>
 
-        {/* ── LEFT: Logo + Nav ── */}
-        <div className="relative flex items-center gap-8 h-full">
+      {/* ── Main nav bar ── */}
+      <div className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
+        {/* Green left accent line */}
+        <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-primary" />
+
+        <div
+          className={`flex items-center justify-between transition-all duration-300 ${
+            scrolled ? "h-16" : "h-20"
+          }`}
+        >
           {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0">
+          <Link href="/" className="shrink-0 flex items-center">
             <Image
               src="/logos/components/header/Geo-Petroleum.webp"
-              alt="Geo Petroleum Logo"
-              width={227}
-              height={208}
+              alt="Geo Petroleum"
+              width={200}
+              height={70}
               priority
-              className="w-auto h-9 lg:h-11 hover:opacity-90 transition-opacity duration-200"
+              style={{ height: "auto" }}
+              className={`w-auto transition-all duration-300 ${
+                scrolled ? "max-h-10" : "max-h-13"
+              }`}
             />
           </Link>
 
-          {/* Vertical divider */}
-          <div className="hidden lg:block h-8 w-px bg-[#d8d8d8]" />
+          {/* Desktop nav */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-1"
+          >
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item.href);
 
-          {/* DESKTOP NAV */}
-          <nav className="hidden lg:flex items-center h-full gap-1">
-            {NAV_LINKS.map(({ label, path }) =>
-              label === "SERVICES" ? (
+              return item.subItems ? (
+                /* Dropdown item */
                 <div
-                  key={path}
-                  className="relative h-full flex items-center"
-                  onMouseEnter={() => setShowDropdown(true)}
-                  onMouseLeave={() => setShowDropdown(false)}
+                  key={item.label}
+                  ref={dropdownRef}
+                  className="relative"
+                  onMouseEnter={() => setDesktopSubOpen(item.label)}
+                  onMouseLeave={() => setDesktopSubOpen(null)}
+                  onFocus={() => setDesktopSubOpen(item.label)}
+                  onBlur={(e) => {
+                    if (
+                      !e.currentTarget.contains(e.relatedTarget as Node | null)
+                    ) {
+                      setDesktopSubOpen(null);
+                    }
+                  }}
                 >
-                  <Link
-                    href={path}
-                    aria-expanded={showDropdown}
-                    aria-controls="desktop-services-menu"
-                    onKeyDown={(e) => {
-                      if (e.key === " " || e.key === "Enter") {
-                        e.preventDefault();
-                        setShowDropdown(!showDropdown);
-                      } else if (e.key === "Escape") {
-                        setShowDropdown(false);
-                      }
-                    }}
-                    className={`relative flex items-center gap-1 h-full px-4 text-[13px] font-bold tracking-[0.12em] uppercase transition-colors duration-200
-                      ${isActive(path) ? "text-primary" : "text-[#2c2c2c] hover:text-primary"}`}
+                  <div
+                    className={`relative flex items-center px-3 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors duration-200
+                      ${
+                        active
+                          ? "text-primary"
+                          : "text-[#1a1a1a] hover:text-primary"
+                      }`}
                     style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                   >
-                    {label}
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${showDropdown ? "rotate-180" : ""}`}
-                    />
-                    {/* Active / hover indicator */}
-                    <span
-                      className={`absolute bottom-0 left-0 h-[3px] bg-primary transition-all duration-300 ${
-                        isActive(path) ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
-                    />
-                  </Link>
+                    <Link href={item.href} className="px-1.5 py-1">
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`Toggle ${item.label} submenu`}
+                      aria-expanded={desktopSubOpen === item.label}
+                      aria-haspopup="true"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setDesktopSubOpen(
+                          desktopSubOpen === item.label ? null : item.label,
+                        );
+                      }}
+                      className="p-1 ml-0.5 hover:text-primary focus:outline-none"
+                    >
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          desktopSubOpen === item.label
+                            ? "rotate-180 text-primary"
+                            : ""
+                        }`}
+                      />
+                    </button>
+                    {active && (
+                      <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-primary" />
+                    )}
+                  </div>
 
-                  {/* DROPDOWN */}
-                  <AnimatePresence>
-                    {showDropdown && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 6 }}
-                        transition={{ duration: 0.18 }}
-                        id="desktop-services-menu"
-                        className="absolute top-full left-0 z-50 min-w-[280px] bg-white border border-[#e8e8e8] shadow-[0_8px_32px_rgba(0,0,0,0.1)]"
-                      >
-                        {/* Green top accent */}
-                        <div className="h-[3px] w-full bg-primary" />
+                  {/* Dropdown panel */}
+                  <div
+                    role="menu"
+                    className={`absolute left-0 top-full pt-2 w-72 z-50 transition-all duration-200 ${
+                      desktopSubOpen === item.label
+                        ? "opacity-100 visible translate-y-0"
+                        : "opacity-0 invisible -translate-y-1 pointer-events-none"
+                    }`}
+                  >
+                    <div className="relative bg-white border border-[#d8d8d8] shadow-[0_8px_30px_rgba(0,0,0,0.1)]">
+                      {/* Top green bar */}
+                      <div className="h-[3px] w-full bg-primary" />
+                      {/* Corner notches */}
+                      <div className="absolute -bottom-px -left-px w-3 h-3 bg-primary" />
+                      <div className="absolute -bottom-px -right-px w-3 h-3 bg-primary" />
 
-                        {SERVICE_LINKS.map(({ label, path }, i) => (
+                      {item.subItems.map((sub, i) => {
+                        const subActive = pathname === sub.href;
+                        return (
                           <Link
-                            key={path}
-                            href={path}
-                            className={`flex items-center gap-3 px-5 py-3 text-[13px] font-medium text-[#2c2c2c]
-                              hover:bg-[#f5f4f0] hover:text-primary transition-colors duration-150
-                              ${i !== SERVICE_LINKS.length - 1 ? "border-b border-[#f0f0f0]" : ""}`}
+                            key={sub.label}
+                            href={sub.href}
+                            role="menuitem"
+                            target={
+                              sub.href.startsWith("http") ? "_blank" : "_self"
+                            }
+                            rel={
+                              sub.href.startsWith("http")
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
+                            className={`flex items-center justify-between gap-3 px-5 py-3.5 text-xs font-semibold
+                                       border-b border-[#f5f5f5] last:border-b-0
+                                       transition-colors duration-150 group/sub
+                                       ${
+                                         subActive
+                                           ? "bg-primary/5 text-primary"
+                                           : "text-[#333] hover:bg-[#f9fdf9] hover:text-primary"
+                                       }`}
                             style={{
-                              fontFamily: "var(--font-body), sans-serif",
+                              fontFamily: "var(--font-montserrat), sans-serif",
                             }}
                           >
-                            {/* Small green dot marker */}
-                            <span className="w-1.5 h-1.5 rounded-full bg-primary opacity-60 shrink-0" />
-                            {label}
+                            <div className="flex items-center gap-3">
+                              <span className="text-[10px] font-black text-primary opacity-60 group-hover/sub:opacity-100 transition-opacity">
+                                {String(i + 1).padStart(2, "0")}
+                              </span>
+                              {sub.label}
+                            </div>
+                            <span className="text-[#767676] group-hover/sub:text-primary group-hover/sub:translate-x-0.5 transition-all text-xs">
+                              →
+                            </span>
                           </Link>
-                        ))}
-
-                        {/* Bottom corner notch detail */}
-                        <div className="absolute -bottom-px -right-px w-3 h-3 bg-primary opacity-40" />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               ) : (
+                /* Regular nav item */
                 <Link
-                  key={path}
-                  href={path}
-                  className={`relative flex items-center h-full px-4 text-[13px] font-bold tracking-[0.12em] uppercase transition-colors duration-200
-                    ${isActive(path) ? "text-primary" : "text-[#2c2c2c] hover:text-primary"}`}
+                  key={item.label}
+                  href={item.href}
+                  className={`relative px-4 py-2.5 text-xs font-bold uppercase tracking-widest transition-colors duration-200
+                    ${
+                      active
+                        ? "text-primary"
+                        : "text-[#1a1a1a] hover:text-primary"
+                    }`}
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
-                  {label}
-                  <span
-                    className={`absolute bottom-0 left-0 h-[3px] bg-primary transition-all duration-300 ${
-                      isActive(path) ? "w-full" : "w-0"
-                    }`}
-                  />
+                  {item.label}
+                  {active && (
+                    <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-primary" />
+                  )}
                 </Link>
-              ),
-            )}
+              );
+            })}
           </nav>
-        </div>
 
-        {/* ── RIGHT: CTA + Mobile toggle ── */}
-        <div className="relative flex items-center gap-3">
-          {/* CTA — short on xs, full on sm+ */}
-          <a
-            href="tel:844-GEO-4040"
-            className="flex items-center gap-2 bg-primary text-white
-                       px-4 xs:px-6 py-2.5
-                       text-[12px] font-bold tracking-widest uppercase
-                       hover:bg-[#008f45] transition-colors duration-200"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-          >
-            <Phone className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden xs:inline">FREE CONSULTATION</span>
-            <span className="xs:hidden">FREE</span>
-          </a>
+          {/* Desktop right CTA */}
+          <div className="hidden lg:flex items-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2.5 px-5 py-2.5
+                         bg-primary text-white text-xs font-bold uppercase tracking-widest
+                         hover:bg-[#008f45] transition-colors duration-200"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Get a Quote
+              <span className="text-sm leading-none">→</span>
+            </Link>
+          </div>
 
-          {/* Mobile toggle */}
+          {/* Mobile menu button (44x44px minimum touch target) */}
           <button
-            className="lg:hidden flex items-center justify-center w-9 h-9 border border-[#d0d0d0] text-[#2c2c2c] hover:border-primary hover:text-primary transition-colors duration-200"
-            onClick={() => setIsOpen((p) => !p)}
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation-drawer"
+            className="lg:hidden w-11 h-11 flex items-center justify-center border border-[#e0e0e0]
+                       text-[#1a1a1a] hover:border-primary hover:text-primary transition-colors duration-200"
           >
-            {isOpen ? (
-              <X className="w-4 h-4" />
+            {menuOpen ? (
+              <X className="w-5 h-5" />
             ) : (
-              <Menu className="w-4 h-4" />
+              <Menu className="w-5 h-5" />
             )}
           </button>
         </div>
       </div>
 
-      {/* ══════════════════════════════
-          MOBILE MENU
-      ══════════════════════════════ */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            {/* Overlay */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.35 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black z-40"
-              onClick={() => setIsOpen(false)}
-            />
+      {/* ── Mobile menu ── */}
+      <div
+        id="mobile-navigation-drawer"
+        className={`lg:hidden bg-white border-t border-[#ebebeb] overflow-hidden transition-all duration-300 ease-in-out ${
+          menuOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="h-[2px] w-full bg-primary" />
 
-            {/* Panel */}
-            <motion.div
-              key="mobile-menu"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="fixed top-[calc(68px+3px)] left-0 right-0 z-50 bg-white border-t border-[#e8e8e8] shadow-[0_12px_40px_rgba(0,0,0,0.12)] overflow-hidden"
-            >
-              {/* Grid texture */}
-              <div
-                className="absolute inset-0 pointer-events-none opacity-[0.12]"
-                style={{
-                  backgroundImage: `
-                    linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px)
-                  `,
-                  backgroundSize: "28px 28px",
-                }}
-              />
+        <nav
+          aria-label="Mobile Navigation"
+          className="max-w-[1440px] mx-auto px-6 py-4 divide-y divide-[#f5f5f5]"
+        >
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.href);
 
-              <nav id="mobile-menu" className="relative flex flex-col">
-                {NAV_LINKS.map(({ label, path }) =>
-                  label === "SERVICES" ? (
-                    <div key={path} className="border-b border-[#f0f0f0]">
-                      <button
-                        aria-expanded={mobileServicesOpen}
-                        aria-controls="mobile-services-dropdown"
-                        onClick={() => setMobileServicesOpen((p) => !p)}
-                        className={`flex justify-between items-center w-full px-6 py-4 text-[13px] font-bold tracking-[0.14em] uppercase transition-colors duration-150
-                          ${isActive(path) ? "text-primary border-l-[3px] border-primary bg-[#f9f9f7]" : "text-[#2c2c2c] border-l-[3px] border-transparent hover:text-primary hover:bg-[#f9f9f7]"}`}
+            return item.subItems ? (
+              <div key={item.label}>
+                {/* Parent row */}
+                <div className="flex items-center justify-between py-3.5">
+                  <Link
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`text-xs font-bold uppercase tracking-widest transition-colors duration-200 ${
+                      active ? "text-primary" : "text-[#1a1a1a]"
+                    }`}
+                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  >
+                    {item.label}
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => toggleSubMenu(item.label)}
+                    aria-label={`Toggle ${item.label} submenu`}
+                    aria-expanded={openSubMenu === item.label}
+                    className="w-11 h-11 flex items-center justify-center text-[#595959] hover:text-primary transition-colors"
+                  >
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        openSubMenu === item.label
+                          ? "rotate-180 text-primary"
+                          : ""
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {/* Sub-items */}
+                <div
+                  className={`overflow-hidden transition-all duration-250 ${
+                    openSubMenu === item.label
+                      ? "max-h-64 pb-3 opacity-100"
+                      : "max-h-0 opacity-0"
+                  }`}
+                >
+                  <div className="border-l-2 border-primary pl-4 space-y-1">
+                    {item.subItems.map((sub, i) => (
+                      <Link
+                        key={sub.label}
+                        href={sub.href}
+                        onClick={() => setMenuOpen(false)}
+                        target={
+                          sub.href.startsWith("http") ? "_blank" : "_self"
+                        }
+                        rel={
+                          sub.href.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className={`flex items-center gap-2.5 py-2 text-xs font-semibold transition-colors duration-150 ${
+                          pathname === sub.href
+                            ? "text-primary"
+                            : "text-[#555] hover:text-primary"
+                        }`}
                         style={{
                           fontFamily: "var(--font-montserrat), sans-serif",
                         }}
                       >
-                        {label}
-                        <ChevronDown
-                          className={`w-4 h-4 transition-transform duration-200 ${mobileServicesOpen ? "rotate-180 text-primary" : ""}`}
-                        />
-                      </button>
-
-                      <AnimatePresence>
-                        {mobileServicesOpen && (
-                          <motion.div
-                            id="mobile-services-dropdown"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.22 }}
-                            className="overflow-hidden bg-[#f9f9f7] border-t border-[#ebebeb]"
-                          >
-                            {SERVICE_LINKS.map(({ label, path }) => (
-                              <Link
-                                key={path}
-                                href={path}
-                                onClick={() => setIsOpen(false)}
-                                className={`flex items-center gap-3 pl-10 pr-6 py-3 text-[13px] transition-colors duration-150
-                                  ${
-                                    pathname === path
-                                      ? "text-primary font-semibold border-l-[3px] border-primary bg-white"
-                                      : "text-[#555] font-medium border-l-[3px] border-transparent hover:text-primary hover:bg-white"
-                                  }`}
-                                style={{
-                                  fontFamily: "var(--font-body), sans-serif",
-                                }}
-                              >
-                                <span className="w-1.5 h-1.5 rounded-full bg-primary opacity-50 shrink-0" />
-                                {label}
-                              </Link>
-                            ))}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  ) : (
-                    <Link
-                      key={path}
-                      href={path}
-                      onClick={() => setIsOpen(false)}
-                      className={`px-6 py-4 text-[13px] font-bold tracking-[0.14em] uppercase border-b border-[#f0f0f0] transition-colors duration-150 border-l-[3px]
-                        ${
-                          isActive(path)
-                            ? "text-primary border-l-primary bg-[#f9f9f7]"
-                            : "text-[#2c2c2c] border-l-transparent hover:text-primary hover:bg-[#f9f9f7]"
-                        }`}
-                      style={{
-                        fontFamily: "var(--font-montserrat), sans-serif",
-                      }}
-                    >
-                      {label}
-                    </Link>
-                  ),
-                )}
-
-                {/* Mobile CTA */}
-                <div className="p-4 bg-[#f5f4f0]">
-                  <a
-                    href="tel:844-GEO-4040"
-                    className="flex items-center justify-center gap-3 w-full py-4 bg-primary text-white
-                               text-[13px] font-bold tracking-widest uppercase hover:bg-[#008f45] transition-colors duration-200"
-                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    FREE CONSULTATION
-                  </a>
+                        <span className="text-[10px] font-black text-primary opacity-60">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        {sub.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              </nav>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+              </div>
+            ) : (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className={`block py-3.5 text-xs font-bold uppercase tracking-widest transition-colors duration-200 ${
+                  active
+                    ? "text-primary"
+                    : "text-[#1a1a1a] hover:text-primary"
+                }`}
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+
+          {/* Mobile CTA */}
+          <div className="pt-4 pb-2 flex flex-col sm:flex-row gap-3">
+            <a
+              href="tel:844-GEO-4040"
+              className="flex items-center justify-center gap-2 py-3 px-5 border border-primary
+                         text-primary text-xs font-bold uppercase tracking-widest"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              <Phone className="w-3.5 h-3.5" />
+              844-GEO-4040
+            </a>
+            <Link
+              href="/contact"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-center gap-2 py-3 px-5
+                         bg-primary text-white text-xs font-bold uppercase tracking-widest"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Get a Quote →
+            </Link>
+          </div>
+        </nav>
+      </div>
     </header>
   );
 };

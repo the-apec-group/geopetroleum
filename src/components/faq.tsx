@@ -21,6 +21,8 @@ const FAQItemComponent: React.FC<{
 }> = ({ faq, index, isOpen, toggle }) => {
   const contentRef = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
+  const answerId = `faq-answer-${index}`;
+  const buttonId = `faq-question-${index}`;
 
   useEffect(() => {
     if (isOpen && contentRef.current) {
@@ -58,14 +60,18 @@ const FAQItemComponent: React.FC<{
 
       {/* Header */}
       <button
+        id={buttonId}
+        type="button"
         onClick={toggle}
+        aria-expanded={isOpen}
+        aria-controls={answerId}
         className="w-full flex justify-between items-center text-left px-6 py-5 gap-4 cursor-pointer"
       >
         <div className="flex items-center gap-4">
           {/* Number */}
           <span
             className={`text-[11px] font-black tracking-widest shrink-0 transition-colors duration-200 ${
-              isOpen ? "text-primary" : "text-[#ccc]"
+              isOpen ? "text-primary" : "text-[#595959]"
             }`}
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
@@ -87,7 +93,7 @@ const FAQItemComponent: React.FC<{
           className={`w-8 h-8 flex items-center justify-center shrink-0 border transition-all duration-200 ${
             isOpen
               ? "bg-primary border-primary text-white"
-              : "border-[#e0e0e0] text-[#999]"
+              : "border-[#d0d0d0] text-[#595959]"
           }`}
         >
           {isOpen ? (
@@ -100,6 +106,9 @@ const FAQItemComponent: React.FC<{
 
       {/* Answer */}
       <motion.div
+        id={answerId}
+        role="region"
+        aria-labelledby={buttonId}
         animate={{ height }}
         transition={{ duration: 0.32, ease: "easeInOut" }}
         className="overflow-hidden"
@@ -109,7 +118,7 @@ const FAQItemComponent: React.FC<{
           itemScope
           itemProp="acceptedAnswer"
           itemType="https://schema.org/Answer"
-          className="pl-16 pr-6 pb-5 text-[#555] text-[14px] leading-relaxed"
+          className="pl-16 pr-6 pb-5 text-[#4a4a4a] text-[14px] leading-relaxed"
           style={{ fontFamily: "var(--font-body), sans-serif" }}
         >
           <div itemProp="text">{faq.answer}</div>

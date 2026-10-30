@@ -6,17 +6,34 @@ import Image from "next/image";
 const Hero_CIS: React.FC = () => {
   return (
     <section className="relative overflow-hidden bg-[#f5f4f0] flex items-center">
-      <div className="absolute inset-0 pointer-events-none opacity-[0.18]"
-        style={{ backgroundImage: "linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px)", backgroundSize: "40px 40px" }} />
-      <div className="absolute top-0 right-0 w-72 h-full pointer-events-none opacity-[0.05]"
-        style={{ backgroundImage: "repeating-linear-gradient(-55deg, transparent, transparent 14px, #1e1e1e 14px, #1e1e1e 15px)" }} />
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.18]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      />
+      <div
+        className="absolute top-0 right-0 w-72 h-full pointer-events-none opacity-[0.05]"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(-55deg, transparent, transparent 14px, #1e1e1e 14px, #1e1e1e 15px)",
+        }}
+      />
       <div className="absolute top-0 left-0 w-[600px] h-full bg-[radial-gradient(ellipse_at_top_left,rgba(0,166,81,0.07),transparent_65%)] pointer-events-none" />
 
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-linear-to-r from-[#f5f4f0] via-[#f5f4f0cc] to-transparent z-10" />
         <div className="absolute inset-0 bg-linear-to-t from-[#f5f4f0] via-transparent to-transparent z-10" />
-        <Image src="/images/services/CIS/Hero_CIS.png" alt="Canopy Imaging Solutions"
-          fill priority className="object-cover object-center opacity-40 hidden lg:block" />
+        <Image
+          src="/images/services/CIS/Hero_CIS.webp"
+          alt="Canopy Imaging Solutions"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-40 hidden lg:block"
+        />
       </div>
 
       <div className="absolute top-8 left-6 lg:left-14 z-10 opacity-25">
@@ -26,10 +43,11 @@ const Hero_CIS: React.FC = () => {
         <div className="w-7 h-7 border-t-2 border-r-2 border-secondary" />
       </div>
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16
+      <div
+        className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16
                       pt-32 pb-24 lg:pt-40 lg:pb-28
-                      flex flex-col lg:flex-row items-center justify-between gap-14 lg:gap-16">
-
+                      flex flex-col lg:flex-row items-center justify-between gap-14 lg:gap-16"
+      >
         {/* LEFT */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -39,26 +57,53 @@ const Hero_CIS: React.FC = () => {
         >
           <div className="flex items-center justify-center lg:justify-start gap-3 mb-6">
             <div className="h-px w-8 bg-primary" />
-            <span className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>Canopy Services</span>
+            <span
+              className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Canopy Services
+            </span>
           </div>
-          <h1 className="text-3xl sm:text-5xl xl:text-6xl font-black leading-[1.05] text-[#1a1a1a]!"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-            Custom <span className="text-primary">Canopy Imaging Solutions</span>
+          <h1
+            className="text-3xl sm:text-5xl xl:text-6xl font-black leading-[1.05] text-[#1a1a1a]!"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Custom{" "}
+            <span className="text-primary">Canopy Imaging Solutions</span>
             <br className="hidden sm:block" /> That Strengthen Your Brand
             <br className="hidden sm:block" /> and Attract More Customers
           </h1>
           <div className="mt-6 mb-6 flex justify-center lg:justify-start">
             <div className="h-[3px] w-14 bg-accent" />
           </div>
-          <div className="space-y-4 text-[#555] text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0"
-            style={{ fontFamily: "var(--font-body), sans-serif" }}>
-            <p>With <span className="font-semibold text-[#1a1a1a]">35+ years of experience</span> helping fuel retailers
-              across Texas and the Southeast, <span className="font-semibold text-[#1a1a1a]">Geo Petroleum</span> designs,
-              fabricates, and installs custom fuel station canopies that enhance brand image, improve safety, and create
-              lasting impressions.</p>
-            <p>Our expertise in <span className="font-semibold text-[#1a1a1a]">gas station branding, LED canopy lighting,</span> and{" "}
-              <span className="font-semibold text-[#1a1a1a]">custom canopy design</span> ensures your site stands out — day or night.</p>
+          <div
+            className="space-y-4 text-[#555] text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0"
+            style={{ fontFamily: "var(--font-body), sans-serif" }}
+          >
+            <p>
+              With{" "}
+              <span className="font-semibold text-[#1a1a1a]">
+                35+ years of experience
+              </span>{" "}
+              helping fuel retailers across Texas and the Southeast,{" "}
+              <span className="font-semibold text-[#1a1a1a]">
+                Geo Petroleum
+              </span>{" "}
+              designs, fabricates, and installs custom fuel station canopies
+              that enhance brand image, improve safety, and create lasting
+              impressions.
+            </p>
+            <p>
+              Our expertise in{" "}
+              <span className="font-semibold text-[#1a1a1a]">
+                gas station branding, LED canopy lighting,
+              </span>{" "}
+              and{" "}
+              <span className="font-semibold text-[#1a1a1a]">
+                custom canopy design
+              </span>{" "}
+              ensures your site stands out — day or night.
+            </p>
           </div>
         </motion.div>
 
@@ -76,17 +121,26 @@ const Hero_CIS: React.FC = () => {
               { value: "Full", label: "Turnkey Delivery" },
               { value: "24/7", label: "Site Visibility" },
             ].map((s, i) => (
-              <motion.div key={i}
+              <motion.div
+                key={i}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.35 + i * 0.08 }}
                 className="relative border border-[#d8d8d8] bg-white p-5 group hover:border-primary transition-all duration-300"
               >
                 <div className="absolute -top-px -left-px w-3 h-3 bg-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <span className="block text-2xl font-black text-primary leading-none mb-1"
-                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>{s.value}</span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-[#999]"
-                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>{s.label}</span>
+                <span
+                  className="block text-2xl font-black text-primary leading-none mb-1"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  {s.value}
+                </span>
+                <span
+                  className="text-[10px] uppercase tracking-[0.2em] text-[#595959]"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  {s.label}
+                </span>
               </motion.div>
             ))}
           </div>
@@ -103,13 +157,28 @@ const Hero_CIS: React.FC = () => {
             <div className="absolute -bottom-px -right-px w-4 h-4 bg-primary" />
             <div className="h-[3px] w-full bg-primary" />
             <div className="px-5 py-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#aaa] mb-2"
-                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>What We Deliver</p>
+              <p
+                className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-2"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                What We Deliver
+              </p>
               <div className="flex flex-wrap gap-2">
-                {["Custom Design", "Fabrication", "LED Lighting", "Installation", "Re-Branding", "Structural Upgrades"].map((tag) => (
-                  <span key={tag}
+                {[
+                  "Custom Design",
+                  "Fabrication",
+                  "LED Lighting",
+                  "Installation",
+                  "Re-Branding",
+                  "Structural Upgrades",
+                ].map((tag) => (
+                  <span
+                    key={tag}
                     className="text-[11px] font-bold px-2.5 py-1 border border-primary/30 text-primary bg-primary/5"
-                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>{tag}</span>
+                    style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                  >
+                    {tag}
+                  </span>
                 ))}
               </div>
             </div>
@@ -123,15 +192,22 @@ const Hero_CIS: React.FC = () => {
         transition={{ duration: 0.7, delay: 0.5 }}
         className="absolute bottom-0 left-0 right-0 z-20 bg-primary"
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-4
-                        flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white text-sm font-bold uppercase tracking-wider text-center sm:text-left"
-            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>
-            Custom Canopy Solutions for Fuel Retailers Across Texas &amp; the Southeast
+        <div
+          className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-4
+                        flex flex-col sm:flex-row items-center justify-between gap-3"
+        >
+          <p
+            className="text-white text-sm font-bold uppercase tracking-wider text-center sm:text-left"
+            style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+          >
+            Custom Canopy Solutions for Fuel Retailers Across Texas &amp; the
+            Southeast
           </p>
           <div className="flex items-center gap-3 shrink-0">
             <div className="h-px w-8 bg-white opacity-30" />
-            <span className="text-white text-[10px] uppercase tracking-widest opacity-70">Design · Fabricate · Install</span>
+            <span className="text-white text-[10px] uppercase tracking-widest opacity-85">
+              Design · Fabricate · Install
+            </span>
           </div>
         </div>
       </motion.div>

@@ -1,280 +1,268 @@
 "use client";
 
 import React from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { useRef } from "react";
 
 const Hero_Home: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-screen overflow-hidden bg-[#f5f4f0]"
-    >
-      {/* ── Engineering grid texture ── */}
+    <section className="relative overflow-hidden bg-[#f5f4f0] flex items-center">
+      {/* ── Architectural grid background ── */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none opacity-30"
         style={{
-          backgroundImage: `
-            linear-gradient(rgba(0,0,0,0.055) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(0,0,0,0.055) 1px, transparent 1px)
-          `,
+          backgroundImage:
+            "linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px)",
           backgroundSize: "48px 48px",
         }}
       />
 
-      {/* ── Diagonal hazard stripe accent (right edge) ── */}
+      {/* ── Diagonal hatch accent (top-right corner) ── */}
       <div
-        className="absolute top-0 right-0 w-72 h-full z-0 pointer-events-none opacity-[0.055]"
+        className="absolute top-0 right-0 w-72 h-72 pointer-events-none opacity-[0.06]"
         style={{
-          backgroundImage: `repeating-linear-gradient(
-            -55deg,
-            transparent,
-            transparent 14px,
-            #1e1e1e 14px,
-            #1e1e1e 15px
-          )`,
+          backgroundImage:
+            "repeating-linear-gradient(-45deg, #1e1e1e 0px, #1e1e1e 2px, transparent 2px, transparent 12px)",
         }}
       />
 
-      {/* ── Warm vignette ── */}
-      <div className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_left,rgba(0,166,81,0.06)_0%,transparent_60%)]" />
+      {/* ── Green vertical rule on left edge ── */}
+      <div className="absolute left-0 top-0 h-full w-1 bg-linear-to-b from-transparent via-primary to-transparent opacity-60" />
 
-      {/* ── Background image with parallax ── */}
-      <motion.div className="absolute inset-0 z-0" style={{ y: bgY }}>
-        <div className="absolute inset-0 bg-linear-to-t from-[#f5f4f0] via-transparent to-transparent z-10" />
-      </motion.div>
+      {/* ── Soft green glow top-left ── */}
+      <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(0,166,81,0.08),transparent_70%)] pointer-events-none" />
 
-      {/* ── Top-left corner bracket ── */}
-      <div className="absolute top-8 left-6 lg:left-14 z-10 opacity-25">
-        <div className="w-8 h-8 border-t-2 border-l-2 border-secondary" />
+      {/* ── Corner bracket top-left ── */}
+      <div className="absolute top-8 left-6 lg:left-14 pointer-events-none opacity-30">
+        <div className="w-7 h-7 border-t-2 border-l-2 border-secondary" />
       </div>
-      {/* ── Top-right corner bracket ── */}
-      <div className="absolute top-8 right-6 lg:right-14 z-10 opacity-25">
-        <div className="w-8 h-8 border-t-2 border-r-2 border-secondary" />
+      {/* ── Corner bracket top-right ── */}
+      <div className="absolute top-8 right-6 lg:right-14 pointer-events-none opacity-30">
+        <div className="w-7 h-7 border-t-2 border-r-2 border-secondary" />
       </div>
 
-      {/* ══════════════════════════════════
-          MAIN CONTENT
-      ══════════════════════════════════ */}
-      <motion.div
-        style={{ y: textY }}
-        className="relative z-20 max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-16
-                   pt-32 pb-48 lg:pt-40 lg:pb-60
-                   flex flex-col lg:flex-row items-center text-center lg:text-left justify-between gap-16"
+      {/* ── Main Layout ── */}
+      <div
+        className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16
+                      pt-32 pb-24 lg:pt-40 lg:pb-28
+                      flex flex-col xl:flex-row items-center justify-between gap-14 lg:gap-16"
       >
-        {/* ── LEFT: Text block ── */}
-        <div className="flex-1 max-w-2xl xl:max-w-3xl">
+        {/* ══ LEFT COLUMN — Text ══ */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="flex-1 max-w-2xl text-center xl:text-left"
+        >
           {/* Eyebrow */}
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 mb-6 justify-center lg:justify-start"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1, duration: 0.5 }}
+            className="flex items-center justify-center xl:justify-start gap-3 mb-6"
           >
-            <div className="h-px w-10 bg-primary" />
+            <div className="h-px w-8 bg-primary" />
             <span
-              className="text-primary text-[11px] font-bold tracking-[0.28em] uppercase"
+              className="text-[11px] font-bold tracking-[0.25em] uppercase text-primary"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
-              Houston, TX · Est. 1988
+              Environmental &amp; Petroleum Solutions
             </span>
           </motion.div>
 
           {/* Headline */}
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
-            className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-black leading-[1.05] text-[#1a1a1a]"
+            transition={{ delay: 0.2, duration: 0.7 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight text-[#1a1a1a]!"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            <span className="block">THE</span>
-            <span className="block text-primary">ONE-STOP-SHOP</span>
-            <span className="block">FOR PETROLEUM &amp;</span>
-            <span className="block relative">
-              ENVIRONMENTAL
-              <motion.span
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 0.85, ease: "easeOut" }}
-                className="absolute -bottom-1 left-0 h-0.75 w-full bg-accent origin-left"
-              />
-            </span>
-            <span className="block">SOLUTIONS</span>
+            Trusted Environmental
+            <span className="block text-primary">&amp; Petroleum</span>
+            Solutions in Houston
           </motion.h1>
 
-          {/* Body copy */}
+          {/* Yellow rule */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ delay: 0.4, duration: 0.5 }}
+            className="origin-left mt-6 mb-6 flex justify-center xl:justify-start"
+          >
+            <div className="h-[3px] w-14 bg-accent" />
+          </motion.div>
+
+          {/* Subtext */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-8 text-[#5a5a5a] text-base sm:text-lg leading-relaxed max-w-xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.45, duration: 0.7 }}
+            className="text-[#555] text-base sm:text-lg leading-relaxed max-w-xl mx-auto xl:mx-0"
             style={{ fontFamily: "var(--font-body), sans-serif" }}
           >
-            Geo Petroleum provides comprehensive <strong>fuel system installations</strong>, <strong>TCEQ/EPA environmental compliance</strong>, and <strong>infrastructure maintenance</strong> in Houston, TX. Backed by over <span className="text-[#1a1a1a] font-semibold">35 years</span> of proven industry experience and a <span className="text-[#1a1a1a] font-semibold">zero-incident</span> safety record, we are the trusted partner for fuel retailers, industrial operators, and municipalities across the Southeast.
+            Delivering comprehensive{" "}
+            <span className="font-semibold text-[#1a1a1a]">
+              fuel infrastructure, environmental compliance,
+            </span>{" "}
+            and{" "}
+            <span className="font-semibold text-[#1a1a1a]">
+              canopy solutions
+            </span>{" "}
+            — keeping your operations safe, efficient, and ready for the future.
           </motion.p>
 
-          {/* Stats */}
+          {/* CTAs */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="mt-10 flex flex-wrap gap-4 sm:gap-12 justify-center lg:justify-start"
+            transition={{ delay: 0.55, duration: 0.6 }}
+            className="mt-10 flex flex-col sm:flex-row items-center justify-center xl:justify-start gap-4"
+          >
+            <Link
+              href="/contact"
+              className="group relative inline-flex items-center gap-3 px-8 py-4
+                         bg-primary text-white
+                         font-bold text-sm uppercase tracking-widest
+                         overflow-hidden transition-all duration-300
+                         hover:bg-[#008f45] hover:gap-5 w-full sm:w-auto justify-center"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              <span>Request a Consultation</span>
+              <span className="text-base leading-none transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-7 py-4
+                         border border-[#c8c8c8] hover:border-primary
+                         text-[#444] hover:text-primary
+                         font-semibold text-sm uppercase tracking-wider
+                         transition-all duration-300 bg-white/60 w-full sm:w-auto justify-center"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Our Services
+            </Link>
+          </motion.div>
+
+          {/* Stats strip */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.7, duration: 0.7 }}
+            className="mt-12 pt-8 border-t border-[#e0e0e0]
+                       grid grid-cols-3 gap-6 max-w-md mx-auto xl:mx-0"
           >
             {[
-              { value: "35+", label: "Years Experience" },
-              { value: "0", label: "Incident Record" },
-              { value: "TX+", label: "Southeast Coverage" },
+              { value: "35+", label: "Years Active" },
+              { value: "100%", label: "TCEQ Compliant" },
+              { value: "TX+", label: "Regional Reach" },
             ].map((stat, i) => (
-              <div key={i} className="flex flex-col gap-1">
+              <div
+                key={i}
+                className="flex flex-col items-center xl:items-start"
+              >
                 <span
-                  className="text-2xl md:text-4xl font-black text-primary leading-none"
+                  className="text-2xl sm:text-3xl font-black text-primary leading-none"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   {stat.value}
                 </span>
-                <span className="text-[#999] text-[10px] uppercase font-medium tracking-wider">
+                <span className="mt-1 text-[11px] uppercase tracking-widest text-[#595959]">
                   {stat.label}
                 </span>
               </div>
             ))}
           </motion.div>
+        </motion.div>
 
-          {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.65 }}
-            className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
-          >
-            <Link
-              href="/services"
-              className="group inline-flex items-center gap-3 px-7 py-4
-                         bg-primary text-white
-                         font-bold text-sm uppercase tracking-widest
-                         transition-all duration-300 hover:bg-[#008f45] hover:gap-5"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              Explore Services
-              <span className="text-base leading-none transition-transform duration-300 group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
-            <Link
-              href="/contact#MainContactForm"
-              className="group inline-flex items-center gap-3 px-7 py-4
-                         border border-[#d0d0d0] text-[#1a1a1a]
-                         font-bold text-sm uppercase tracking-widest
-                         transition-all duration-300
-                         hover:border-primary hover:text-primary"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              Request a Quote
-            </Link>
-          </motion.div>
-        </div>
-
-        {/* ── RIGHT: GIF panel ── */}
+        {/* ══ RIGHT COLUMN — GIF in clean industrial frame ══ */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-          className="relative w-full lg:w-[400px] xl:w-[560px] 2xl:w-[620px] shrink-0"
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+          className="relative flex-1 flex items-center justify-center w-full max-w-2xl xl:max-w-none"
         >
-          {/* Industrial frame with corner notches */}
-          <div className="relative border border-[#d8d8d8] bg-white p-1 shadow-sm">
+          {/* Outer frame */}
+          <div className="relative w-full border border-[#d8d8d8] bg-white p-1.5 shadow-sm">
+            {/* Corner notches — green */}
             <div className="absolute -top-px -left-px w-5 h-5 bg-primary" />
             <div className="absolute -top-px -right-px w-5 h-5 bg-primary" />
             <div className="absolute -bottom-px -left-px w-5 h-5 bg-primary" />
             <div className="absolute -bottom-px -right-px w-5 h-5 bg-primary" />
 
-            {/* Video */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 0.5 }}
-              className="relative overflow-hidden h-80 lg:h-80 2xl:h-[420px] bg-white"
-            >
-              <video
-                src="/images/home/GeoOneStopShop.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-contain"
-              />
-            </motion.div>
+            {/* Top accent bar */}
+            <div className="h-[3px] w-full bg-primary mb-1.5" />
 
-            {/* Panel footer bar */}
-            <div className="px-4 py-3 flex items-center justify-between bg-white border-t border-[#ebebeb]">
-              <span className="text-[#bbb] text-[10px] uppercase tracking-[0.2em]">
-                Geo Petroleum Services
+            {/* Video */}
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label="Geo Petroleum one-stop-shop animation"
+              className="w-full h-full object-contain block"
+            >
+              <source src="/images/home/GeoOneStopShop.mp4" type="video/mp4" />
+            </video>
+
+            {/* Bottom label bar */}
+            <div className="mt-1.5 px-4 py-2.5 bg-[#f9f9f7] border-t border-[#ebebeb] flex items-center justify-between">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#595959]">
+                Geo Petroleum — One Stop Shop
               </span>
-              <span className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="text-[#bbb] text-[10px] uppercase tracking-[0.2em]">
-                  Active Operations
+              <span className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-primary inline-block animate-pulse" />
+                <span className="text-[10px] uppercase tracking-widest text-[#595959]">
+                  Houston, TX
                 </span>
               </span>
             </div>
           </div>
 
-          {/* Floating accent badge */}
+          {/* Floating yellow badge */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="absolute -bottom-5 -left-4 bg-accent text-[#0d0d0d]
-                       px-4 py-3 font-black text-[11px] uppercase tracking-widest shadow-lg"
+            transition={{ delay: 0.9, duration: 0.5 }}
+            className="absolute -bottom-5 -left-4 hidden sm:flex items-center gap-2.5
+                       bg-accent text-[#0d0d0d] px-4 py-2.5 shadow-md
+                       font-black text-xs uppercase tracking-widest"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Zero-Incident Record
+            <span>⚡</span>
+            <span>Full-Service Provider</span>
           </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
 
-      {/* ══════════════════════════════════
-          BOTTOM TAGLINE BANNER
-      ══════════════════════════════════ */}
+      {/* ── Bottom green bar ── */}
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.7 }}
-        className="absolute bottom-0 left-0 right-0 z-30 bg-primary"
+        transition={{ duration: 0.7, delay: 0.6 }}
+        className="absolute bottom-0 left-0 right-0 z-20 bg-primary"
       >
         <div
-          className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-16 py-5
+          className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-4
                         flex flex-col sm:flex-row items-center justify-between gap-3"
         >
           <p
-            className="text-white text-sm sm:text-base lg:text-lg font-bold uppercase tracking-wider text-center sm:text-left"
+            className="text-white text-sm sm:text-base font-bold uppercase tracking-wider text-center sm:text-left"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Leading the Way in Petroleum Equipment &amp; Environmental Services
+            Powering Safe, Compliant &amp; Modern Fuel Operations Across Texas
           </p>
           <div className="flex items-center gap-3 shrink-0">
-            <div className="h-px w-8 bg-white opacity-30" />
-            <span className="text-white text-[10px] uppercase tracking-widest opacity-60">
-              Houston · Texas · Southeast
+            <div className="h-px w-8 bg-white opacity-40" />
+            <span className="text-white text-xs uppercase tracking-widest opacity-80">
+              Est. Houston, TX
             </span>
           </div>
         </div>
       </motion.div>
-
-      {/* ── Bottom-left corner bracket ── */}
-      <div className="absolute bottom-[72px] left-6 lg:left-14 z-10 opacity-20">
-        <div className="w-8 h-8 border-b-2 border-l-2 border-secondary" />
-      </div>
     </section>
   );
 };

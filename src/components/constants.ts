@@ -26,9 +26,33 @@ export const SERVICE_LINKS = [
   },
 ];
 
+export interface NavSubItem {
+  label: string;
+  href: string;
+}
+
+export interface NavItem {
+  label: string;
+  href: string;
+  subItems?: NavSubItem[];
+}
+
+export const NAV_ITEMS: NavItem[] = [
+  { label: "Home", href: "/" },
+  {
+    label: "Services",
+    href: "/services",
+    subItems: SERVICE_LINKS.map((s) => ({ label: s.label, href: s.path })),
+  },
+  { label: "Careers", href: "/careers" },
+  { label: "Blog", href: "/blogs" },
+  { label: "Glossary", href: "/glossary" },
+  { label: "Contact", href: "/contact" },
+];
+
 export const SOCIALS = [
   "https://www.facebook.com/",
-  "https://www.linkedin.com/",
+  "https://www.linkedin.com/company/geopetroleum",
   "https://www.instagram.com/",
   "https://twitter.com/",
 ];
