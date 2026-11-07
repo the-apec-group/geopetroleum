@@ -12,15 +12,6 @@ export const COMPANY_CONTACT = {
   longitude: -95.5186,
 } as const;
 
-export const NAV_LINKS = [
-  { label: "Home", path: "/" },
-  { label: "Services", path: "/services" },
-  { label: "Careers", path: "/careers" },
-  { label: "Blog", path: "/blogs" },
-  { label: "Glossary", path: "/glossary" },
-  { label: "Contact", path: "/contact" },
-];
-
 export const SERVICE_LINKS = [
   {
     label: "Environmental Risk Assessment",
@@ -40,12 +31,12 @@ export const SERVICE_LINKS = [
   },
 ];
 
-export interface NavSubItem {
+interface NavSubItem {
   label: string;
   href: string;
 }
 
-export interface NavItem {
+interface NavItem {
   label: string;
   href: string;
   subItems?: NavSubItem[];
@@ -62,9 +53,4 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Blog", href: "/blogs" },
   { label: "Glossary", href: "/glossary" },
   { label: "Contact", href: "/contact" },
-];
-
-export const SOCIALS = [
-  "https://www.linkedin.com/company/geopetroleum",
-  "https://www.theapecgroup.com",
 ];
