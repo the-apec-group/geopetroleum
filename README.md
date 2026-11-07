@@ -10,7 +10,7 @@ Corporate and B2B lead-generation website for **Geo Petroleum** (`geopetroleum.c
 * **TypeScript 5** — Strict static type checking across routes, API handlers, and JSON-LD schemas.
 * **Framer Motion** — Declarative animations using RSC-compatible `framer-motion/client` primitives.
 * **Lucide React** — Lightweight SVG iconography.
-* **Vercel Analytics** (`@vercel/analytics`) — Privacy-friendly traffic insights.
+* **Vercel Analytics & Speed Insights** (`@vercel/analytics`, `@vercel/speed-insights`) — B2B conversion event tracking and real-user Core Web Vitals monitoring.
 
 ## Getting Started
 
@@ -52,13 +52,14 @@ npm run start
 
 ## Project Structure
 
-* `src/app/` — Next.js App Router pages (`services/`, `blogs/`, `glossary/`, `careers/`, `contact/`, `privacy-policy/`, `terms-of-use/`), metadata routes (`robots.ts`, `sitemap.ts`, `manifest.ts`), and dynamic `opengraph-image.tsx` cards.
-* `src/app/api/` — Server-side Route Handlers (`/api/contact`, `/api/careers`) with IP rate limiting, honeypot filtering, field validation, and resume file magic-byte verification.
-* `src/components/` — Shared layout, interactive forms, accessible carousels, and structured JSON-LD schema components (`src/components/schema/`).
+* `src/app/` — Next.js App Router pages (`services/`, `blogs/`, `glossary/`, `careers/`, `contact/`, `developers/`, `privacy-policy/`, `terms-of-use/`), OpenAPI 3.1 route (`openapi.json/`), metadata routes (`robots.txt/`, `sitemap.ts`, `manifest.ts`), and dynamic `opengraph-image.tsx` cards.
+* `src/app/api/` — Server-side Route Handlers (`/api/llm`, `/api/contact`, `/api/careers`) with structured JSON error responses, IP rate limiting, honeypot filtering, field validation, and resume file magic-byte verification.
+* `src/components/` — Shared layout, tracked CTA links, interactive forms, accessible carousels, and structured JSON-LD schema components (`src/components/schema/`).
 * `src/data/` — Typed content modules for blog articles (`blogs.ts`) and environmental/petroleum glossary terms (`glossary.ts`).
-* `src/lib/` — Server utilities (`rateLimit.ts`, `ogCard.tsx`).
-* `src/proxy.ts` — Next.js 16 request proxy returning branded `410 Gone` responses for retired legacy WordPress URLs and enforcing security headers.
+* `src/lib/` — Server utilities (`rateLimit.ts`, `ogCard.tsx`, `markdownNegotiation.ts`).
+* `src/proxy.ts` — Next.js 16 request proxy handling `Accept: text/markdown` content negotiation, structured JSON API `404`s, legacy `301`/`410` URL routing, and response headers.
 * `public/` — Optimized `.webp` imagery, hero video & poster, favicons, and AI crawler indexes (`llms.txt`, `llms-full.txt`).
+* `.github/workflows/ci.yml` — Automated GitHub Actions typecheck and ESLint gate on pushes and pull requests.
 
 ## Deployment
 

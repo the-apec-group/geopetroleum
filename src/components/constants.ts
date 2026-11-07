@@ -26,8 +26,8 @@ export const SERVICE_LINKS = [
     path: "/services/canopy-imaging-solutions",
   },
   {
-    label: "Fuel Tanks Manufacturing",
-    path: "https://www.metalproductsusa.com/",
+    label: "Fuel Tank Manufacturing",
+    path: "/services/fuel-tank-manufacturing",
   },
 ];
 

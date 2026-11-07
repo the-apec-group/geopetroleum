@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { NAV_ITEMS, COMPANY_CONTACT } from "@/components/constants";
+import TrackedAnchor from "@/components/TrackedAnchor";
 import { MapPin, Phone, Clock, Mail, Linkedin } from "lucide-react";
 
 const SERVICE_LINKS = [
@@ -19,8 +20,7 @@ const SERVICE_LINKS = [
   },
   {
     label: "Fuel Tank Manufacturing",
-    href: "https://www.metalproductsusa.com/",
-    external: true,
+    href: "/services/fuel-tank-manufacturing",
   },
   {
     label: "Compliance Glossary",
@@ -153,12 +153,10 @@ const Footer: React.FC = () => {
               </span>
             </div>
             <ul className="space-y-2.5">
-              {SERVICE_LINKS.map(({ label, href, external }) => (
+              {SERVICE_LINKS.map(({ label, href }) => (
                 <li key={label}>
                   <Link
                     href={href}
-                    target={external ? "_blank" : "_self"}
-                    rel={external ? "noopener noreferrer" : undefined}
                     className="text-xs text-[#b5b5b5] hover:text-white transition-colors duration-200 flex items-center gap-2 group leading-snug"
                     style={{ fontFamily: "var(--font-body), sans-serif" }}
                   >
@@ -203,26 +201,30 @@ const Footer: React.FC = () => {
                 <span className="w-7 h-7 flex items-center justify-center bg-primary/15 border border-primary/30 text-primary shrink-0">
                   <Phone className="w-3.5 h-3.5" />
                 </span>
-                <a
+                <TrackedAnchor
                   href={COMPANY_CONTACT.phoneHref}
+                  eventName="phone_click"
+                  eventData={{ location: "footer" }}
                   className="text-xs text-[#b5b5b5] hover:text-white transition-colors duration-200 font-semibold"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   {COMPANY_CONTACT.phoneDisplay}
-                </a>
+                </TrackedAnchor>
               </li>
 
               <li className="flex items-center gap-3">
                 <span className="w-7 h-7 flex items-center justify-center bg-primary/15 border border-primary/30 text-primary shrink-0">
                   <Mail className="w-3.5 h-3.5" />
                 </span>
-                <a
+                <TrackedAnchor
                   href={COMPANY_CONTACT.emailHref}
+                  eventName="email_click"
+                  eventData={{ location: "footer" }}
                   className="text-xs text-[#b5b5b5] hover:text-white transition-colors duration-200"
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
                 >
                   {COMPANY_CONTACT.email}
-                </a>
+                </TrackedAnchor>
               </li>
 
               <li className="flex items-center gap-3">
@@ -264,6 +266,13 @@ const Footer: React.FC = () => {
                 className="hover:text-white transition-colors"
               >
                 Terms of Use
+              </Link>
+              <span>·</span>
+              <Link
+                href="/developers"
+                className="hover:text-white transition-colors"
+              >
+                API Docs
               </Link>
             </div>
           </div>

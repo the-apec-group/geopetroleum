@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { track } from "@vercel/analytics";
 import { ChevronDown, Send, Upload } from "lucide-react";
 
 const COOLDOWN_MS = 30_000;
@@ -130,6 +131,10 @@ const CareersForm: React.FC = () => {
         );
       }
 
+      track("career_application_submitted", {
+        position: formData.positionInterest || "General",
+        hasResume: Boolean(file),
+      });
       setLastSubmittedAt(Date.now());
       setSubmitted(true);
       setFormData({

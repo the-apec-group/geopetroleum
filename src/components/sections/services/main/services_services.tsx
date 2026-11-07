@@ -37,8 +37,8 @@ const SERVICES = [
     num: "04",
     title: "Fuel Tank Manufacturing & Installation",
     desc: "Custom fuel storage tanks manufactured by our division Metal Products USA and turnkey installed to strict EPA and TCEQ standards by Geo Petroleum. We engineer heavy-duty Aboveground (AST) and Underground (UST) tanks built to UL-142, UL-2085, Fireguard®, and Flameshield® specifications.",
-    link: "https://www.metalproductsusa.com/",
-    external: true,
+    link: "/services/fuel-tank-manufacturing",
+    external: false,
   },
 ];
 

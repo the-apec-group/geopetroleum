@@ -42,6 +42,8 @@ Sitemap: https://www.geopetroleum.com/sitemap.xml
 # LLMs-Txt: https://www.geopetroleum.com/llms.txt
 # LLMs-Full-Txt: https://www.geopetroleum.com/llms-full.txt
 # AI-Knowledge-API: https://www.geopetroleum.com/api/llm
+# OpenAPI-Spec: https://www.geopetroleum.com/openapi.json
+# API-Docs: https://www.geopetroleum.com/developers
 `;
 
   return new NextResponse(content, {

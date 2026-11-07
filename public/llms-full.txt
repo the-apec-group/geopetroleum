@@ -59,9 +59,10 @@
   - **Forecourt Lighting:** DLC Premium-certified, IP65-rated flush-mount LED canopy luminaires replacing 320W–400W metal halide fixtures, cutting canopy electrical consumption by up to 65% while delivering 30+ foot-candles of uniform forecourt illumination (IESNA RP-33-99).
   - **Brand Conversions:** Major oil brand reimaging (Shell, ExxonMobil, Chevron, Texaco, Valero, Phillips 66, 76, Sunoco) and custom independent C-store branding.
 
-### 2.4. Custom Fuel Tank Manufacturing (UST & AST)
+### 2.4. Custom Fuel Tank Manufacturing & Installation (UST & AST)
+- **URL:** https://www.geopetroleum.com/services/fuel-tank-manufacturing
 - **Partner Division URL:** https://www.metalproductsusa.com/
-- **Summary:** Custom fabrication of UL-certified single-wall and double-wall steel Underground Storage Tanks (USTs) and Aboveground Storage Tanks (ASTs) in Houston, TX.
+- **Summary:** Custom fabrication of UL-certified single-wall and double-wall steel Underground Storage Tanks (USTs) and Aboveground Storage Tanks (ASTs) in Houston, TX by Metal Products USA, with turnkey PEI-compliant rigging, piping, ATG integration, and TCEQ registration by Geo Petroleum.
 - **UL 142 vs. UL 2085 & STI Flameshield® vs. STI Fireguard® Specification Matrix:**
   | Specification Attribute | UL 142 Standard AST | UL 2085 Protected AST | STI Flameshield® | STI Fireguard® |
   | :--- | :--- | :--- | :--- | :--- |

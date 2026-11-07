@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { track } from "@vercel/analytics";
 import { NAV_ITEMS, COMPANY_CONTACT } from "@/components/constants";
 import { ChevronDown, Menu, X, Phone } from "lucide-react";
 
@@ -72,6 +73,7 @@ const Header: React.FC = () => {
           <div className="flex items-center gap-6 ml-auto">
             <a
               href={COMPANY_CONTACT.phoneHref}
+              onClick={() => track("phone_click", { location: "header_utility" })}
               className="flex items-center gap-2 text-[11px] font-bold text-primary hover:text-white transition-colors duration-200 tracking-wider"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
@@ -81,6 +83,7 @@ const Header: React.FC = () => {
             <span className="text-[#666] text-xs hidden sm:block">|</span>
             <a
               href={COMPANY_CONTACT.emailHref}
+              onClick={() => track("email_click", { location: "header_utility" })}
               className="text-[11px] text-[#b5b5b5] hover:text-white transition-colors duration-200 hidden sm:block"
               style={{ fontFamily: "var(--font-body), sans-serif" }}
             >
@@ -267,6 +270,7 @@ const Header: React.FC = () => {
           <div className="hidden lg:flex items-center gap-4">
             <Link
               href="/contact"
+              onClick={() => track("cta_quote_click", { location: "header_desktop" })}
               className="inline-flex items-center gap-2.5 px-5 py-2.5
                          bg-primary text-white text-xs font-bold uppercase tracking-widest
                          hover:bg-[#008f45] transition-colors duration-200"
@@ -404,6 +408,7 @@ const Header: React.FC = () => {
           <div className="pt-4 pb-2 flex flex-col sm:flex-row gap-3">
             <a
               href={COMPANY_CONTACT.phoneHref}
+              onClick={() => track("phone_click", { location: "header_mobile" })}
               className="flex items-center justify-center gap-2 py-3 px-5 border border-primary
                          text-primary text-xs font-bold uppercase tracking-widest"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
@@ -413,7 +418,10 @@ const Header: React.FC = () => {
             </a>
             <Link
               href="/contact"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                track("cta_quote_click", { location: "header_mobile" });
+                setMenuOpen(false);
+              }}
               className="flex items-center justify-center gap-2 py-3 px-5
                          bg-primary text-white text-xs font-bold uppercase tracking-widest"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}

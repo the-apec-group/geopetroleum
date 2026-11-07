@@ -63,6 +63,10 @@ const nextConfig: NextConfig = {
             key: "X-DNS-Prefetch-Control",
             value: "on",
           },
+          {
+            key: "Vary",
+            value: "Accept",
+          },
         ],
       },
     ];

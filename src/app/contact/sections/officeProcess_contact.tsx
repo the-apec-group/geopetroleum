@@ -1,32 +1,48 @@
 import * as motion from "framer-motion/client";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Navigation } from "lucide-react";
+import TrackedAnchor from "@/components/TrackedAnchor";
 
 const CONTACT_DETAILS = [
   {
     icon: MapPin,
     label: "Address",
     value: "5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086",
-    href: null,
-    multiline: true,
+    href: "https://www.google.com/maps/search/?api=1&query=5050+N+Sam+Houston+Pkwy+W+Suite+300+Houston+TX+77086",
+    external: true,
+    eventName: "directions_click",
   },
   {
     icon: Phone,
     label: "Phone",
     value: "844-GEO-4040",
     href: "tel:+18444364040",
+    external: false,
+    eventName: "phone_click",
   },
   {
     icon: Mail,
     label: "Email",
     value: "info@GeoPetroleum.com",
     href: "mailto:info@geopetroleum.com",
+    external: false,
+    eventName: "email_click",
   },
   {
     icon: Clock,
     label: "Hours",
-    value: "Monday–Friday, 8AM–5PM CST",
+    value: "Monday–Friday, 8AM–5PM CST (24/7 Spill Response)",
     href: null,
+    external: false,
+    eventName: null,
   },
+];
+
+const COVERAGE_REGIONS = [
+  "Greater Houston & Gulf Coast",
+  "Dallas–Fort Worth Metroplex",
+  "Austin & Central Texas",
+  "San Antonio & South Texas",
+  "Louisiana & Southeast USA",
 ];
 
 const STEPS = [
@@ -78,7 +94,7 @@ const OfficeProcess_Contact = () => {
         className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16
                       grid lg:grid-cols-2 gap-16 lg:gap-20 items-start"
       >
-        {/* ══ LEFT: Office info ══ */}
+        {/* ══ LEFT: Office info + Houston HQ Map ══ */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -101,7 +117,7 @@ const OfficeProcess_Contact = () => {
             className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight text-[#1a1a1a]!"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Our <span className="text-primary">Office</span>
+            Houston <span className="text-primary">Headquarters</span>
           </h2>
 
           <div className="mt-6 mb-8 flex justify-center lg:justify-start">
@@ -109,49 +125,107 @@ const OfficeProcess_Contact = () => {
           </div>
 
           {/* Contact details — industrial panel */}
-          <div className="relative border border-[#d8d8d8] bg-white p-1 shadow-sm max-w-sm mx-auto lg:mx-0">
+          <div className="relative border border-[#d8d8d8] bg-white p-1 shadow-sm max-w-xl mx-auto lg:mx-0">
             <div className="absolute -top-px -left-px w-4 h-4 bg-primary" />
             <div className="absolute -top-px -right-px w-4 h-4 bg-primary" />
             <div className="absolute -bottom-px -left-px w-4 h-4 bg-primary" />
             <div className="absolute -bottom-px -right-px w-4 h-4 bg-primary" />
             <div className="h-[3px] w-full bg-primary" />
 
-            <div className="divide-y divide-[#f0f0f0]">
-              {CONTACT_DETAILS.map(({ icon: Icon, label, value, href }) => (
-                <div key={label} className="flex items-start gap-4 px-5 py-4">
-                  <div className="w-8 h-8 flex items-center justify-center bg-primary shrink-0 mt-0.5">
-                    <Icon
-                      className="w-3.5 h-3.5 text-white"
-                      strokeWidth={1.8}
-                    />
-                  </div>
-                  <div>
-                    <p
-                      className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-0.5"
-                      style={{
-                        fontFamily: "var(--font-montserrat), sans-serif",
-                      }}
-                    >
-                      {label}
-                    </p>
-                    {href ? (
-                      <a
-                        href={href}
-                        className="text-[13px] font-semibold text-[#1a1a1a] hover:text-primary transition-colors duration-200"
-                        style={{ fontFamily: "var(--font-body), sans-serif" }}
+            <div className="divide-y divide-[#f0f0f0] text-left">
+              {CONTACT_DETAILS.map(
+                ({ icon: Icon, label, value, href, external, eventName }) => (
+                  <div key={label} className="flex items-start gap-4 px-5 py-4">
+                    <div className="w-8 h-8 flex items-center justify-center bg-primary shrink-0 mt-0.5">
+                      <Icon
+                        className="w-3.5 h-3.5 text-white"
+                        strokeWidth={1.8}
+                      />
+                    </div>
+                    <div>
+                      <p
+                        className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-0.5"
+                        style={{
+                          fontFamily: "var(--font-montserrat), sans-serif",
+                        }}
                       >
-                        {value}
-                      </a>
-                    ) : (
-                      <span
-                        className="text-[13px] font-semibold text-[#1a1a1a]"
-                        style={{ fontFamily: "var(--font-body), sans-serif" }}
-                      >
-                        {value}
-                      </span>
-                    )}
+                        {label}
+                      </p>
+                      {href && eventName ? (
+                        <TrackedAnchor
+                          href={href}
+                          target={external ? "_blank" : undefined}
+                          rel={external ? "noopener noreferrer" : undefined}
+                          eventName={eventName}
+                          eventData={{ location: "contact_office_panel" }}
+                          className="text-[13px] font-semibold text-[#1a1a1a] hover:text-primary transition-colors duration-200"
+                          style={{ fontFamily: "var(--font-body), sans-serif" }}
+                        >
+                          {value}
+                        </TrackedAnchor>
+                      ) : (
+                        <span
+                          className="text-[13px] font-semibold text-[#1a1a1a]"
+                          style={{ fontFamily: "var(--font-body), sans-serif" }}
+                        >
+                          {value}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
+                ),
+              )}
+            </div>
+
+            {/* Lazy-loaded Houston HQ Map */}
+            <div className="border-t border-[#ececec] bg-[#f7f7f5]">
+              <iframe
+                title="Geo Petroleum Houston Headquarters — 5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086"
+                src="https://www.google.com/maps?q=5050+N+Sam+Houston+Pkwy+W,+Suite+300,+Houston,+TX+77086&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-56 border-0 grayscale-[20%] contrast-[1.03]"
+              />
+              <div className="px-5 py-3 bg-white border-t border-[#f0f0f0] flex flex-wrap items-center justify-between gap-3">
+                <span
+                  className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959]"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  29.9381° N · 95.5186° W · Beltway 8 NW
+                </span>
+                <TrackedAnchor
+                  href="https://www.google.com/maps/search/?api=1&query=5050+N+Sam+Houston+Pkwy+W+Suite+300+Houston+TX+77086"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  eventName="directions_click"
+                  eventData={{ location: "contact_map_footer" }}
+                  className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary hover:underline"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  <Navigation className="w-3 h-3" />
+                  Get Directions ↗
+                </TrackedAnchor>
+              </div>
+            </div>
+          </div>
+
+          {/* Regional Coverage Badges */}
+          <div className="mt-6 max-w-xl mx-auto lg:mx-0 text-left">
+            <p
+              className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#595959] mb-2.5 text-center lg:text-left"
+              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+            >
+              Active Service Corridors
+            </p>
+            <div className="flex flex-wrap justify-center lg:justify-start gap-2">
+              {COVERAGE_REGIONS.map((region) => (
+                <span
+                  key={region}
+                  className="text-[11px] font-bold px-3 py-1.5 border border-primary/30 bg-white text-[#1a1a1a]"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  {region}
+                </span>
               ))}
             </div>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { track } from "@vercel/analytics";
 import { ChevronDown, Send } from "lucide-react";
 
 const COOLDOWN_MS = 30_000;
@@ -85,6 +86,9 @@ const MainContactForm: React.FC = () => {
       });
 
       if (response.ok) {
+        track("contact_lead_submitted", {
+          service: formData.serviceNeeded || "Unspecified",
+        });
         setLastSubmittedAt(Date.now());
         setSubmitted(true);
         setFormData({

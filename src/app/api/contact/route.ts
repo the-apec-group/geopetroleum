@@ -3,19 +3,48 @@ import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function jsonError(
+  status: number,
+  code: string,
+  message: string,
+  resolution: string,
+  extraHeaders?: Record<string, string>,
+) {
+  return NextResponse.json(
+    {
+      code,
+      message,
+      error: message,
+      resolution,
+    },
+    {
+      status,
+      headers: extraHeaders,
+    },
+  );
+}
+
+export async function GET() {
+  return jsonError(
+    405,
+    "method_not_allowed",
+    "GET is not supported on /api/contact.",
+    "Send a POST request with JSON fields (fullName, companyName, email, serviceNeeded, message). See https://www.geopetroleum.com/openapi.json",
+    { Allow: "POST" },
+  );
+}
+
 export async function POST(request: Request) {
   const ip = getClientIp(request);
   const { allowed, retryAfterSeconds } = checkRateLimit(`contact:${ip}`, 3, 60_000);
 
   if (!allowed) {
-    return NextResponse.json(
-      {
-        error: `Too many messages sent recently. Please wait ${retryAfterSeconds}s and try again.`,
-      },
-      {
-        status: 429,
-        headers: { "Retry-After": String(retryAfterSeconds) },
-      },
+    return jsonError(
+      429,
+      "rate_limit_exceeded",
+      `Too many messages sent recently. Please wait ${retryAfterSeconds}s and try again.`,
+      `Honor the Retry-After header (${retryAfterSeconds}s) before retrying.`,
+      { "Retry-After": String(retryAfterSeconds) },
     );
   }
 
@@ -23,9 +52,11 @@ export async function POST(request: Request) {
   try {
     body = (await request.json()) as Record<string, unknown>;
   } catch {
-    return NextResponse.json(
-      { error: "Invalid request payload." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_json_body",
+      "Invalid request payload.",
+      "Send a valid JSON object matching ContactInquiryRequest in https://www.geopetroleum.com/openapi.json",
     );
   }
 
@@ -46,51 +77,65 @@ export async function POST(request: Request) {
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
   if (!fullName || fullName.length > 100) {
-    return NextResponse.json(
-      { error: "Please provide your full name (max 100 characters)." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_full_name",
+      "Please provide your full name (max 100 characters).",
+      "Provide a non-empty fullName string of 100 characters or fewer.",
     );
   }
 
   if (!companyName || companyName.length > 100) {
-    return NextResponse.json(
-      { error: "Please provide your company name (max 100 characters)." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_company_name",
+      "Please provide your company name (max 100 characters).",
+      "Provide a non-empty companyName string of 100 characters or fewer.",
     );
   }
 
   if (!email || email.length > 150 || !EMAIL_REGEX.test(email)) {
-    return NextResponse.json(
-      { error: "Please provide a valid business email address." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_email",
+      "Please provide a valid business email address.",
+      "Supply a valid email address up to 150 characters.",
     );
   }
 
   if (phone.length > 30) {
-    return NextResponse.json(
-      { error: "Phone number must be 30 characters or fewer." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_phone",
+      "Phone number must be 30 characters or fewer.",
+      "Shorten the phone field to 30 characters or fewer.",
     );
   }
 
   if (!serviceNeeded || serviceNeeded.length > 120) {
-    return NextResponse.json(
-      { error: "Please select the service needed for your inquiry." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_service_needed",
+      "Please select the service needed for your inquiry.",
+      "Provide a non-empty serviceNeeded string (max 120 characters).",
     );
   }
 
   if (siteScope.length > 120) {
-    return NextResponse.json(
-      { error: "Facility location / site count must be 120 characters or fewer." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_site_scope",
+      "Facility location / site count must be 120 characters or fewer.",
+      "Shorten siteScope to 120 characters or fewer.",
     );
   }
 
   if (!message || message.length > 2000) {
-    return NextResponse.json(
-      { error: "Please include project details (max 2,000 characters)." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_message",
+      "Please include project details (max 2,000 characters).",
+      "Provide a non-empty message string of 2,000 characters or fewer.",
     );
   }
 
@@ -118,25 +163,22 @@ export async function POST(request: Request) {
       const upstreamErr = (await upstream.json().catch(() => ({}))) as {
         error?: string;
       };
-      return NextResponse.json(
-        {
-          error:
-            upstreamErr.error ||
-            "Unable to submit your inquiry right now. Please call 844-GEO-4040.",
-        },
-        { status: 502 },
+      return jsonError(
+        502,
+        "upstream_delivery_failed",
+        upstreamErr.error ||
+          "Unable to submit your inquiry right now. Please call 844-GEO-4040.",
+        "Retry shortly or contact Geo Petroleum directly at 844-GEO-4040 / info@geopetroleum.com.",
       );
     }
 
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json(
-      {
-        error:
-          "Network error while forwarding inquiry. Please try again or call 844-GEO-4040.",
-      },
-      { status: 502 },
+    return jsonError(
+      502,
+      "upstream_network_error",
+      "Network error while forwarding inquiry. Please try again or call 844-GEO-4040.",
+      "Retry shortly or contact Geo Petroleum directly at 844-GEO-4040 / info@geopetroleum.com.",
     );
   }
 }
-

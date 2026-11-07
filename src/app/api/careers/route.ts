@@ -10,6 +10,27 @@ const ALLOWED_MIME_TYPES = new Set([
 ]);
 const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
 
+function jsonError(
+  status: number,
+  code: string,
+  message: string,
+  resolution: string,
+  extraHeaders?: Record<string, string>,
+) {
+  return NextResponse.json(
+    {
+      code,
+      message,
+      error: message,
+      resolution,
+    },
+    {
+      status,
+      headers: extraHeaders,
+    },
+  );
+}
+
 function hasValidDocumentSignature(bytes: Uint8Array, fileName: string): boolean {
   if (bytes.length < 4) return false;
   const lower = fileName.toLowerCase();
@@ -47,19 +68,27 @@ function hasValidDocumentSignature(bytes: Uint8Array, fileName: string): boolean
   return false;
 }
 
+export async function GET() {
+  return jsonError(
+    405,
+    "method_not_allowed",
+    "GET is not supported on /api/careers.",
+    "Send a multipart/form-data POST request with fullName, email, message, and optional resume (PDF/DOC/DOCX up to 5 MB).",
+    { Allow: "POST" },
+  );
+}
+
 export async function POST(request: Request) {
   const ip = getClientIp(request);
   const { allowed, retryAfterSeconds } = checkRateLimit(`careers:${ip}`, 3, 60_000);
 
   if (!allowed) {
-    return NextResponse.json(
-      {
-        error: `Too many applications submitted recently. Please wait ${retryAfterSeconds}s and try again.`,
-      },
-      {
-        status: 429,
-        headers: { "Retry-After": String(retryAfterSeconds) },
-      },
+    return jsonError(
+      429,
+      "rate_limit_exceeded",
+      `Too many applications submitted recently. Please wait ${retryAfterSeconds}s and try again.`,
+      `Honor the Retry-After header (${retryAfterSeconds}s) before retrying.`,
+      { "Retry-After": String(retryAfterSeconds) },
     );
   }
 
@@ -67,9 +96,11 @@ export async function POST(request: Request) {
   try {
     incoming = await request.formData();
   } catch {
-    return NextResponse.json(
-      { error: "Invalid multipart form submission." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_multipart_payload",
+      "Invalid multipart form submission.",
+      "Submit fields encoded as multipart/form-data.",
     );
   }
 
@@ -86,37 +117,47 @@ export async function POST(request: Request) {
   const resumeEntry = incoming.get("resume");
 
   if (!fullName || fullName.length > 100) {
-    return NextResponse.json(
-      { error: "Please provide your full name (max 100 characters)." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_full_name",
+      "Please provide your full name (max 100 characters).",
+      "Provide a non-empty fullName field of 100 characters or fewer.",
     );
   }
 
   if (!email || email.length > 150 || !EMAIL_REGEX.test(email)) {
-    return NextResponse.json(
-      { error: "Please provide a valid email address." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_email",
+      "Please provide a valid email address.",
+      "Supply a valid email address up to 150 characters.",
     );
   }
 
   if (phone.length > 30) {
-    return NextResponse.json(
-      { error: "Phone number must be 30 characters or fewer." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_phone",
+      "Phone number must be 30 characters or fewer.",
+      "Shorten phone to 30 characters or fewer.",
     );
   }
 
   if (positionInterest.length > 120) {
-    return NextResponse.json(
-      { error: "Selected position must be 120 characters or fewer." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_position",
+      "Selected position must be 120 characters or fewer.",
+      "Shorten positionInterest to 120 characters or fewer.",
     );
   }
 
   if (!message || message.length > 2000) {
-    return NextResponse.json(
-      { error: "Please tell us why you would like to join (max 2,000 characters)." },
-      { status: 400 },
+    return jsonError(
+      400,
+      "invalid_message",
+      "Please tell us why you would like to join (max 2,000 characters).",
+      "Provide a non-empty message field of 2,000 characters or fewer.",
     );
   }
 
@@ -129,9 +170,11 @@ export async function POST(request: Request) {
 
   if (resumeEntry instanceof File && resumeEntry.size > 0) {
     if (resumeEntry.size > MAX_FILE_SIZE_BYTES) {
-      return NextResponse.json(
-        { error: "Resume file size must be 5 MB or less." },
-        { status: 400 },
+      return jsonError(
+        400,
+        "file_too_large",
+        "Resume file size must be 5 MB or less.",
+        "Upload a PDF, DOC, or DOCX file no larger than 5 MB.",
       );
     }
 
@@ -142,9 +185,11 @@ export async function POST(request: Request) {
       ALLOWED_MIME_TYPES.has(resumeEntry.type);
 
     if (!validExt || !validMime) {
-      return NextResponse.json(
-        { error: "Invalid file format. Please upload a PDF, DOC, or DOCX file." },
-        { status: 400 },
+      return jsonError(
+        400,
+        "invalid_file_type",
+        "Invalid file format. Please upload a PDF, DOC, or DOCX file.",
+        "Attach a valid .pdf, .doc, or .docx document.",
       );
     }
 
@@ -152,12 +197,11 @@ export async function POST(request: Request) {
       await resumeEntry.slice(0, 8).arrayBuffer(),
     );
     if (!hasValidDocumentSignature(headerBytes, resumeEntry.name)) {
-      return NextResponse.json(
-        {
-          error:
-            "Uploaded file contents do not match a valid PDF, DOC, or DOCX document.",
-        },
-        { status: 400 },
+      return jsonError(
+        400,
+        "invalid_file_signature",
+        "Uploaded file contents do not match a valid PDF, DOC, or DOCX document.",
+        "Upload an uncorrupted PDF, DOC, or DOCX file.",
       );
     }
 
@@ -182,25 +226,22 @@ export async function POST(request: Request) {
       const upstreamErr = (await upstream.json().catch(() => ({}))) as {
         error?: string;
       };
-      return NextResponse.json(
-        {
-          error:
-            upstreamErr.error ||
-            "Submission failed. Please verify your inputs or email info@geopetroleum.com.",
-        },
-        { status: 502 },
+      return jsonError(
+        502,
+        "upstream_delivery_failed",
+        upstreamErr.error ||
+          "Submission failed. Please verify your inputs or email info@geopetroleum.com.",
+        "Retry shortly or email your resume to info@geopetroleum.com.",
       );
     }
 
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json(
-      {
-        error:
-          "Network error while submitting application. Please try again later.",
-      },
-      { status: 502 },
+    return jsonError(
+      502,
+      "upstream_network_error",
+      "Network error while submitting application. Please try again later.",
+      "Retry shortly or email info@geopetroleum.com.",
     );
   }
 }
-
