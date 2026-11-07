@@ -8,13 +8,13 @@ import CookieConsent from "@/components/cookieConsent";
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
-  weight: ["600", "700", "800"],
+  display: "swap",
 });
 
 const openSans = Open_Sans({
   subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600"],
+  variable: "--font-open-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
