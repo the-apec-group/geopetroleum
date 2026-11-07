@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import CookieConsent from "@/components/cookieConsent";
+import MotionProvider from "@/components/motion/MotionProvider";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -94,16 +96,19 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased flex flex-col min-h-screen">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-3 focus:bg-primary focus:text-white focus:font-bold focus:text-xs focus:uppercase focus:tracking-widest focus:shadow-lg"
-        >
-          Skip to main content
-        </a>
-        <Header />
-        <div className="grow">{children}</div>
-        <Footer />
-        <CookieConsent />
+        <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-5 focus:py-3 focus:bg-primary focus:text-white focus:font-bold focus:text-xs focus:uppercase focus:tracking-widest focus:shadow-lg"
+          >
+            Skip to main content
+          </a>
+          <Header />
+          <div className="grow">{children}</div>
+          <Footer />
+          <CookieConsent />
+        </MotionProvider>
+        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   );

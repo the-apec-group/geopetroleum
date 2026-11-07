@@ -3,7 +3,14 @@ import { notFound } from "next/navigation";
 import { BLOG_POSTS } from "@/data/blogs";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Calendar, User, Tag, Award } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  User,
+  Tag,
+  Award,
+} from "lucide-react";
 import CTASection from "@/components/cta";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
@@ -11,6 +18,17 @@ interface Props {
   params: Promise<{
     slug: string;
   }>;
+}
+
+/**
+ * Defense-in-depth HTML sanitizer for static article markup before rendering.
+ */
+function sanitizeArticleHtml(raw: string): string {
+  return raw
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
+    .replace(/<(iframe|object|embed|form)\b[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/href\s*=\s*(['"])\s*javascript:[^'"]*\1/gi, 'href="#"');
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -39,18 +57,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: new Date(post.date).toISOString(),
       authors: [post.author],
-      images: [
-        {
-          url: `https://www.geopetroleum.com${post.image}`,
-          alt: post.title,
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: `${post.title} | Geo Petroleum`,
       description: post.excerpt,
-      images: [`https://www.geopetroleum.com${post.image}`],
     },
   };
 }
@@ -69,6 +80,11 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
+  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(
+    0,
+    2,
+  );
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -85,7 +101,8 @@ export default async function BlogPostPage({ params }: Props) {
       "@type": "Person",
       name: post.author,
       jobTitle: post.authorRole || "Environmental & Petroleum Specialist",
-      url: post.authorLinkedIn || "https://www.linkedin.com/company/geopetroleum",
+      url:
+        post.authorLinkedIn || "https://www.linkedin.com/company/geopetroleum",
       worksFor: {
         "@type": "Organization",
         name: "Geo Petroleum",
@@ -123,7 +140,10 @@ export default async function BlogPostPage({ params }: Props) {
           },
         ]}
       />
-      <main id="main-content" className="flex flex-col min-h-screen bg-[#f5f4f0]">
+      <main
+        id="main-content"
+        className="flex flex-col min-h-screen bg-[#f5f4f0]"
+      >
         {/* Blog Hero */}
         <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-[#1a1a1a] text-white overflow-hidden">
           <div
@@ -143,8 +163,8 @@ export default async function BlogPostPage({ params }: Props) {
               <ArrowLeft className="w-4 h-4" /> Back to All Articles
             </Link>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-[#b5b5b5] mb-6">
-              <span className="flex items-center gap-1.5 bg-primary/20 text-primary px-3 py-1 font-bold uppercase tracking-wider">
+            <div className="flex flex-wrap items-center gap-4 text-xs text-[#c8c8c8] mb-6">
+              <span className="flex items-center gap-1.5 bg-primary text-white px-3 py-1 font-bold uppercase tracking-wider">
                 <Tag className="w-3.5 h-3.5" /> {post.category}
               </span>
               <span className="flex items-center gap-1.5">
@@ -183,15 +203,45 @@ export default async function BlogPostPage({ params }: Props) {
             className="bg-white p-8 sm:p-12 lg:p-16 border border-[#e0e0e0] shadow-sm prose prose-lg max-w-none
               prose-headings:font-bold prose-headings:text-[#1a1a1a]
               prose-h2:text-2xl sm:prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-6 prose-h2:border-l-4 prose-h2:border-primary prose-h2:pl-4
-              prose-p:text-[#444] prose-p:leading-relaxed prose-p:mb-6
-              prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-6 prose-li:text-[#444] prose-li:mb-2
+              prose-p:text-[#3d3d3d] prose-p:leading-relaxed prose-p:mb-6
+              prose-ul:list-disc prose-ul:pl-6 prose-ul:mb-6 prose-li:text-[#3d3d3d] prose-li:mb-2
               prose-strong:text-[#1a1a1a]"
             style={{ fontFamily: "var(--font-body), sans-serif" }}
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{
+              __html: sanitizeArticleHtml(post.content),
+            }}
           />
 
+          {/* Contextual Service Pillar Banner */}
+          {post.relatedServiceHref && (
+            <div className="mt-8 bg-[#1a1a1a] text-white p-6 sm:p-8 border-l-4 border-primary flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div>
+                <p
+                  className="text-[10px] font-bold uppercase tracking-[0.22em] text-primary mb-1.5"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Turnkey Engineering Support
+                </p>
+                <p
+                  className="text-base sm:text-lg font-bold text-white"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Need certified field support for your Houston or Texas site?
+                </p>
+              </div>
+              <Link
+                href={post.relatedServiceHref}
+                className="inline-flex items-center gap-2.5 bg-primary hover:bg-[#008f45] text-white px-6 py-3.5 text-xs font-bold uppercase tracking-widest transition-colors shrink-0"
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                {post.relatedServiceLabel || "View Related Service"}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          )}
+
           {/* Author Bio Box (E-E-A-T Signal) */}
-          <aside className="mt-10 bg-white border border-[#e0e0e0] border-l-4 border-l-primary p-6 sm:p-8 shadow-sm">
+          <aside className="mt-8 bg-white border border-[#e0e0e0] border-l-4 border-l-primary p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col sm:flex-row items-start gap-5">
               <div className="w-14 h-14 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0 text-primary font-black text-xl">
                 {post.author
@@ -209,7 +259,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <Award className="w-3.5 h-3.5" /> Reviewed &amp; Authored By
                   </span>
                 </div>
-                <h3
+                <h2
                   className="text-lg font-black text-[#1a1a1a]"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
@@ -217,7 +267,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <span className="font-semibold text-[#555] text-base">
                     {post.authorRole || "Environmental & Petroleum Specialist"}
                   </span>
-                </h3>
+                </h2>
                 <p
                   className="text-sm text-[#555] leading-relaxed pt-1"
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
@@ -230,6 +280,70 @@ export default async function BlogPostPage({ params }: Props) {
               </div>
             </div>
           </aside>
+
+          {/* Related Technical Articles (Internal Topic Cluster Linking) */}
+          {relatedPosts.length > 0 && (
+            <div className="mt-14 pt-10 border-t border-[#deddd8]">
+              <div className="flex items-center justify-between gap-4 mb-6">
+                <h2
+                  className="text-xl sm:text-2xl font-black text-[#1a1a1a]"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  Related Technical Guides
+                </h2>
+                <Link
+                  href="/blogs"
+                  className="text-xs font-bold uppercase tracking-widest text-primary hover:underline"
+                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+                >
+                  View All →
+                </Link>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-6">
+                {relatedPosts.map((related) => (
+                  <Link
+                    key={related.slug}
+                    href={`/blogs/${related.slug}`}
+                    className="group bg-white border border-[#e0e0e0] hover:border-primary p-6 transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <span
+                        className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-2"
+                        style={{
+                          fontFamily: "var(--font-montserrat), sans-serif",
+                        }}
+                      >
+                        {related.category}
+                      </span>
+                      <h3
+                        className="text-lg font-bold text-[#1a1a1a] group-hover:text-primary transition-colors leading-snug mb-2"
+                        style={{
+                          fontFamily: "var(--font-montserrat), sans-serif",
+                        }}
+                      >
+                        {related.title}
+                      </h3>
+                      <p
+                        className="text-sm text-[#595959] line-clamp-2"
+                        style={{ fontFamily: "var(--font-body), sans-serif" }}
+                      >
+                        {related.excerpt}
+                      </p>
+                    </div>
+                    <span
+                      className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#1a1a1a] group-hover:text-primary mt-4"
+                      style={{
+                        fontFamily: "var(--font-montserrat), sans-serif",
+                      }}
+                    >
+                      Read Article <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         <CTASection />

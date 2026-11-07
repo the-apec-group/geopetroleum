@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-/* Base color variables (light mode) */
+/* Base color variables (industrial light blueprint theme) */
 :root {
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #171717;
 
@@ -12,7 +13,7 @@
 
   /* Text colors */
   --color-text: #2c2c2c;
-  --color-muted: #6b7280;
+  --color-muted: #595959;
 }
 
 /* Tailwind theme tokens */
@@ -26,16 +27,6 @@
   --font-heading: var(--font-montserrat);
   --font-body: var(--font-open-sans);
   --breakpoint-xs: 426px;
-}
-
-/* Dark mode */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --color-text: #e5e5e5;
-    --color-secondary: #333333;
-  }
 }
 
 /* Base body styles */
@@ -58,4 +49,10 @@ h6 {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -1,8 +1,7 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import Link from "next/link";
+import HeroVideo from "./HeroVideo";
 
 const Hero_Home: React.FC = () => {
   return (
@@ -178,7 +177,7 @@ const Hero_Home: React.FC = () => {
           </motion.div>
         </motion.div>
 
-        {/* ══ RIGHT COLUMN — GIF in clean industrial frame ══ */}
+        {/* ══ RIGHT COLUMN — Video in clean industrial frame ══ */}
         <motion.div
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
@@ -196,17 +195,8 @@ const Hero_Home: React.FC = () => {
             {/* Top accent bar */}
             <div className="h-[3px] w-full bg-primary mb-1.5" />
 
-            {/* Video */}
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              aria-label="Geo Petroleum one-stop-shop animation"
-              className="w-full h-full object-contain block"
-            >
-              <source src="/images/home/GeoOneStopShop.mp4" type="video/mp4" />
-            </video>
+            {/* Optimized Hero Video with WebP Poster */}
+            <HeroVideo />
 
             {/* Bottom label bar */}
             <div className="mt-1.5 px-4 py-2.5 bg-[#f9f9f7] border-t border-[#ebebeb] flex items-center justify-between">
@@ -232,7 +222,7 @@ const Hero_Home: React.FC = () => {
                        font-black text-xs uppercase tracking-widest"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            <span>⚡</span>
+            <span aria-hidden="true">⚡</span>
             <span>Full-Service Provider</span>
           </motion.div>
         </motion.div>

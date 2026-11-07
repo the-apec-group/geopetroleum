@@ -10,7 +10,7 @@ export default function ECSSchema() {
         "@id": "https://www.geopetroleum.com#localbusiness",
         name: "Geo Petroleum",
         url: "https://www.geopetroleum.com/services/environmental-compliance-solutions",
-        telephone: "844-GEO-4040",
+        telephone: "+1-844-436-4040",
         email: "info@geopetroleum.com",
         logo: {
           "@type": "ImageObject",
@@ -20,16 +20,16 @@ export default function ECSSchema() {
           "Environmental compliance solutions for petroleum sites in Houston, TX — including inspections, testing, permitting, and spill prevention. Trusted by fuel retailers and industrial clients across Texas.",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "40 Lyerly Street",
+          streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
           addressLocality: "Houston",
           addressRegion: "TX",
-          postalCode: "77022",
+          postalCode: "77086",
           addressCountry: "US",
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 29.834282,
-          longitude: -95.381341,
+          latitude: 29.9381,
+          longitude: -95.5186,
         },
         openingHoursSpecification: [
           {

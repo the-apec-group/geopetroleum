@@ -1,9 +1,19 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send } from "lucide-react";
+import { ChevronDown, Send } from "lucide-react";
 
 const COOLDOWN_MS = 30_000;
+
+const SERVICE_OPTIONS = [
+  "Environmental Risk Assessment (Phase I / II ESA)",
+  "TCEQ / EPA Compliance & Tank Testing",
+  "Canopy Imaging & LED Retrofit",
+  "Fuel Tank Manufacturing (UL-142 / UL-2085)",
+  "Dispenser Maintenance & Calibration",
+  "24/7 Emergency Spill / NOV Response",
+  "General Inquiry",
+];
 
 const MainContactForm: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -11,6 +21,8 @@ const MainContactForm: React.FC = () => {
     companyName: "",
     email: "",
     phone: "",
+    serviceNeeded: "",
+    siteScope: "",
     message: "",
   });
 
@@ -29,7 +41,9 @@ const MainContactForm: React.FC = () => {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
@@ -38,12 +52,13 @@ const MainContactForm: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
+    setSubmitted(false);
     setError(null);
 
     const formElement = e.target as HTMLFormElement;
-    const honeypot = (
-      formElement.elements.namedItem("_gotcha") as HTMLInputElement | null
-    )?.value;
+    const honeypot =
+      (formElement.elements.namedItem("_gotcha") as HTMLInputElement | null)
+        ?.value ?? "";
     if (honeypot) {
       setSubmitting(false);
       return;
@@ -57,13 +72,16 @@ const MainContactForm: React.FC = () => {
     }
 
     try {
-      const response = await fetch("https://formspree.io/f/xvgwjjke", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          _gotcha: honeypot,
+        }),
       });
 
       if (response.ok) {
@@ -74,11 +92,18 @@ const MainContactForm: React.FC = () => {
           companyName: "",
           email: "",
           phone: "",
+          serviceNeeded: "",
+          siteScope: "",
           message: "",
         });
         setFocused({});
       } else {
-        setError("Oops! Something went wrong. Please try again.");
+        const errPayload = (await response.json().catch(() => ({}))) as {
+          error?: string;
+        };
+        setError(
+          errPayload.error || "Oops! Something went wrong. Please try again.",
+        );
       }
     } catch {
       setError("Network error. Please try again.");
@@ -151,7 +176,7 @@ const MainContactForm: React.FC = () => {
             className="text-xl sm:text-2xl font-black text-[#1a1a1a]"
             style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            Send Us a Message
+            Request a Project Estimate or Consultation
           </h3>
         </div>
 
@@ -162,8 +187,8 @@ const MainContactForm: React.FC = () => {
             aria-live="polite"
             className="mb-6 p-4 border-l-4 border-primary bg-primary/5 text-[#1a1a1a] text-sm font-medium"
           >
-            ✓ Thank you! Your message has been sent. We&apos;ll be in touch
-            shortly.
+            ✓ Thank you! Your inquiry has been routed to our Houston engineering
+            &amp; compliance team. We respond within one business day.
           </div>
         )}
         {error && (
@@ -186,7 +211,7 @@ const MainContactForm: React.FC = () => {
             autoComplete="off"
           />
 
-          {/* 2-col grid for top 4 fields */}
+          {/* 2-col grid for contact identity fields */}
           <div className="grid sm:grid-cols-2 gap-5">
             {fields.map(
               ({ name, label, type, required, maxLength, autoComplete }) => (
@@ -226,6 +251,86 @@ const MainContactForm: React.FC = () => {
                 </div>
               ),
             )}
+          </div>
+
+          {/* 2-col grid for B2B service & site qualification */}
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div className="relative">
+              <label
+                htmlFor="contact-serviceNeeded"
+                className={`absolute left-4 pointer-events-none transition-all duration-200 font-medium z-10
+                ${
+                  isActive("serviceNeeded")
+                    ? "-top-2.5 text-[11px] bg-white px-1 text-primary font-bold"
+                    : "-top-2.5 text-[11px] bg-white px-1 text-[#595959] font-bold"
+                }`}
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Service Needed *
+              </label>
+              <select
+                id="contact-serviceNeeded"
+                name="serviceNeeded"
+                value={formData.serviceNeeded}
+                onFocus={() => handleFocus("serviceNeeded")}
+                onBlur={() => handleBlur("serviceNeeded")}
+                onChange={handleChange}
+                required
+                className={`w-full appearance-none px-4 pr-10 py-3.5 text-sm bg-[#f9f9f7] border transition-colors duration-200 focus:outline-none focus:bg-white
+                ${
+                  formData.serviceNeeded ? "text-[#1a1a1a]" : "text-[#595959]"
+                }
+                ${
+                  isActive("serviceNeeded")
+                    ? "border-primary bg-white"
+                    : "border-[#e0e0e0] hover:border-[#c0c0c0]"
+                }`}
+                style={{ fontFamily: "var(--font-body), sans-serif" }}
+              >
+                <option value="" disabled>
+                  Select primary service...
+                </option>
+                {SERVICE_OPTIONS.map((service) => (
+                  <option key={service} value={service}>
+                    {service}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-4 h-4 text-[#595959] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+            </div>
+
+            <div className="relative">
+              <label
+                htmlFor="contact-siteScope"
+                className={`absolute left-4 pointer-events-none transition-all duration-200 font-medium z-10
+                ${
+                  isActive("siteScope")
+                    ? "-top-2.5 text-[11px] bg-white px-1 text-primary font-bold"
+                    : "top-3.5 text-sm text-[#595959]"
+                }`}
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Facility City / # of Sites
+              </label>
+              <input
+                id="contact-siteScope"
+                type="text"
+                name="siteScope"
+                value={formData.siteScope}
+                onFocus={() => handleFocus("siteScope")}
+                onBlur={() => handleBlur("siteScope")}
+                onChange={handleChange}
+                maxLength={120}
+                autoComplete="address-level2"
+                className={`w-full px-4 py-3.5 text-sm text-[#1a1a1a] bg-[#f9f9f7] border transition-colors duration-200 focus:outline-none focus:bg-white
+                ${
+                  isActive("siteScope")
+                    ? "border-primary bg-white"
+                    : "border-[#e0e0e0] hover:border-[#c0c0c0]"
+                }`}
+                style={{ fontFamily: "var(--font-body), sans-serif" }}
+              />
+            </div>
           </div>
 
           {/* Message textarea */}

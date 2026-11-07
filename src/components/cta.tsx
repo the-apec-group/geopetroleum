@@ -115,7 +115,7 @@ const CTASection = () => {
           {/* Contact info */}
           <div className="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <a
-              href="tel:844-GEO-4040"
+              href="tel:+18444364040"
               className="flex items-center gap-2.5 group"
             >
               <span className="w-8 h-8 flex items-center justify-center bg-primary text-white shrink-0">

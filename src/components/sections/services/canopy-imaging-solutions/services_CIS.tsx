@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { Ruler, Hammer, Building2, Lightbulb, Paintbrush, ShieldCheck } from "lucide-react";
 
 const SERVICES = [

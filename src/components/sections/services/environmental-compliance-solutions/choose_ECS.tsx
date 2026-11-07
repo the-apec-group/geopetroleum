@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { Award, ShieldCheck, ClipboardCheck, Globe2, FileCheck, Users } from "lucide-react";
 
 const FEATURES = [

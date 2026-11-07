@@ -1,7 +1,5 @@
-"use client";
-
 import FAQ from "@/components/faq";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 
 const faqs = [
   { question: "Do I need prior petroleum industry experience?", answer: "Not always. While we actively hire experienced engineers and environmental consultants, we provide comprehensive on-the-job training for entry-level manufacturing, service, and site compliance roles." },

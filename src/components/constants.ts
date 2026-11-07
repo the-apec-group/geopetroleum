@@ -1,3 +1,17 @@
+export const COMPANY_CONTACT = {
+  phoneDisplay: "844-GEO-4040",
+  phoneHref: "tel:+18444364040",
+  phoneE164: "+1-844-436-4040",
+  email: "info@geopetroleum.com",
+  emailHref: "mailto:info@geopetroleum.com",
+  streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
+  cityStateZip: "Houston, TX 77086",
+  fullAddress: "5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086",
+  hoursDisplay: "Mon – Fri: 8:00 AM – 5:00 PM CST",
+  latitude: 29.9381,
+  longitude: -95.5186,
+} as const;
+
 export const NAV_LINKS = [
   { label: "Home", path: "/" },
   { label: "Services", path: "/services" },
@@ -51,8 +65,6 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const SOCIALS = [
-  "https://www.facebook.com/",
   "https://www.linkedin.com/company/geopetroleum",
-  "https://www.instagram.com/",
-  "https://twitter.com/",
+  "https://www.theapecgroup.com",
 ];

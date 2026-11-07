@@ -20,7 +20,7 @@ export default function GlossarySchema({
         "@id": "https://www.geopetroleum.com/#localbusiness",
         name: "Geo Petroleum",
         url: "https://www.geopetroleum.com",
-        telephone: "844-GEO-4040",
+        telephone: "+1-844-436-4040",
         email: "info@geopetroleum.com",
         parentOrganization: {
           "@type": "Organization",

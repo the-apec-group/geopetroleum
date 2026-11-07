@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { MapPin, Phone } from "lucide-react";
 import CareersForm from "@/components/careersForm";
 
@@ -83,10 +81,10 @@ const Careers_Careers = () => {
                     <MapPin className="w-3.5 h-3.5 text-white" strokeWidth={1.8} />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#aaa] mb-0.5"
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-0.5"
                       style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>Main Office</p>
                     <p className="text-[13px] font-semibold text-[#1a1a1a]"
-                      style={{ fontFamily: "var(--font-body), sans-serif" }}>40 Lyerly Street, Houston, TX 77022</p>
+                      style={{ fontFamily: "var(--font-body), sans-serif" }}>5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 px-6 py-4">
@@ -94,9 +92,9 @@ const Careers_Careers = () => {
                     <Phone className="w-3.5 h-3.5 text-white" strokeWidth={1.8} />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#aaa] mb-0.5"
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-0.5"
                       style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>Phone</p>
-                    <a href="tel:844-GEO-4040" className="text-[13px] font-semibold text-[#1a1a1a] hover:text-primary transition-colors duration-200"
+                    <a href="tel:+18444364040" className="text-[13px] font-semibold text-[#1a1a1a] hover:text-primary transition-colors duration-200"
                       style={{ fontFamily: "var(--font-body), sans-serif" }}>844-GEO-4040</a>
                   </div>
                 </div>
@@ -106,7 +104,6 @@ const Careers_Careers = () => {
 
           {/* RIGHT: Form */}
           <motion.div
-            id="CareersForm"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}

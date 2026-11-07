@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import {
   FlaskConical, Droplets, Building2, ShieldAlert, CloudRain, Wrench, FileText,
 } from "lucide-react";

@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { Wrench, ClipboardCheck, FileText, ShieldCheck, AlertTriangle, LifeBuoy } from "lucide-react";
 
 const SERVICES = [

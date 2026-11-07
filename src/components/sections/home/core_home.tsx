@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { Leaf, ShieldCheck, Camera, Factory } from "lucide-react";
 import Link from "next/link";
 import React from "react";

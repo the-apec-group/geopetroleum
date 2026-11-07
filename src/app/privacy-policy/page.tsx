@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Privacy Policy | Geo Petroleum",
     description:
       "Learn how Geo Petroleum collects, uses, and protects your information across our services, contact forms, and career portals.",

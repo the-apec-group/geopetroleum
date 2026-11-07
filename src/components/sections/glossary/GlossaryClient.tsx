@@ -373,7 +373,7 @@ export default function GlossaryClient() {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
                 <a
-                  href="tel:844-GEO-4040"
+                  href="tel:+18444364040"
                   className="px-5 py-3.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs font-bold uppercase tracking-wider text-center transition-colors"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >

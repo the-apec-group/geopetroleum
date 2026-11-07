@@ -18,7 +18,9 @@
 - [Petroleum & Environmental Compliance Glossary](https://www.geopetroleum.com/glossary): Authoritative definitions and engineering comparison tables for UST, AST, TCEQ TAC 334, SPCC, UL 142 vs. UL 2085, Fireguard® vs. Flameshield®, Phase I/II ESA, REC, Stage I/II Vapor Recovery, ATG, NOV, Hydrostatic Testing, Cathodic Protection, ACM Fascia, and LED Retrofits.
 - [Geo Petroleum Insights & Blog](https://www.geopetroleum.com/blogs): Technical articles and regulatory guides authored by licensed Professional Geologists (P.G.), Professional Engineers (P.E.), and PEI-certified specialists.
 - [The Ultimate Guide to TCEQ Environmental Compliance in 2026](https://www.geopetroleum.com/blogs/2026-tceq-compliance-guide): Mandatory Texas UST/AST testing intervals, Stage I vapor recovery rules, and 30-day walkthrough inspection checklists.
+- [Phase I vs. Phase II Environmental Site Assessments (ASTM E1527-21) for Texas Fuel Sites](https://www.geopetroleum.com/blogs/phase-1-vs-phase-2-esa-texas-fuel-sites): Due diligence guide covering RECs, CRECs, HRECs, Geoprobe soil/groundwater sampling, and TCEQ TRRP closure standards.
 - [How Modern Canopy Imaging Boosts Gas Station Foot Traffic](https://www.geopetroleum.com/blogs/modern-gas-station-canopy-design): ROI analysis of ACM fascia cladding and IP65 flush-mount LED canopy retrofits.
+- [UL-142 vs. UL-2085 Fireguard Aboveground Fuel Storage Tanks: A Texas Operator's Guide](https://www.geopetroleum.com/blogs/ul-142-vs-ul-2085-fuel-storage-tanks-texas): Engineering comparison of bare-steel vs. 2-hour thermally protected ASTs, NFPA 30/30A fire setbacks, and EPA SPCC thresholds.
 - [5 Signs Your Fuel Dispensers Need Immediate Preventive Maintenance](https://www.geopetroleum.com/blogs/preventive-maintenance-fuel-dispensers): Diagnostic warning signs for meter drift, clogged filters, ELLD trips, and containment sump water ingress.
 
 ## Corporate & Contact Information

@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import MainContactForm from "@/components/mainContactForm";
 import { CheckCheck } from "lucide-react";
 
@@ -125,40 +123,13 @@ const Intro_Contact = () => {
           viewport={{ once: true }}
           className="w-full max-w-[560px] lg:w-[560px] xl:w-[560px] shrink-0"
         >
-          {/* Industrial framed panel */}
-          <div
-            id="MainContactForm"
-            className="relative border border-[#d8d8d8] bg-white p-1 shadow-sm"
-          >
-            <div className="absolute -top-px -left-px w-5 h-5 bg-primary" />
-            <div className="absolute -top-px -right-px w-5 h-5 bg-primary" />
-            <div className="absolute -bottom-px -left-px w-5 h-5 bg-primary" />
-            <div className="absolute -bottom-px -right-px w-5 h-5 bg-primary" />
-
-            {/* Green top bar */}
-            <div className="h-[3px] w-full bg-primary" />
-
-            <div className="px-7 sm:px-10 pt-8 pb-10">
-              {/* Form header */}
-              <div className="flex items-center gap-3 mb-7">
-                <div className="h-px w-6 bg-primary" />
-                <h3
-                  className="text-[11px] font-black tracking-[0.22em] uppercase text-[#1a1a1a]"
-                  style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-                >
-                  Send Us a Message
-                </h3>
-              </div>
-
-              <MainContactForm />
-            </div>
-          </div>
+          <MainContactForm />
 
           {/* Response time badge */}
           <div className="mt-4 flex items-center justify-end gap-2">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <span
-              className="text-[11px] text-[#999] uppercase tracking-[0.18em]"
+              className="text-[11px] text-[#595959] uppercase tracking-[0.18em]"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               Responds within 1 business day
