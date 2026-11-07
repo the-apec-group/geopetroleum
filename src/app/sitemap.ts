@@ -38,6 +38,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/services/fuel-tank-manufacturing`,
+      lastModified: CORE_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${BASE_URL}/glossary`,
       lastModified: CORE_LAST_MODIFIED,
       changeFrequency: "monthly",
@@ -72,6 +78,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: LEGAL_LAST_MODIFIED,
       changeFrequency: "yearly",
       priority: 0.3,
+    },
+    {
+      url: `${BASE_URL}/developers`,
+      lastModified: CORE_LAST_MODIFIED,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
   ];
 

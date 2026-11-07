@@ -2,6 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 import { BLOG_POSTS } from "@/data/blogs";
 
+const VALID_SECTIONS = new Set([
+  "all",
+  "entity",
+  "services",
+  "glossary",
+  "blogs",
+  "faqs",
+]);
+
 const ENTITY_DATA = {
   name: "Geo Petroleum",
   legalName: "Geo Petroleum",
@@ -90,19 +99,52 @@ const SERVICES_DATA = [
   },
   {
     id: "fuel-tank-manufacturing",
-    name: "Fuel Tank Manufacturing (UST & AST)",
-    url: "https://www.metalproductsusa.com/",
+    name: "Fuel Tank Manufacturing & Turnkey Installation (UST & AST)",
+    url: "https://www.geopetroleum.com/services/fuel-tank-manufacturing",
+    partnerUrl: "https://www.metalproductsusa.com/",
     standards: [
       "UL 142",
       "UL 2085",
       "STI Fireguard",
       "STI Flameshield",
       "UL 58",
-      "UL 1316",
+      "STI-P3",
       "NFPA 30 / 30A",
+      "PEI RP100 / RP200",
     ],
     summary:
-      "Precision fabrication of single-wall and double-wall steel Underground Storage Tanks (USTs) and Aboveground Storage Tanks (ASTs) in Houston, TX.",
+      "Precision Houston fabrication of single-wall and double-wall steel Underground Storage Tanks (USTs) and Aboveground Storage Tanks (ASTs) from 300 to 50,000 gallons by sister division Metal Products USA, with turnkey PEI-compliant rigging, piping, ATG integration, and TCEQ registration by Geo Petroleum.",
+  },
+];
+
+const FAQS_DATA = [
+  {
+    category: "Environmental Risk Assessment",
+    question:
+      "What is the difference between a Phase I ESA and a Phase II ESA?",
+    answer:
+      "A Phase I ESA (ASTM E1527-21) is a non-invasive historical records review and visual site reconnaissance used to identify Recognized Environmental Conditions (RECs) and satisfy EPA All Appropriate Inquiries (AAI). A Phase II ESA (ASTM E1903) conducts intrusive Geoprobe soil borings and groundwater sampling to confirm or rule out petroleum or chemical contamination.",
+  },
+  {
+    category: "Environmental Compliance",
+    question:
+      "What annual and triennial UST tests are mandated under TCEQ Title 30 TAC Chapter 334?",
+    answer:
+      "Texas UST operators must complete 30-day walkthrough inspections, annual Electronic Line Leak Detector (ELLD) 3.0 GPH testing, annual Automatic Tank Gauge (ATG) recertification, annual Stage I vapor recovery testing (in applicable counties), and triennial (36-month) hydrostatic spill bucket, containment sump, and cathodic protection testing.",
+  },
+  {
+    category: "Fuel Tank Manufacturing",
+    question:
+      "What is the difference between a UL-142 tank and a UL-2085 Fireguard tank?",
+    answer:
+      "UL-142 certifies atmospheric steel aboveground tanks without thermal insulation, requiring full NFPA 30 setbacks or concrete dikes. UL-2085 STI Fireguard tanks include lightweight porous concrete insulation between double steel walls, passing a 2-hour 2,000°F furnace fire test, .30-06 ballistic resistance, and 12,000-lb vehicle impact testing for up to 50% smaller property setbacks without exterior concrete dikes.",
+  },
+  {
+    category: "Canopy Imaging",
+    question:
+      "How much energy does a flush-mount LED gas station canopy retrofit save?",
+    answer:
+      "Upgrading legacy 320W–400W metal halide fixtures to DLC Premium IP65 flush-mount LED canopy luminaires reduces forecourt lighting electrical consumption by up to 65% while delivering 30+ foot-candles of uniform illumination compliant with IESNA RP-33-99.",
   },
 ];
 
@@ -110,6 +152,25 @@ export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const query = searchParams.get("q")?.toLowerCase().trim() || "";
   const section = searchParams.get("section")?.toLowerCase().trim() || "all";
+
+  if (!VALID_SECTIONS.has(section)) {
+    const message = `Unsupported section '${section}'.`;
+    return NextResponse.json(
+      {
+        code: "invalid_section",
+        message,
+        error: message,
+        resolution:
+          "Pass section=all, entity, services, glossary, blogs, or faqs. Full schema at https://www.geopetroleum.com/openapi.json",
+      },
+      {
+        status: 400,
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+        },
+      },
+    );
+  }
 
   const filteredGlossary = GLOSSARY_TERMS.filter((item) => {
     if (!query) return true;
@@ -141,12 +202,23 @@ export async function GET(request: NextRequest) {
     excerpt: post.excerpt,
   }));
 
+  const filteredFaqs = FAQS_DATA.filter((faq) => {
+    if (!query) return true;
+    return (
+      faq.question.toLowerCase().includes(query) ||
+      faq.answer.toLowerCase().includes(query) ||
+      faq.category.toLowerCase().includes(query)
+    );
+  });
+
   const payload: Record<string, unknown> = {
-    schemaVersion: "1.0",
-    generatedAt: "2026-03-30T00:00:00.000Z",
+    schemaVersion: "1.1",
+    generatedAt: "2026-08-14T00:00:00.000Z",
     resources: {
       llmsTxt: "https://www.geopetroleum.com/llms.txt",
       llmsFullTxt: "https://www.geopetroleum.com/llms-full.txt",
+      openapiSpec: "https://www.geopetroleum.com/openapi.json",
+      apiDocs: "https://www.geopetroleum.com/developers",
       sitemapXml: "https://www.geopetroleum.com/sitemap.xml",
     },
   };
@@ -162,6 +234,9 @@ export async function GET(request: NextRequest) {
   }
   if (section === "all" || section === "blogs") {
     payload.articles = filteredBlogs;
+  }
+  if (section === "all" || section === "faqs") {
+    payload.faqs = filteredFaqs;
   }
 
   return NextResponse.json(payload, {

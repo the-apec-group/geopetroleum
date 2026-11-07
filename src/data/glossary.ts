@@ -86,8 +86,8 @@ export const GLOSSARY_TERMS: GlossaryItem[] = [
     standards: ["UL 142", "UL 2085", "NFPA 30 / 30A", "EPA 40 CFR Part 112", "STI SP001"],
     relatedTerms: ["UL 142 vs. UL 2085", "Fireguard® vs. Flameshield®", "SPCC Plan"],
     serviceLink: {
-      label: "Metal Products USA (Tank Fabrication Division)",
-      href: "https://www.metalproductsusa.com/",
+      label: "UL Fuel Tank Manufacturing & Installation",
+      href: "/services/fuel-tank-manufacturing",
     },
   },
   {
@@ -161,8 +161,8 @@ export const GLOSSARY_TERMS: GlossaryItem[] = [
       ],
     },
     serviceLink: {
-      label: "Metal Products USA (UL Tank Fabrication Partner)",
-      href: "https://www.metalproductsusa.com/",
+      label: "UL-142 & UL-2085 Tank Manufacturing",
+      href: "/services/fuel-tank-manufacturing",
     },
   },
   {
@@ -190,8 +190,8 @@ export const GLOSSARY_TERMS: GlossaryItem[] = [
       ],
     },
     serviceLink: {
-      label: "Metal Products USA (Protected Tank Division)",
-      href: "https://www.metalproductsusa.com/",
+      label: "Fireguard® & Flameshield® Tank Fabrication",
+      href: "/services/fuel-tank-manufacturing",
     },
   },
   {

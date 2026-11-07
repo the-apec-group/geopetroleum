@@ -24,9 +24,9 @@ const SERVICES = [
   },
   {
     icon: Factory,
-    title: "Fuel Tanks Manufacturing",
+    title: "Fuel Tank Manufacturing",
     desc: "Custom UL-142 & UL-2085 fuel storage tanks manufactured by our division Metal Products USA and installed to EPA & TCEQ standards by Geo Petroleum.",
-    href: "https://www.metalproductsusa.com/",
+    href: "/services/fuel-tank-manufacturing",
   },
 ];
 

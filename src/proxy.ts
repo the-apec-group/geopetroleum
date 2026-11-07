@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import {
+  prefersMarkdown,
+  renderRouteMarkdown,
+} from "@/lib/markdownNegotiation";
 
 const GONE_HTML = `<!DOCTYPE html>
 <html lang="en">
@@ -114,6 +118,35 @@ const GONE_HTML = `<!DOCTYPE html>
   </body>
 </html>`;
 
+const GONE_URLS = new Set([
+  "/missing-page",
+  "/sample-page",
+  "/hello-world",
+  "/category/uncategorized",
+  "/feed",
+]);
+
+const KNOWN_API_ROUTES = new Set(["/api/llm", "/api/contact", "/api/careers"]);
+
+function isBypassedAssetPath(pathname: string): boolean {
+  if (
+    pathname.startsWith("/_next") ||
+    pathname === "/openapi.json" ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml" ||
+    pathname === "/manifest.webmanifest" ||
+    pathname === "/llms.txt" ||
+    pathname === "/llms-full.txt" ||
+    pathname.endsWith("/opengraph-image") ||
+    pathname === "/opengraph-image"
+  ) {
+    return true;
+  }
+  return /\.(?:webp|png|jpg|jpeg|gif|svg|ico|mp4|webm|css|js|map|woff2?|ttf)$/i.test(
+    pathname,
+  );
+}
+
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -135,6 +168,12 @@ export default function proxy(request: NextRequest) {
       301,
     );
   }
+  if (pathname === "/fuel-tank-manufacturing") {
+    return NextResponse.redirect(
+      new URL("/services/fuel-tank-manufacturing", request.url),
+      301,
+    );
+  }
   if (pathname === "/blog") {
     return NextResponse.redirect(new URL("/blogs", request.url), 301);
   }
@@ -142,23 +181,70 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/", request.url), 301);
   }
 
-  const goneUrls = [
-    "/missing-page",
-    "/sample-page",
-    "/hello-world",
-    "/category/uncategorized",
-    "/feed",
-  ];
+  // Structured JSON 404 for unknown /api/* paths
+  if (pathname === "/api" || pathname.startsWith("/api/")) {
+    const normalizedApi =
+      pathname.length > 1 && pathname.endsWith("/")
+        ? pathname.slice(0, -1)
+        : pathname;
+    if (!KNOWN_API_ROUTES.has(normalizedApi)) {
+      const message = `API endpoint '${pathname}' does not exist.`;
+      return NextResponse.json(
+        {
+          code: "endpoint_not_found",
+          message,
+          error: message,
+          resolution:
+            "Inspect https://www.geopetroleum.com/openapi.json or https://www.geopetroleum.com/developers for available endpoints (/api/llm, /api/contact, /api/careers).",
+        },
+        { status: 404 },
+      );
+    }
+    return NextResponse.next();
+  }
 
-  if (goneUrls.includes(pathname)) {
+  if (isBypassedAssetPath(pathname)) {
+    return NextResponse.next();
+  }
+
+  const wantsMarkdown = prefersMarkdown(request.headers.get("accept"));
+
+  if (GONE_URLS.has(pathname)) {
+    if (wantsMarkdown) {
+      return new NextResponse(
+        `# 410 Gone — Page Permanently Removed\n\nThe legacy URL \`${pathname}\` has been permanently retired.\n\n- [Homepage](https://www.geopetroleum.com/)\n- [Services](https://www.geopetroleum.com/services)\n- [LLM Summary](https://www.geopetroleum.com/llms.txt)\n`,
+        {
+          status: 410,
+          headers: {
+            "Content-Type": "text/markdown; charset=utf-8",
+            "X-Robots-Tag": "noindex",
+            Vary: "Accept",
+          },
+        },
+      );
+    }
     return new NextResponse(GONE_HTML, {
       status: 410,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
         "X-Robots-Tag": "noindex",
+        Vary: "Accept",
       },
     });
   }
 
-  return NextResponse.next();
+  if (wantsMarkdown) {
+    const { status, body } = renderRouteMarkdown(pathname);
+    return new NextResponse(body, {
+      status,
+      headers: {
+        "Content-Type": "text/markdown; charset=utf-8",
+        Vary: "Accept",
+      },
+    });
+  }
+
+  const response = NextResponse.next();
+  response.headers.append("Vary", "Accept");
+  return response;
 }

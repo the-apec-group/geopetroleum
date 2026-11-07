@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
@@ -94,6 +95,12 @@ export default function RootLayout({
           href="/api/llm"
           title="Structured AI Knowledge API"
         />
+        <link
+          rel="service-desc"
+          type="application/json"
+          href="/openapi.json"
+          title="OpenAPI 3.1 Specification"
+        />
       </head>
       <body className="antialiased flex flex-col min-h-screen">
         <MotionProvider>
@@ -108,7 +115,12 @@ export default function RootLayout({
           <Footer />
           <CookieConsent />
         </MotionProvider>
-        {process.env.NODE_ENV === "production" && <Analytics />}
+        {process.env.NODE_ENV === "production" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
