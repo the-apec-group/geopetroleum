@@ -24,7 +24,7 @@
   --color-secondary: var(--color-secondary);
   --color-accent: var(--color-accent);
   --font-heading: var(--font-montserrat);
-  --font-body: var(--font-inter);
+  --font-body: var(--font-open-sans);
   --breakpoint-xs: 426px;
 }
 
@@ -42,7 +42,7 @@
 body {
   background: var(--background);
   color: var(--color-text);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-open-sans), sans-serif;
 }
 
 /* Headings use Montserrat */
