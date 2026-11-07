@@ -8,7 +8,7 @@ const CONTACT_INFO = [
     icon: Phone,
     label: "Call Us",
     value: "844-GEO-4040",
-    href: "tel:844-GEO-4040",
+    href: "tel:+18444364040",
   },
   {
     icon: Mail,
@@ -18,11 +18,11 @@ const CONTACT_INFO = [
   },
   {
     icon: MapPin,
-    label: "Location",
-    value: "40 Lyerly St, Houston TX 77022",
+    label: "Headquarters",
+    value: "5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086",
     href: null,
   },
-  { icon: Clock, label: "Hours", value: "Mon–Fri, 8AM – 6PM CST", href: null },
+  { icon: Clock, label: "Hours", value: "Mon–Fri, 8:00 AM – 5:00 PM CST", href: null },
 ];
 
 const STATS = [
@@ -182,7 +182,7 @@ const Hero_Contact: React.FC = () => {
                   {s.value}
                 </span>
                 <span
-                  className="text-[10px] uppercase tracking-[0.2em] text-[#999]"
+                  className="text-[10px] uppercase tracking-[0.2em] text-[#595959]"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   {s.label}
@@ -218,7 +218,7 @@ const Hero_Contact: React.FC = () => {
                   </div>
                   <div>
                     <p
-                      className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#aaa] mb-0.5"
+                      className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-0.5"
                       style={{
                         fontFamily: "var(--font-montserrat), sans-serif",
                       }}
@@ -250,7 +250,7 @@ const Hero_Contact: React.FC = () => {
             <div className="px-5 py-3 border-t border-[#f0f0f0] flex items-center gap-2 bg-white">
               <Zap className="w-3.5 h-3.5 text-primary" strokeWidth={2} />
               <span
-                className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#888]"
+                className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#595959]"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
                 100% licensed and insured

@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { ClipboardCheck, Microscope, ShieldCheck } from "lucide-react";
 
 const ASSESSMENTS = [

@@ -29,7 +29,7 @@ const BlogsSchema = () => {
         },
         contactPoint: {
           "@type": "ContactPoint",
-          telephone: "844-GEO-4040",
+          telephone: "+1-844-436-4040",
           contactType: "customer service",
           areaServed: "US-TX",
           availableLanguage: "English",

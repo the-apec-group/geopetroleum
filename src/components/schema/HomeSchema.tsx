@@ -27,7 +27,7 @@ const HomeSchema = () => {
       contactPoint: [
         {
           "@type": "ContactPoint",
-          telephone: "844-GEO-4040",
+          telephone: "+1-844-436-4040",
           contactType: "customer service",
           email: "info@geopetroleum.com",
           areaServed: "US-TX",
@@ -51,7 +51,7 @@ const HomeSchema = () => {
       image:
         "https://www.geopetroleum.com/logos/components/header/Geo-Petroleum.webp",
       url: "https://www.geopetroleum.com/",
-      telephone: "844-GEO-4040",
+      telephone: "+1-844-436-4040",
       email: "info@geopetroleum.com",
       priceRange: "$$",
       address: {
@@ -64,8 +64,8 @@ const HomeSchema = () => {
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: "29.9381",
-        longitude: "-95.5186",
+        latitude: 29.9381,
+        longitude: -95.5186,
       },
       openingHours: "Mo-Fr 08:00-17:00",
       areaServed: {

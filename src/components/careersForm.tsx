@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, Upload } from "lucide-react";
+import { ChevronDown, Send, Upload } from "lucide-react";
 
 const COOLDOWN_MS = 30_000;
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -12,11 +12,21 @@ const ALLOWED_MIME_TYPES = [
 ];
 const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
 
+const POSITION_OPTIONS = [
+  "Petroleum Service Technician",
+  "Environmental Compliance Specialist",
+  "Canopy Fabrication & Installation Crew",
+  "Tank Manufacturing Welder / Fitter",
+  "Project Estimator / Coordinator",
+  "General Application",
+];
+
 const CareersForm: React.FC = () => {
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     phone: "",
+    positionInterest: "",
     message: "",
   });
   const [file, setFile] = useState<File | null>(null);
@@ -35,7 +45,9 @@ const CareersForm: React.FC = () => {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
@@ -77,9 +89,9 @@ const CareersForm: React.FC = () => {
     setError("");
 
     const formElement = e.target as HTMLFormElement;
-    const honeypot = (
-      formElement.elements.namedItem("_gotcha") as HTMLInputElement | null
-    )?.value;
+    const honeypot =
+      (formElement.elements.namedItem("_gotcha") as HTMLInputElement | null)
+        ?.value ?? "";
     if (honeypot) {
       setSubmitting(false);
       return;
@@ -94,24 +106,24 @@ const CareersForm: React.FC = () => {
 
     try {
       const data = new FormData();
-      Object.entries(formData).forEach(([key, value]) =>
-        data.append(key, value),
-      );
+      Object.entries(formData).forEach(([key, value]) => {
+        if (value) data.append(key, value);
+      });
+      if (honeypot) data.append("_gotcha", honeypot);
       if (file) data.append("resume", file);
 
-      const response = await fetch(
-        "https://formspree.io/f/xeopjgpz?ajax=true",
-        {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-          },
-          body: data,
+      const response = await fetch("/api/careers", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
         },
-      );
+        body: data,
+      });
 
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
+        const errorData = (await response.json().catch(() => ({}))) as {
+          error?: string;
+        };
         throw new Error(
           errorData.error ||
             "Submission failed. Please verify your inputs and file size.",
@@ -120,7 +132,13 @@ const CareersForm: React.FC = () => {
 
       setLastSubmittedAt(Date.now());
       setSubmitted(true);
-      setFormData({ fullName: "", email: "", phone: "", message: "" });
+      setFormData({
+        fullName: "",
+        email: "",
+        phone: "",
+        positionInterest: "",
+        message: "",
+      });
       setFile(null);
       setFocused({});
       formElement.reset();
@@ -197,7 +215,8 @@ const CareersForm: React.FC = () => {
             aria-live="polite"
             className="mb-6 p-4 border-l-4 border-primary bg-primary/5 text-[#1a1a1a] text-sm font-medium"
           >
-            ✓ Thank you! Your application has been sent successfully.
+            ✓ Thank you! Your application has been received by our Houston
+            recruiting team.
           </div>
         )}
         {error && (
@@ -227,10 +246,7 @@ const CareersForm: React.FC = () => {
           <div className="grid sm:grid-cols-2 gap-5">
             {fields.map(
               ({ name, label, type, required, maxLength, autoComplete }) => (
-                <div
-                  key={name}
-                  className={`relative ${name === "fullName" ? "sm:col-span-2" : ""}`}
-                >
+                <div key={name} className="relative">
                   <label
                     htmlFor={`careers-${name}`}
                     className={`absolute left-4 pointer-events-none transition-all duration-200 font-medium z-10
@@ -266,6 +282,49 @@ const CareersForm: React.FC = () => {
                 </div>
               ),
             )}
+
+            <div className="relative">
+              <label
+                htmlFor="careers-positionInterest"
+                className={`absolute left-4 pointer-events-none transition-all duration-200 font-medium z-10
+                ${
+                  isActive("positionInterest")
+                    ? "-top-2.5 text-[11px] bg-white px-1 text-primary font-bold"
+                    : "-top-2.5 text-[11px] bg-white px-1 text-[#595959] font-bold"
+                }`}
+                style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
+              >
+                Role of Interest
+              </label>
+              <select
+                id="careers-positionInterest"
+                name="positionInterest"
+                value={formData.positionInterest}
+                onFocus={() => handleFocus("positionInterest")}
+                onBlur={() => handleBlur("positionInterest")}
+                onChange={handleChange}
+                className={`w-full appearance-none px-4 pr-10 py-3.5 text-sm bg-[#f9f9f7] border transition-colors duration-200 focus:outline-none focus:bg-white
+                ${
+                  formData.positionInterest
+                    ? "text-[#1a1a1a]"
+                    : "text-[#595959]"
+                }
+                ${
+                  isActive("positionInterest")
+                    ? "border-primary bg-white"
+                    : "border-[#e0e0e0] hover:border-[#c0c0c0]"
+                }`}
+                style={{ fontFamily: "var(--font-body), sans-serif" }}
+              >
+                <option value="">Select open role (optional)...</option>
+                {POSITION_OPTIONS.map((role) => (
+                  <option key={role} value={role}>
+                    {role}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="w-4 h-4 text-[#595959] pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+            </div>
           </div>
 
           {/* Resume upload */}

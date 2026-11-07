@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { BLOG_POSTS } from "@/data/blogs";
 import Link from "next/link";
 import Image from "next/image";
@@ -77,7 +75,7 @@ const BlogGrid = () => {
 
               <div className="flex flex-col grow p-6 sm:p-8">
                 <div
-                  className="flex items-center gap-4 text-[12px] text-[#888] mb-4"
+                  className="flex items-center gap-4 text-[12px] text-[#595959] mb-4"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   <span className="flex items-center gap-1.5">
@@ -98,7 +96,7 @@ const BlogGrid = () => {
                 </Link>
 
                 <p
-                  className="text-[#666] text-sm leading-relaxed mb-8 grow"
+                  className="text-[#4f4f4f] text-sm leading-relaxed mb-8 grow"
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
                 >
                   {post.excerpt}

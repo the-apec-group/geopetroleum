@@ -1,41 +1,55 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/next";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 
+const CONSENT_EVENT = "geo-cookie-consent-change";
+
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CONSENT_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CONSENT_EVENT, callback);
+  };
+}
+
+function getSnapshot(): string | null {
+  try {
+    return localStorage.getItem("cookie_consent");
+  } catch {
+    return null;
+  }
+}
+
+function getServerSnapshot(): string {
+  return "ssr";
+}
+
 export default function CookieConsent() {
-  const [consent, setConsent] = useState<boolean | null>(true); // start as true to avoid hydration mismatch if not mounted, wait, better to use null but it mounts to null and then updates.
+  const storedConsent = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
 
-  // To prevent hydration mismatch, we only check localStorage on mount.
-  // We initialize as undefined, then update state.
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    const storedConsent = localStorage.getItem("cookie_consent");
-    if (storedConsent === "true") setConsent(true);
-    else if (storedConsent === "false") setConsent(false);
-    else setConsent(null);
-  }, []);
+  if (storedConsent === "ssr") return null;
 
   const handleAccept = () => {
     localStorage.setItem("cookie_consent", "true");
-    setConsent(true);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   };
 
   const handleDecline = () => {
     localStorage.setItem("cookie_consent", "false");
-    setConsent(false);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   };
-
-  if (!mounted) return null;
 
   return (
     <>
-      {consent === true && (
+      {storedConsent === "true" && (
         <>
           <Script
             src="https://www.googletagmanager.com/gtag/js?id=G-ZCGH09L741"
@@ -49,13 +63,14 @@ export default function CookieConsent() {
             gtag('config', 'G-ZCGH09L741');
             `}
           </Script>
-          {process.env.NODE_ENV === "production" && <Analytics />}
         </>
       )}
 
       <AnimatePresence>
-        {consent === null && (
+        {storedConsent === null && (
           <motion.div
+            role="region"
+            aria-label="Cookie consent preferences"
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 100, opacity: 0 }}
@@ -64,30 +79,42 @@ export default function CookieConsent() {
           >
             <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div className="flex-1 max-w-4xl">
-                <h3 
-                  className="text-[13px] font-bold tracking-[0.14em] uppercase text-primary mb-2" 
+                <h2
+                  className="text-[13px] font-bold tracking-[0.14em] uppercase text-primary mb-2"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   Cookie Consent
-                </h3>
-                <p 
-                  className="text-sm text-[#555] leading-relaxed" 
+                </h2>
+                <p
+                  className="text-sm text-[#555] leading-relaxed"
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
                 >
-                  We use cookies and third-party analytics to improve your experience on our website. By clicking &quot;Accept All&quot;, you consent to the use of these tracking technologies as outlined in our <Link href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>.
+                  We use cookies and third-party analytics to improve your
+                  experience on our website. By clicking &quot;Accept All&quot;,
+                  you consent to the use of these tracking technologies as
+                  outlined in our{" "}
+                  <Link
+                    href="/privacy-policy"
+                    className="text-primary font-semibold hover:underline"
+                  >
+                    Privacy Policy
+                  </Link>
+                  .
                 </p>
               </div>
               <div className="flex items-center gap-4 shrink-0 w-full md:w-auto">
                 <button
+                  type="button"
                   onClick={handleDecline}
-                  className="flex-1 md:flex-none px-6 py-3 border border-[#ccc] text-[12px] font-bold tracking-widest uppercase text-[#555] hover:bg-[#f5f5f5] transition-colors"
+                  className="flex-1 md:flex-none px-6 py-3 border border-[#ccc] text-[12px] font-bold tracking-widest uppercase text-[#555] hover:bg-[#f5f5f5] transition-colors cursor-pointer"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   Decline
                 </button>
                 <button
+                  type="button"
                   onClick={handleAccept}
-                  className="flex-1 md:flex-none px-6 py-3 bg-primary text-white text-[12px] font-bold tracking-widest uppercase hover:bg-[#008f45] transition-colors"
+                  className="flex-1 md:flex-none px-6 py-3 bg-primary text-white text-[12px] font-bold tracking-widest uppercase hover:bg-[#008f45] transition-colors cursor-pointer"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
                   Accept All

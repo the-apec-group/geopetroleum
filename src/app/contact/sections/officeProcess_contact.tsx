@@ -1,13 +1,11 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 const CONTACT_DETAILS = [
   {
     icon: MapPin,
     label: "Address",
-    value: "40 Lyerly Street, Houston TX 77022",
+    value: "5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086",
     href: null,
     multiline: true,
   },
@@ -15,7 +13,7 @@ const CONTACT_DETAILS = [
     icon: Phone,
     label: "Phone",
     value: "844-GEO-4040",
-    href: "tel:844-GEO-4040",
+    href: "tel:+18444364040",
   },
   {
     icon: Mail,
@@ -129,7 +127,7 @@ const OfficeProcess_Contact = () => {
                   </div>
                   <div>
                     <p
-                      className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#aaa] mb-0.5"
+                      className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-0.5"
                       style={{
                         fontFamily: "var(--font-montserrat), sans-serif",
                       }}
@@ -259,7 +257,7 @@ const OfficeProcess_Contact = () => {
           </div>
 
           <p
-            className="mt-8 text-[13px] text-[#888] leading-relaxed border-l-[3px] border-primary pl-4 text-left max-w-md mx-auto lg:mx-0"
+            className="mt-8 text-[13px] text-[#595959] leading-relaxed border-l-[3px] border-primary pl-4 text-left max-w-md mx-auto lg:mx-0"
             style={{ fontFamily: "var(--font-body), sans-serif" }}
           >
             We don’t just provide services — we build long-term partnerships

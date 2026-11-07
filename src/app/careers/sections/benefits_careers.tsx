@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { DollarSign, HeartPulse, CalendarDays, Briefcase, GraduationCap, TrendingUp } from "lucide-react";
 
 const BENEFITS = [

@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { CheckCircle, Shield, Wrench, Clock } from "lucide-react";
 import React from "react";
 

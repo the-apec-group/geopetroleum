@@ -1,10 +1,8 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { NAV_ITEMS } from "@/components/constants";
-import { MapPin, Phone, Clock, Mail, Linkedin, Facebook } from "lucide-react";
+import { NAV_ITEMS, COMPANY_CONTACT } from "@/components/constants";
+import { MapPin, Phone, Clock, Mail, Linkedin } from "lucide-react";
 
 const SERVICE_LINKS = [
   {
@@ -99,7 +97,7 @@ const Footer: React.FC = () => {
                 className="text-[10px] uppercase tracking-[0.2em] text-[#a3a3a3]"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
-                Follow
+                Connect
               </span>
               <div className="h-px w-4 bg-[#444]" />
               <div className="flex gap-2">
@@ -111,15 +109,6 @@ const Footer: React.FC = () => {
                   className="w-11 h-11 flex items-center justify-center border border-[#3a3a3a] text-[#b5b5b5] hover:border-primary hover:bg-primary hover:text-white transition-all duration-200"
                 >
                   <Linkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href="https://www.facebook.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Geo Petroleum on Facebook"
-                  className="w-11 h-11 flex items-center justify-center border border-[#3a3a3a] text-[#b5b5b5] hover:border-primary hover:bg-primary hover:text-white transition-all duration-200"
-                >
-                  <Facebook className="w-4 h-4" />
                 </a>
               </div>
             </div>
@@ -204,9 +193,9 @@ const Footer: React.FC = () => {
                   className="text-xs text-[#b5b5b5] leading-relaxed"
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
                 >
-                  5050 N Sam Houston Pkwy W, Suite #300
+                  {COMPANY_CONTACT.streetAddress}
                   <br />
-                  Houston, TX 77086
+                  {COMPANY_CONTACT.cityStateZip}
                 </span>
               </li>
 
@@ -215,11 +204,11 @@ const Footer: React.FC = () => {
                   <Phone className="w-3.5 h-3.5" />
                 </span>
                 <a
-                  href="tel:844-GEO-4040"
+                  href={COMPANY_CONTACT.phoneHref}
                   className="text-xs text-[#b5b5b5] hover:text-white transition-colors duration-200 font-semibold"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
-                  844-GEO-4040
+                  {COMPANY_CONTACT.phoneDisplay}
                 </a>
               </li>
 
@@ -228,11 +217,11 @@ const Footer: React.FC = () => {
                   <Mail className="w-3.5 h-3.5" />
                 </span>
                 <a
-                  href="mailto:info@geopetroleum.com"
+                  href={COMPANY_CONTACT.emailHref}
                   className="text-xs text-[#b5b5b5] hover:text-white transition-colors duration-200"
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
                 >
-                  info@geopetroleum.com
+                  {COMPANY_CONTACT.email}
                 </a>
               </li>
 
@@ -244,7 +233,7 @@ const Footer: React.FC = () => {
                   className="text-xs text-[#b5b5b5]"
                   style={{ fontFamily: "var(--font-body), sans-serif" }}
                 >
-                  Mon – Fri: 8:00 AM – 5:00 PM
+                  {COMPANY_CONTACT.hoursDisplay}
                 </span>
               </li>
             </ul>

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { NAV_ITEMS } from "@/components/constants";
+import { NAV_ITEMS, COMPANY_CONTACT } from "@/components/constants";
 import { ChevronDown, Menu, X, Phone } from "lucide-react";
 
 const Header: React.FC = () => {
@@ -13,7 +13,15 @@ const Header: React.FC = () => {
   const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
   const [desktopSubOpen, setDesktopSubOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMenuOpen(false);
+    setOpenSubMenu(null);
+    setDesktopSubOpen(null);
+  }
 
   const toggleSubMenu = (label: string) =>
     setOpenSubMenu(openSubMenu === label ? null : label);
@@ -31,15 +39,10 @@ const Header: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  useEffect(() => {
-    setMenuOpen(false);
-    setOpenSubMenu(null);
-    setDesktopSubOpen(null);
-  }, [pathname]);
 
   const isActive = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(href));
@@ -68,20 +71,20 @@ const Header: React.FC = () => {
           </span>
           <div className="flex items-center gap-6 ml-auto">
             <a
-              href="tel:844-GEO-4040"
+              href={COMPANY_CONTACT.phoneHref}
               className="flex items-center gap-2 text-[11px] font-bold text-primary hover:text-white transition-colors duration-200 tracking-wider"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               <Phone className="w-3 h-3" />
-              844-GEO-4040
+              {COMPANY_CONTACT.phoneDisplay}
             </a>
             <span className="text-[#666] text-xs hidden sm:block">|</span>
             <a
-              href="mailto:info@geopetroleum.com"
+              href={COMPANY_CONTACT.emailHref}
               className="text-[11px] text-[#b5b5b5] hover:text-white transition-colors duration-200 hidden sm:block"
               style={{ fontFamily: "var(--font-body), sans-serif" }}
             >
-              info@geopetroleum.com
+              {COMPANY_CONTACT.email}
             </a>
           </div>
         </div>
@@ -146,7 +149,11 @@ const Header: React.FC = () => {
                       }`}
                     style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                   >
-                    <Link href={item.href} className="px-1.5 py-1">
+                    <Link
+                      href={item.href}
+                      onClick={() => setDesktopSubOpen(null)}
+                      className="px-1.5 py-1"
+                    >
                       {item.label}
                     </Link>
                     <button
@@ -160,7 +167,7 @@ const Header: React.FC = () => {
                           desktopSubOpen === item.label ? null : item.label,
                         );
                       }}
-                      className="p-1 ml-0.5 hover:text-primary focus:outline-none"
+                      className="p-1 ml-0.5 hover:text-primary focus:outline-none cursor-pointer"
                     >
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -198,6 +205,7 @@ const Header: React.FC = () => {
                             key={sub.label}
                             href={sub.href}
                             role="menuitem"
+                            onClick={() => setDesktopSubOpen(null)}
                             target={
                               sub.href.startsWith("http") ? "_blank" : "_self"
                             }
@@ -277,7 +285,7 @@ const Header: React.FC = () => {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation-drawer"
             className="lg:hidden w-11 h-11 flex items-center justify-center border border-[#e0e0e0]
-                       text-[#1a1a1a] hover:border-primary hover:text-primary transition-colors duration-200"
+                       text-[#1a1a1a] hover:border-primary hover:text-primary transition-colors duration-200 cursor-pointer"
           >
             {menuOpen ? (
               <X className="w-5 h-5" />
@@ -323,7 +331,7 @@ const Header: React.FC = () => {
                     onClick={() => toggleSubMenu(item.label)}
                     aria-label={`Toggle ${item.label} submenu`}
                     aria-expanded={openSubMenu === item.label}
-                    className="w-11 h-11 flex items-center justify-center text-[#595959] hover:text-primary transition-colors"
+                    className="w-11 h-11 flex items-center justify-center text-[#595959] hover:text-primary transition-colors cursor-pointer"
                   >
                     <ChevronDown
                       className={`w-4 h-4 transition-transform duration-200 ${
@@ -395,13 +403,13 @@ const Header: React.FC = () => {
           {/* Mobile CTA */}
           <div className="pt-4 pb-2 flex flex-col sm:flex-row gap-3">
             <a
-              href="tel:844-GEO-4040"
+              href={COMPANY_CONTACT.phoneHref}
               className="flex items-center justify-center gap-2 py-3 px-5 border border-primary
                          text-primary text-xs font-bold uppercase tracking-widest"
               style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
             >
               <Phone className="w-3.5 h-3.5" />
-              844-GEO-4040
+              {COMPANY_CONTACT.phoneDisplay}
             </a>
             <Link
               href="/contact"

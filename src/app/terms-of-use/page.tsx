@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Terms of Use | Geo Petroleum",
     description:
       "Review the Terms of Use governing access to and use of the Geo Petroleum website and digital services.",

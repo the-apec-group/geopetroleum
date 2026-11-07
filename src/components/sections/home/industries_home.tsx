@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { Fuel, Building2, Factory, Truck, Store, Wrench } from "lucide-react";
 import React from "react";
 

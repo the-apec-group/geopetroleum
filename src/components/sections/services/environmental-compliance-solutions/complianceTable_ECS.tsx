@@ -1,7 +1,5 @@
-"use client";
-
 import React from "react";
-import { motion } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { Table, ShieldAlert, CheckCircle2, Wrench, Cpu, Gauge, Fuel } from "lucide-react";
 
 const COMPLIANCE_ROWS = [
