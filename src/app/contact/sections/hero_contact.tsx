@@ -19,7 +19,7 @@ const CONTACT_INFO = [
   {
     icon: MapPin,
     label: "Headquarters",
-    value: "5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086",
+    value: "40 Lyerly Street, Houston, TX 77022",
     href: null,
   },
   { icon: Clock, label: "Hours", value: "Mon–Fri, 8:00 AM – 5:00 PM CST", href: null },

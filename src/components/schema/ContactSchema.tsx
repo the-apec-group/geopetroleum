@@ -20,16 +20,16 @@ export default function ContactPageSchema() {
       },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
+        streetAddress: "40 Lyerly Street",
         addressLocality: "Houston",
         addressRegion: "TX",
-        postalCode: "77086",
+        postalCode: "77022",
         addressCountry: "US",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 29.9381,
-        longitude: -95.5186,
+        latitude: 29.834282,
+        longitude: -95.381341,
       },
       description:
         "Contact Geo Petroleum for rapid 24/7 environmental spill response, comprehensive TCEQ compliance consulting, and turnkey UST fuel system installations across Texas and the Southeast.",

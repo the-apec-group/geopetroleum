@@ -36,10 +36,10 @@ const HomeSchema = () => {
       ],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
+        streetAddress: "40 Lyerly Street",
         addressLocality: "Houston",
         addressRegion: "TX",
-        postalCode: "77086",
+        postalCode: "77022",
         addressCountry: "US",
       },
     },
@@ -56,16 +56,16 @@ const HomeSchema = () => {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
+        streetAddress: "40 Lyerly Street",
         addressLocality: "Houston",
         addressRegion: "TX",
-        postalCode: "77086",
+        postalCode: "77022",
         addressCountry: "US",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 29.9381,
-        longitude: -95.5186,
+        latitude: 29.834282,
+        longitude: -95.381341,
       },
       openingHours: "Mo-Fr 08:00-17:00",
       areaServed: {
