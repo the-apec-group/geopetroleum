@@ -173,9 +173,9 @@ export default function PrivacyPolicyPage() {
                 <p className="mt-2 font-semibold text-[#1a1a1a]">
                   Geo Petroleum
                   <br />
-                  5050 N Sam Houston Pkwy W, Suite #300
+                  40 Lyerly Street
                   <br />
-                  Houston, TX 77086
+                  Houston, TX 77022
                   <br />
                   Phone: 844-GEO-4040
                   <br />

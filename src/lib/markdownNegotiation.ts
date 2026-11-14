@@ -38,7 +38,7 @@ export function prefersMarkdown(acceptHeader: string | null): boolean {
 const STATIC_MARKDOWN_PAGES: Record<string, string> = {
   "/": `# Geo Petroleum — Environmental & Petroleum Solutions in Houston, TX
 
-Geo Petroleum (founded in 1990, headquartered at **5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086**, and an operating company of **The APEC Group**) delivers turnkey environmental engineering, regulatory compliance, UL-listed fuel tank manufacturing, and retail fuel canopy imaging across Texas and the Southeast United States.
+Geo Petroleum (founded in 1990, headquartered at **40 Lyerly Street, Houston, TX 77022**, and an operating company of **The APEC Group**) delivers turnkey environmental engineering, regulatory compliance, UL-listed fuel tank manufacturing, and retail fuel canopy imaging across Texas and the Southeast United States.
 
 ## Core Services
 - [All Services Overview](https://www.geopetroleum.com/services)
@@ -57,7 +57,7 @@ Geo Petroleum (founded in 1990, headquartered at **5050 N Sam Houston Pkwy W, Su
 - [Full Technical Corpus (/llms-full.txt)](https://www.geopetroleum.com/llms-full.txt)
 
 ## Contact Houston Headquarters
-- **Address:** 5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086
+- **Address:** 40 Lyerly Street, Houston, TX 77022
 - **Phone:** 844-GEO-4040 (+1-844-436-4040)
 - **Email:** info@geopetroleum.com
 - **Web Inquiry:** [Contact Geo Petroleum](https://www.geopetroleum.com/contact)
@@ -113,7 +113,7 @@ Custom aboveground (AST) and underground (UST) steel storage tanks fabricated in
 
   "/contact": `# Contact Geo Petroleum — Houston Headquarters
 
-- **Headquarters:** 5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086
+- **Headquarters:** 40 Lyerly Street, Houston, TX 77022
 - **Toll-Free Phone:** 844-GEO-4040 (+1-844-436-4040)
 - **Email:** info@geopetroleum.com
 - **Business Hours:** Monday–Friday, 8:00 AM – 5:00 PM CST (24/7 Emergency Spill Response)

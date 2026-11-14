@@ -4,12 +4,12 @@ export const COMPANY_CONTACT = {
   phoneE164: "+1-844-436-4040",
   email: "info@geopetroleum.com",
   emailHref: "mailto:info@geopetroleum.com",
-  streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
-  cityStateZip: "Houston, TX 77086",
-  fullAddress: "5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086",
+  streetAddress: "40 Lyerly Street",
+  cityStateZip: "Houston, TX 77022",
+  fullAddress: "40 Lyerly Street, Houston, TX 77022",
   hoursDisplay: "Mon – Fri: 8:00 AM – 5:00 PM CST",
-  latitude: 29.9381,
-  longitude: -95.5186,
+  latitude: 29.834282,
+  longitude: -95.381341,
 } as const;
 
 export const SERVICE_LINKS = [

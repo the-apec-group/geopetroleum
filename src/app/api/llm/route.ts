@@ -27,12 +27,12 @@ const ENTITY_DATA = {
     },
   ],
   headquarters: {
-    streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
+    streetAddress: "40 Lyerly Street",
     addressLocality: "Houston",
     addressRegion: "TX",
-    postalCode: "77086",
+    postalCode: "77022",
     addressCountry: "US",
-    coordinates: { latitude: 29.9381, longitude: -95.5186 },
+    coordinates: { latitude: 29.834282, longitude: -95.381341 },
   },
   contact: {
     phone: "844-GEO-4040",

@@ -11,7 +11,7 @@ export default function Image() {
     titleLine1: "CONTACT OUR HOUSTON",
     titleHighlight: "ENGINEERING TEAM",
     subtitle:
-      "5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086 • Call 844-GEO-4040 for compliance, tanks, ESAs, and canopy quotes.",
+      "40 Lyerly Street, Houston, TX 77022 • Call 844-GEO-4040 for compliance, tanks, ESAs, and canopy quotes.",
   });
 }
 

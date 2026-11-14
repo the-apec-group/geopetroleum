@@ -19,16 +19,16 @@ export default function FTMSchema() {
           "Custom UL-142, UL-2085 (STI Fireguard®), STI Flameshield®, and STI-P3® fuel storage tanks manufactured in Houston by our sister division Metal Products USA and turnkey installed to EPA and TCEQ standards by Geo Petroleum.",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "5050 N Sam Houston Pkwy W, Suite #300",
+          streetAddress: "40 Lyerly Street",
           addressLocality: "Houston",
           addressRegion: "TX",
-          postalCode: "77086",
+          postalCode: "77022",
           addressCountry: "US",
         },
         geo: {
           "@type": "GeoCoordinates",
-          latitude: 29.9381,
-          longitude: -95.5186,
+          latitude: 29.834282,
+          longitude: -95.381341,
         },
         openingHoursSpecification: [
           {

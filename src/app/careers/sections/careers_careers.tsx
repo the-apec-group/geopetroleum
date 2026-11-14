@@ -84,7 +84,7 @@ const Careers_Careers = () => {
                     <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959] mb-0.5"
                       style={{ fontFamily: "var(--font-montserrat), sans-serif" }}>Main Office</p>
                     <p className="text-[13px] font-semibold text-[#1a1a1a]"
-                      style={{ fontFamily: "var(--font-body), sans-serif" }}>5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086</p>
+                      style={{ fontFamily: "var(--font-body), sans-serif" }}>40 Lyerly Street, Houston, TX 77022</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4 px-6 py-4">

@@ -6,8 +6,8 @@ const CONTACT_DETAILS = [
   {
     icon: MapPin,
     label: "Address",
-    value: "5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086",
-    href: "https://www.google.com/maps/search/?api=1&query=5050+N+Sam+Houston+Pkwy+W+Suite+300+Houston+TX+77086",
+    value: "40 Lyerly Street, Houston, TX 77022",
+    href: "https://www.google.com/maps/search/?api=1&query=40+Lyerly+Street+Houston+TX+77022",
     external: true,
     eventName: "directions_click",
   },
@@ -180,8 +180,8 @@ const OfficeProcess_Contact = () => {
             {/* Lazy-loaded Houston HQ Map */}
             <div className="border-t border-[#ececec] bg-[#f7f7f5]">
               <iframe
-                title="Geo Petroleum Houston Headquarters — 5050 N Sam Houston Pkwy W, Suite #300, Houston, TX 77086"
-                src="https://www.google.com/maps?q=5050+N+Sam+Houston+Pkwy+W,+Suite+300,+Houston,+TX+77086&output=embed"
+                title="Geo Petroleum Houston Headquarters — 40 Lyerly Street, Houston, TX 77022"
+                src="https://www.google.com/maps?q=40+Lyerly+Street,+Houston,+TX+77022&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 className="w-full h-56 border-0 grayscale-[20%] contrast-[1.03]"
@@ -191,10 +191,10 @@ const OfficeProcess_Contact = () => {
                   className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#595959]"
                   style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
                 >
-                  29.9381° N · 95.5186° W · Beltway 8 NW
+                  29.8343° N · 95.3813° W · North Houston
                 </span>
                 <TrackedAnchor
-                  href="https://www.google.com/maps/search/?api=1&query=5050+N+Sam+Houston+Pkwy+W+Suite+300+Houston+TX+77086"
+                  href="https://www.google.com/maps/search/?api=1&query=40+Lyerly+Street+Houston+TX+77022"
                   target="_blank"
                   rel="noopener noreferrer"
                   eventName="directions_click"
