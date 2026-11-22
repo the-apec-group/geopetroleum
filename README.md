@@ -30,9 +30,9 @@ npm install
 The site runs locally out of the box with no required environment variables. Optional server-side overrides can be placed in `.env.local`:
 
 ```env
-# Optional Formspree form ID overrides for server-side form handlers
-FORMSPREE_CONTACT_ID=xvgwjjke
-FORMSPREE_CAREERS_ID=xeopjgpz
+# Optional Formspree endpoint overrides for server-side form handlers
+FORMSPREE_MAIN_CONTACT_URL=https://formspree.io/f/<your-contact-form-id>
+FORMSPREE_CAREERS_URL=https://formspree.io/f/<your-careers-form-id>?ajax=true
 ```
 
 ### Development & Verification

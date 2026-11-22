@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { track } from "@vercel/analytics";
 import { ChevronDown, Send } from "lucide-react";
+import { CLIENT_JS_TOKEN } from "@/lib/spamFilter";
 
 const COOLDOWN_MS = 30_000;
 
@@ -32,6 +33,11 @@ const MainContactForm: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [lastSubmittedAt, setLastSubmittedAt] = useState<number>(0);
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const handleFocus = (field: string) =>
     setFocused({ ...focused, [field]: true });
@@ -60,7 +66,10 @@ const MainContactForm: React.FC = () => {
     const honeypot =
       (formElement.elements.namedItem("_gotcha") as HTMLInputElement | null)
         ?.value ?? "";
-    if (honeypot) {
+    const decoyWebsite =
+      (formElement.elements.namedItem("website") as HTMLInputElement | null)
+        ?.value ?? "";
+    if (honeypot || decoyWebsite) {
       setSubmitting(false);
       return;
     }
@@ -82,6 +91,9 @@ const MainContactForm: React.FC = () => {
         body: JSON.stringify({
           ...formData,
           _gotcha: honeypot,
+          website: decoyWebsite,
+          _elapsedMs: now - mountedAtRef.current,
+          _jsToken: CLIENT_JS_TOKEN,
         }),
       });
 
@@ -206,14 +218,28 @@ const MainContactForm: React.FC = () => {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Anti-spam Honeypot */}
-          <input
-            type="text"
-            name="_gotcha"
-            style={{ display: "none" }}
-            tabIndex={-1}
-            autoComplete="off"
-          />
+          {/* Anti-spam Honeypots (off-screen rather than display:none so headless bots don't skip them) */}
+          <div
+            aria-hidden="true"
+            className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+          >
+            <label htmlFor="contact-gotcha">Leave this field blank</label>
+            <input
+              id="contact-gotcha"
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+            <label htmlFor="contact-website">Company Website URL</label>
+            <input
+              id="contact-website"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
 
           {/* 2-col grid for contact identity fields */}
           <div className="grid sm:grid-cols-2 gap-5">

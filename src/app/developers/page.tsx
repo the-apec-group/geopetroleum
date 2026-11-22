@@ -46,13 +46,6 @@ const ENDPOINTS = [
     desc: "Machine-readable OpenAPI 3.1.0 specification with typed parameter schemas, operationIds, response payloads, and structured error formats for LLM function calling.",
   },
   {
-    method: "POST",
-    path: "/api/contact",
-    operationId: "submitGeoPetroleumInquiry",
-    auth: "None (IP Rate Limited: 3 req / 60s)",
-    desc: "Submits a commercial consultation or project quote request for Phase I/II ESAs, TCEQ compliance testing, UL-142/UL-2085 storage tanks, or canopy imaging.",
-  },
-  {
     method: "GET",
     path: "/llms.txt & /llms-full.txt",
     operationId: "getLlmContextCorpus",
@@ -265,19 +258,10 @@ export default function DevelopersPage() {
 
                 <div className="border border-[#2a2f2d] bg-[#161918] text-[#e8efeb] p-5 overflow-x-auto">
                   <p className="text-[11px] uppercase tracking-widest text-primary font-bold mb-2">
-                    3. Submit a Commercial Project Inquiry
+                    3. Query Compliance FAQs in Structured JSON
                   </p>
                   <pre className="text-xs leading-relaxed">
-                    <code>{`curl -sS -X POST "https://www.geopetroleum.com/api/contact" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "fullName": "Jordan Taylor",
-    "companyName": "Gulf Coast Fleet Logistics",
-    "email": "jtaylor@example.com",
-    "serviceNeeded": "Fuel Tank Manufacturing (UL-142 / UL-2085)",
-    "siteScope": "Houston, TX (12,000-gal diesel depot)",
-    "message": "Requesting quote for double-wall UL-2085 Fireguard tank + SPCC plan."
-  }'`}</code>
+                    <code>{`curl -sS "https://www.geopetroleum.com/api/llm?section=faqs&q=TCEQ"`}</code>
                   </pre>
                 </div>
               </div>
