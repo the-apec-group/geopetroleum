@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import {
+  CLIENT_JS_TOKEN,
+  MIN_FORM_FILL_MS,
+  containsGibberish,
+  isSuspiciousEmail,
+} from "@/lib/spamFilter";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -73,7 +79,7 @@ export async function GET() {
     405,
     "method_not_allowed",
     "GET is not supported on /api/careers.",
-    "Send a multipart/form-data POST request with fullName, email, message, and optional resume (PDF/DOC/DOCX up to 5 MB).",
+    "Submit applications through https://www.geopetroleum.com/careers.",
     { Allow: "POST" },
   );
 }
@@ -104,8 +110,21 @@ export async function POST(request: Request) {
     );
   }
 
-  const gotcha = incoming.get("_gotcha");
-  if (typeof gotcha === "string" && gotcha.trim().length > 0) {
+  // 1. Honeypot trap (_gotcha or decoy website field)
+  const gotcha = String(incoming.get("_gotcha") ?? "").trim();
+  const website = String(incoming.get("website") ?? "").trim();
+  if (gotcha.length > 0 || website.length > 0) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // 2. Client JS interaction token & minimum human form-fill time trap
+  const jsToken = String(incoming.get("_jsToken") ?? "");
+  const elapsedMs = Number(incoming.get("_elapsedMs"));
+  if (
+    jsToken !== CLIENT_JS_TOKEN ||
+    !Number.isFinite(elapsedMs) ||
+    elapsedMs < MIN_FORM_FILL_MS
+  ) {
     return NextResponse.json({ ok: true });
   }
 
@@ -116,11 +135,11 @@ export async function POST(request: Request) {
   const message = String(incoming.get("message") ?? "").trim();
   const resumeEntry = incoming.get("resume");
 
-  if (!fullName || fullName.length > 100) {
+  if (!fullName || fullName.length < 2 || fullName.length > 100) {
     return jsonError(
       400,
       "invalid_full_name",
-      "Please provide your full name (max 100 characters).",
+      "Please provide your full name (2–100 characters).",
       "Provide a non-empty fullName field of 100 characters or fewer.",
     );
   }
@@ -158,6 +177,27 @@ export async function POST(request: Request) {
       "invalid_message",
       "Please tell us why you would like to join (max 2,000 characters).",
       "Provide a non-empty message field of 2,000 characters or fewer.",
+    );
+  }
+
+  // 3. Anti-spam payload heuristics: dot-stuffed Gmail / disposable email & high-entropy gibberish
+  if (
+    isSuspiciousEmail(email) ||
+    containsGibberish(fullName) ||
+    containsGibberish(positionInterest) ||
+    containsGibberish(message)
+  ) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // 4. Require multi-word human message
+  const messageWords = message.split(/\s+/).filter(Boolean);
+  if (messageWords.length < 2 || message.length < 10) {
+    return jsonError(
+      400,
+      "message_too_short",
+      "Please write a brief introduction about your background (at least a few words).",
+      "Write a short multi-word introduction.",
     );
   }
 
@@ -208,19 +248,18 @@ export async function POST(request: Request) {
     outbound.append("resume", resumeEntry, resumeEntry.name);
   }
 
-  const formspreeId = process.env.FORMSPREE_CAREERS_ID || "xeopjgpz";
+  const formspreeUrl =
+    process.env.FORMSPREE_CAREERS_URL ||
+    `https://formspree.io/f/${process.env.FORMSPREE_CAREERS_ID || "xeopjgpz"}?ajax=true`;
 
   try {
-    const upstream = await fetch(
-      `https://formspree.io/f/${formspreeId}?ajax=true`,
-      {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-        },
-        body: outbound,
+    const upstream = await fetch(formspreeUrl, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
       },
-    );
+      body: outbound,
+    });
 
     if (!upstream.ok) {
       const upstreamErr = (await upstream.json().catch(() => ({}))) as {

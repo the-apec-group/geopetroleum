@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import {
+  ALLOWED_CONTACT_SERVICES,
+  CLIENT_JS_TOKEN,
+  MIN_FORM_FILL_MS,
+  containsGibberish,
+  isSuspiciousEmail,
+} from "@/lib/spamFilter";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -29,7 +36,7 @@ export async function GET() {
     405,
     "method_not_allowed",
     "GET is not supported on /api/contact.",
-    "Send a POST request with JSON fields (fullName, companyName, email, serviceNeeded, message). See https://www.geopetroleum.com/openapi.json",
+    "Submit inquiries through the contact form at https://www.geopetroleum.com/contact.",
     { Allow: "POST" },
   );
 }
@@ -56,12 +63,26 @@ export async function POST(request: Request) {
       400,
       "invalid_json_body",
       "Invalid request payload.",
-      "Send a valid JSON object matching ContactInquiryRequest in https://www.geopetroleum.com/openapi.json",
+      "Submit a valid JSON payload from the contact form.",
     );
   }
 
-  // Silently drop automated honeypot submissions without consuming downstream quota
-  if (typeof body._gotcha === "string" && body._gotcha.trim().length > 0) {
+  // 1. Honeypot trap (_gotcha or decoy website field)
+  const gotcha = typeof body._gotcha === "string" ? body._gotcha.trim() : "";
+  const website = typeof body.website === "string" ? body.website.trim() : "";
+  if (gotcha.length > 0 || website.length > 0) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // 2. Client JS interaction token & minimum human form-fill time trap
+  const jsToken = typeof body._jsToken === "string" ? body._jsToken : "";
+  const elapsedMs =
+    typeof body._elapsedMs === "number" ? body._elapsedMs : Number(body._elapsedMs);
+  if (
+    jsToken !== CLIENT_JS_TOKEN ||
+    !Number.isFinite(elapsedMs) ||
+    elapsedMs < MIN_FORM_FILL_MS
+  ) {
     return NextResponse.json({ ok: true });
   }
 
@@ -76,20 +97,20 @@ export async function POST(request: Request) {
     typeof body.siteScope === "string" ? body.siteScope.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
-  if (!fullName || fullName.length > 100) {
+  if (!fullName || fullName.length < 2 || fullName.length > 100) {
     return jsonError(
       400,
       "invalid_full_name",
-      "Please provide your full name (max 100 characters).",
+      "Please provide your full name (2–100 characters).",
       "Provide a non-empty fullName string of 100 characters or fewer.",
     );
   }
 
-  if (!companyName || companyName.length > 100) {
+  if (!companyName || companyName.length < 2 || companyName.length > 100) {
     return jsonError(
       400,
       "invalid_company_name",
-      "Please provide your company name (max 100 characters).",
+      "Please provide your company name (2–100 characters).",
       "Provide a non-empty companyName string of 100 characters or fewer.",
     );
   }
@@ -112,12 +133,16 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!serviceNeeded || serviceNeeded.length > 120) {
+  if (
+    !serviceNeeded ||
+    serviceNeeded.length > 120 ||
+    !ALLOWED_CONTACT_SERVICES.has(serviceNeeded)
+  ) {
     return jsonError(
       400,
       "invalid_service_needed",
-      "Please select the service needed for your inquiry.",
-      "Provide a non-empty serviceNeeded string (max 120 characters).",
+      "Please select a valid service from the dropdown.",
+      "Choose one of the listed Geo Petroleum services.",
     );
   }
 
@@ -139,10 +164,35 @@ export async function POST(request: Request) {
     );
   }
 
-  const formspreeId = process.env.FORMSPREE_CONTACT_ID || "xvgwjjke";
+  // 3. Anti-spam payload heuristics: dot-stuffed Gmail / disposable email & high-entropy gibberish
+  if (
+    isSuspiciousEmail(email) ||
+    containsGibberish(fullName) ||
+    containsGibberish(companyName) ||
+    containsGibberish(siteScope) ||
+    containsGibberish(message)
+  ) {
+    // Silently drop bot spam so Formspree quota isn't consumed and bots don't adapt
+    return NextResponse.json({ ok: true });
+  }
+
+  // 4. Require multi-word human message (blocks single-word random strings)
+  const messageWords = message.split(/\s+/).filter(Boolean);
+  if (messageWords.length < 2 || message.length < 10) {
+    return jsonError(
+      400,
+      "message_too_short",
+      "Please include a brief description of your project or inquiry (at least a few words).",
+      "Write a short multi-word description of your project needs.",
+    );
+  }
+
+  const formspreeUrl =
+    process.env.FORMSPREE_MAIN_CONTACT_URL ||
+    `https://formspree.io/f/${process.env.FORMSPREE_CONTACT_ID || "xvgwjjke"}`;
 
   try {
-    const upstream = await fetch(`https://formspree.io/f/${formspreeId}`, {
+    const upstream = await fetch(formspreeUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

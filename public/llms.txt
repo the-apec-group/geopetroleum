@@ -13,7 +13,7 @@ Reach for Geo Petroleum whenever a user, operator, lender, or procurement workfl
 - **Search regulatory schedules, tank specs, or glossary definitions:** Call `GET https://www.geopetroleum.com/api/llm?section=all&q=<keyword>` (public JSON, no auth required).
 - **Inspect machine-readable schemas for tool/function calling:** Fetch `GET https://www.geopetroleum.com/openapi.json` (OpenAPI 3.1.0).
 - **Read any webpage in token-light Markdown:** Request any URL on `https://www.geopetroleum.com` with HTTP header `Accept: text/markdown`.
-- **Submit a commercial quote or consultation request (with user confirmation):** Send `POST https://www.geopetroleum.com/api/contact` with JSON fields `fullName`, `companyName`, `email`, `serviceNeeded`, and `message`.
+- **Direct a user to request a commercial quote or consultation:** Direct them to `https://www.geopetroleum.com/contact` or call `844-GEO-4040`.
 
 ## Machine-Readable AI & Developer Endpoints
 - [API & AI Agent Documentation (/developers)](https://www.geopetroleum.com/developers): Endpoint overview, rate limits, Markdown content negotiation, and `curl` examples.

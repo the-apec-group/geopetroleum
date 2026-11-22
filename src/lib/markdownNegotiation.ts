@@ -117,7 +117,7 @@ Custom aboveground (AST) and underground (UST) steel storage tanks fabricated in
 - **Toll-Free Phone:** 844-GEO-4040 (+1-844-436-4040)
 - **Email:** info@geopetroleum.com
 - **Business Hours:** Monday–Friday, 8:00 AM – 5:00 PM CST (24/7 Emergency Spill Response)
-- **Programmatic Inquiry Endpoint:** \`POST https://www.geopetroleum.com/api/contact\` (documented at [/openapi.json](https://www.geopetroleum.com/openapi.json))
+- **Web Form:** [https://www.geopetroleum.com/contact](https://www.geopetroleum.com/contact)
 `,
 
   "/careers": `# Careers at Geo Petroleum — Houston, TX
@@ -149,8 +149,7 @@ Geo Petroleum provides public, unauthenticated JSON and Markdown endpoints so AI
 ## Endpoints
 1. **OpenAPI 3.1 Spec:** \`GET https://www.geopetroleum.com/openapi.json\`
 2. **Structured Knowledge API:** \`GET https://www.geopetroleum.com/api/llm?section=all&q=ul-2085\`
-3. **Contact Inquiry Submission:** \`POST https://www.geopetroleum.com/api/contact\`
-4. **LLM Context Indexes:** [https://www.geopetroleum.com/llms.txt](https://www.geopetroleum.com/llms.txt) and [https://www.geopetroleum.com/llms-full.txt](https://www.geopetroleum.com/llms-full.txt)
+3. **LLM Context Indexes:** [https://www.geopetroleum.com/llms.txt](https://www.geopetroleum.com/llms.txt) and [https://www.geopetroleum.com/llms-full.txt](https://www.geopetroleum.com/llms-full.txt)
 `,
 };
 

@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { track } from "@vercel/analytics";
 import { ChevronDown, Send, Upload } from "lucide-react";
+import { CLIENT_JS_TOKEN } from "@/lib/spamFilter";
 
 const COOLDOWN_MS = 30_000;
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -36,6 +37,11 @@ const CareersForm: React.FC = () => {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [lastSubmittedAt, setLastSubmittedAt] = useState<number>(0);
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const handleFocus = (field: string) =>
     setFocused({ ...focused, [field]: true });
@@ -93,7 +99,10 @@ const CareersForm: React.FC = () => {
     const honeypot =
       (formElement.elements.namedItem("_gotcha") as HTMLInputElement | null)
         ?.value ?? "";
-    if (honeypot) {
+    const decoyWebsite =
+      (formElement.elements.namedItem("website") as HTMLInputElement | null)
+        ?.value ?? "";
+    if (honeypot || decoyWebsite) {
       setSubmitting(false);
       return;
     }
@@ -111,6 +120,9 @@ const CareersForm: React.FC = () => {
         if (value) data.append(key, value);
       });
       if (honeypot) data.append("_gotcha", honeypot);
+      if (decoyWebsite) data.append("website", decoyWebsite);
+      data.append("_elapsedMs", String(now - mountedAtRef.current));
+      data.append("_jsToken", CLIENT_JS_TOKEN);
       if (file) data.append("resume", file);
 
       const response = await fetch("/api/careers", {
@@ -239,14 +251,28 @@ const CareersForm: React.FC = () => {
           className="space-y-5"
           encType="multipart/form-data"
         >
-          {/* Anti-spam Honeypot */}
-          <input
-            type="text"
-            name="_gotcha"
-            style={{ display: "none" }}
-            tabIndex={-1}
-            autoComplete="off"
-          />
+          {/* Anti-spam Honeypots (off-screen rather than display:none so headless bots don't skip them) */}
+          <div
+            aria-hidden="true"
+            className="absolute -left-[9999px] top-auto w-px h-px overflow-hidden opacity-0 pointer-events-none"
+          >
+            <label htmlFor="careers-gotcha">Leave this field blank</label>
+            <input
+              id="careers-gotcha"
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+            <label htmlFor="careers-website">Portfolio or Website URL</label>
+            <input
+              id="careers-website"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+            />
+          </div>
 
           <div className="grid sm:grid-cols-2 gap-5">
             {fields.map(
