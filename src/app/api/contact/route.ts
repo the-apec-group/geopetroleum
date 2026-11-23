@@ -189,7 +189,18 @@ export async function POST(request: Request) {
 
   const formspreeUrl =
     process.env.FORMSPREE_MAIN_CONTACT_URL ||
-    `https://formspree.io/f/${process.env.FORMSPREE_CONTACT_ID || "xvgwjjke"}`;
+    (process.env.FORMSPREE_CONTACT_ID
+      ? `https://formspree.io/f/${process.env.FORMSPREE_CONTACT_ID}`
+      : "");
+
+  if (!formspreeUrl) {
+    return jsonError(
+      503,
+      "contact_service_unconfigured",
+      "Contact submission service is temporarily unavailable. Please call 844-GEO-4040.",
+      "Configure FORMSPREE_MAIN_CONTACT_URL in server environment variables.",
+    );
+  }
 
   try {
     const upstream = await fetch(formspreeUrl, {
