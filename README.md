@@ -64,3 +64,14 @@ npm run start
 ## Deployment
 
 Deployed on **Vercel**. Pushing or merging to `main` triggers an automated production build (`next build`).
+---
+
+## Enterprise Handover & Emergency Continuity
+
+> **Bus Factor = 1 Continuity Appendix** — Preserved original documentation above; added quick operational recovery details below for **Enterprise** (`/docs`).
+
+- **GitHub Org / Repo:** https://github.com/the-apec-group/geopetroleum (Branch: `main`)
+- **Hosting / Rollback:** Deployed on Vercel (`graphics02s-projects`). To roll back a bad release immediately, use **Enterprise → Overview → Vercel Deployment Radar → Rollback** or **Vercel → Deployments → Instant Rollback**.
+- **Admin Logins:** Check **Enterprise → Admin Vault** (`/vault`) for any admin portal, database, or third-party credentials (requires the offline Vault Master Passphrase).
+- **Uptime & Security:** Monitored automatically via **Enterprise → Traffic & Security** (`/security`) and **Incidents** (`/incidents`).
+- **Additional Env Var Keys Detected in Code (Values stored in Vercel / `.env.local`):** `FORMSPREE_CAREERS_ID`, `FORMSPREE_CONTACT_ID`
