@@ -11,10 +11,11 @@ import ECSSchema from "@/components/schema/ECSSchema";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title:
-    "Environmental Compliance Solutions in Houston, TX | EPA & TCEQ Consulting",
+  title: {
+    absolute: "TCEQ & EPA Environmental Compliance TX | Geo Petroleum",
+  },
   description:
-    "Geo Petroleum provides environmental compliance solutions across Houston and Texas — including TCEQ & EPA permitting, tank testing, spill prevention, and site remediation for fuel retailers, industrial operators, and municipalities.",
+    "Environmental compliance across Houston and Texas: TCEQ & EPA permitting, UST/AST tank testing, SPCC spill prevention, and site remediation services.",
   keywords: [
     "Environmental Compliance Solutions",
     "Environmental Consulting Houston TX",

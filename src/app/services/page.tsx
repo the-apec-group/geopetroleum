@@ -9,10 +9,11 @@ import ServicesSchema from "@/components/schema/ServicesSchema";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title:
-    "Petroleum & Environmental Services in Houston, TX | Compliance, Tanks & Canopies",
+  title: {
+    absolute: "Petroleum & Environmental Services Houston | Geo Petroleum",
+  },
   description:
-    "Geo Petroleum delivers comprehensive petroleum and environmental services across Houston and Texas — including environmental risk assessments, TCEQ compliance, canopy imaging, and custom fuel tank manufacturing.",
+    "Turnkey petroleum and environmental services across Houston and Texas: Phase I & II ESAs, TCEQ compliance, canopy imaging, and fuel tank manufacturing.",
   keywords: [
     "Petroleum Services in Texas",
     "Environmental Services Houston TX",

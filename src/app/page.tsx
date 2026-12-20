@@ -13,11 +13,10 @@ import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Geo Petroleum | Environmental & Petroleum Solutions in Houston, TX",
+    absolute: "Geo Petroleum | Environmental & Fuel Solutions Houston",
   },
   description:
-    "Geo Petroleum delivers environmental compliance, fuel tank manufacturing, and custom canopy solutions across Houston and Texas. Trusted by fuel retailers, fleets, and municipalities for 35+ years.",
+    "Geo Petroleum delivers TCEQ environmental compliance, UL-listed fuel tank manufacturing, and custom canopy solutions across Houston and Texas.",
   keywords: [
     "Environmental Services in Houston TX",
     "Petroleum Services in Texas",

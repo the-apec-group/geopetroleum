@@ -3,9 +3,11 @@ import Link from "next/link";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Geo Petroleum API & AI Agent Documentation | Knowledge Corpus & OpenAPI",
+  title: {
+    absolute: "API & AI Agent Docs (/api/llm) | Geo Petroleum",
+  },
   description:
-    "Developer and AI agent documentation for Geo Petroleum's public Knowledge API (/api/llm), OpenAPI 3.1 specification (/openapi.json), Markdown content negotiation, and llms.txt corpus.",
+    "Developer and AI agent docs for Geo Petroleum's public Knowledge API (/api/llm), OpenAPI 3.1 spec (/openapi.json), and llms.txt corpus.",
   alternates: {
     canonical: "https://www.geopetroleum.com/developers",
   },

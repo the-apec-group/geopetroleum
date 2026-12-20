@@ -11,10 +11,11 @@ import ERASchema from "@/components/schema/ERASchema";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title:
-    "Environmental Risk Assessment in Houston, TX | Phase I & II ESA Experts",
+  title: {
+    absolute: "Environmental Risk Assessment Houston | Geo Petroleum",
+  },
   description:
-    "Geo Petroleum provides environmental risk assessments across Houston and Texas — including Phase I & II ESAs, soil and groundwater testing, tank evaluations, and TCEQ compliance reporting.",
+    "Phase I & II Environmental Site Assessments (ESAs), soil and groundwater testing, UST/AST evaluations, and TCEQ compliance reporting across Texas.",
   keywords: [
     "Environmental Risk Assessment Houston TX",
     "Phase I Environmental Site Assessment Texas",

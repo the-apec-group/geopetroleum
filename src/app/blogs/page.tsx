@@ -10,9 +10,11 @@ import BlogsSchema from "@/components/schema/BlogsSchema";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Insights & Updates on Environmental & Petroleum Solutions",
+  title: {
+    absolute: "Petroleum & Environmental Insights Blog | Geo Petroleum",
+  },
   description:
-    "Explore the Geo Petroleum Blog for expert articles on environmental compliance, tank manufacturing, canopy imaging, and fuel system innovations across Houston and Texas.",
+    "Expert articles on TCEQ environmental compliance, UL-listed fuel tank manufacturing, canopy imaging, and fueling system innovations across Texas.",
   keywords: [
     "Geo Petroleum Blog",
     "Petroleum Industry Insights",

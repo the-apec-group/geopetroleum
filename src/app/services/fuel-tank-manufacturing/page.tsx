@@ -11,10 +11,11 @@ import FTMSchema from "@/components/schema/FTMSchema";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title:
-    "UL-Listed Fuel Tank Manufacturing & Installation in Houston, TX | UL-142 & UL-2085",
+  title: {
+    absolute: "UL-142 & UL-2085 Fuel Tank Manufacturing | Geo Petroleum",
+  },
   description:
-    "Custom UL-142, UL-2085 STI Fireguard®, Flameshield®, and STI-P3® aboveground & underground fuel storage tanks fabricated in Houston by Metal Products USA and turnkey installed to EPA & TCEQ standards by Geo Petroleum.",
+    "Custom UL-142, UL-2085 Fireguard, Flameshield, and STI-P3 aboveground and underground fuel tanks fabricated and installed to EPA & TCEQ standards.",
   keywords: [
     "Fuel Tank Manufacturing Houston TX",
     "UL 142 Aboveground Storage Tanks Texas",

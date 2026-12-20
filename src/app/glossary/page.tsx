@@ -5,10 +5,11 @@ import GlossaryClient from "@/components/sections/glossary/GlossaryClient";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 
 export const metadata: Metadata = {
-  title:
-    "Petroleum & Environmental Compliance Glossary (UST, AST, TCEQ, SPCC)",
+  title: {
+    absolute: "Petroleum & TCEQ Compliance Glossary | Geo Petroleum",
+  },
   description:
-    "Comprehensive technical glossary of Texas petroleum and environmental compliance terms: UST, AST, TCEQ TAC Chapter 334, SPCC Plan, UL 142, UL 2085, Fireguard, Phase I & II ESA, Stage I/II Vapor Recovery, and ATG.",
+    "Technical glossary of Texas petroleum and environmental terms: UST, AST, TCEQ Chapter 334, SPCC Plan, UL 142, UL 2085 Fireguard, and Phase I/II ESA.",
   keywords: [
     "UST definition",
     "AST fuel tank definition",
