@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { reportToEnterpriseIntake } from "@/lib/enterpriseIntake";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import {
   ALLOWED_CONTACT_SERVICES,
@@ -67,10 +68,36 @@ export async function POST(request: Request) {
     );
   }
 
+  const formspreeUrl =
+    process.env.FORMSPREE_MAIN_CONTACT_URL ||
+    (process.env.FORMSPREE_CONTACT_ID
+      ? `https://formspree.io/f/${process.env.FORMSPREE_CONTACT_ID}`
+      : "");
+  const userAgent = request.headers.get("user-agent") || null;
+
+  const cleanStr = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
   // 1. Honeypot trap (_gotcha or decoy website field)
-  const gotcha = typeof body._gotcha === "string" ? body._gotcha.trim() : "";
-  const website = typeof body.website === "string" ? body.website.trim() : "";
+  const gotcha = cleanStr(body._gotcha);
+  const website = cleanStr(body.website);
   if (gotcha.length > 0 || website.length > 0) {
+    await reportToEnterpriseIntake({
+      site: "geopetroleum.com",
+      formName: "contact",
+      formspreeUrl: formspreeUrl || null,
+      status: "spam",
+      spamReason: "honeypot",
+      forwardedToFormspree: false,
+      senderName: cleanStr(body.fullName) || null,
+      senderEmail: cleanStr(body.email) || null,
+      senderPhone: cleanStr(body.phone) || null,
+      company: cleanStr(body.companyName) || null,
+      subject: cleanStr(body.serviceNeeded) || null,
+      message: cleanStr(body.message) || null,
+      payload: body,
+      ipAddress: ip,
+      userAgent,
+    });
     return NextResponse.json({ ok: true });
   }
 
@@ -83,6 +110,23 @@ export async function POST(request: Request) {
     !Number.isFinite(elapsedMs) ||
     elapsedMs < MIN_FORM_FILL_MS
   ) {
+    await reportToEnterpriseIntake({
+      site: "geopetroleum.com",
+      formName: "contact",
+      formspreeUrl: formspreeUrl || null,
+      status: "spam",
+      spamReason: "fast_submit_or_missing_js_token",
+      forwardedToFormspree: false,
+      senderName: cleanStr(body.fullName) || null,
+      senderEmail: cleanStr(body.email) || null,
+      senderPhone: cleanStr(body.phone) || null,
+      company: cleanStr(body.companyName) || null,
+      subject: cleanStr(body.serviceNeeded) || null,
+      message: cleanStr(body.message) || null,
+      payload: body,
+      ipAddress: ip,
+      userAgent,
+    });
     return NextResponse.json({ ok: true });
   }
 
@@ -165,13 +209,38 @@ export async function POST(request: Request) {
   }
 
   // 3. Anti-spam payload heuristics: dot-stuffed Gmail / disposable email & high-entropy gibberish
-  if (
-    isSuspiciousEmail(email) ||
+  const suspiciousEmail = isSuspiciousEmail(email);
+  const gibberishPayload =
     containsGibberish(fullName) ||
     containsGibberish(companyName) ||
     containsGibberish(siteScope) ||
-    containsGibberish(message)
-  ) {
+    containsGibberish(message);
+  if (suspiciousEmail || gibberishPayload) {
+    await reportToEnterpriseIntake({
+      site: "geopetroleum.com",
+      formName: "contact",
+      formspreeUrl: formspreeUrl || null,
+      status: "spam",
+      spamReason: suspiciousEmail ? "suspicious_email" : "gibberish_payload",
+      forwardedToFormspree: false,
+      senderName: fullName,
+      senderEmail: email,
+      senderPhone: phone || null,
+      company: companyName,
+      subject: serviceNeeded,
+      message,
+      payload: {
+        fullName,
+        companyName,
+        email,
+        phone,
+        serviceNeeded,
+        siteScope,
+        message,
+      },
+      ipAddress: ip,
+      userAgent,
+    });
     // Silently drop bot spam so Formspree quota isn't consumed and bots don't adapt
     return NextResponse.json({ ok: true });
   }
@@ -186,12 +255,6 @@ export async function POST(request: Request) {
       "Write a short multi-word description of your project needs.",
     );
   }
-
-  const formspreeUrl =
-    process.env.FORMSPREE_MAIN_CONTACT_URL ||
-    (process.env.FORMSPREE_CONTACT_ID
-      ? `https://formspree.io/f/${process.env.FORMSPREE_CONTACT_ID}`
-      : "");
 
   if (!formspreeUrl) {
     return jsonError(
@@ -232,6 +295,31 @@ export async function POST(request: Request) {
         "Retry shortly or contact Geo Petroleum directly at 844-GEO-4040 / info@geopetroleum.com.",
       );
     }
+
+    await reportToEnterpriseIntake({
+      site: "geopetroleum.com",
+      formName: "contact",
+      formspreeUrl,
+      status: "clean",
+      forwardedToFormspree: true,
+      senderName: fullName,
+      senderEmail: email,
+      senderPhone: phone || null,
+      company: companyName,
+      subject: serviceNeeded,
+      message,
+      payload: {
+        fullName,
+        companyName,
+        email,
+        phone,
+        serviceNeeded,
+        siteScope,
+        message,
+      },
+      ipAddress: ip,
+      userAgent,
+    });
 
     return NextResponse.json({ ok: true });
   } catch {

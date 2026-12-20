@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { reportToEnterpriseIntake } from "@/lib/enterpriseIntake";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import {
   CLIENT_JS_TOKEN,
@@ -110,10 +111,39 @@ export async function POST(request: Request) {
     );
   }
 
+  const formspreeUrl =
+    process.env.FORMSPREE_CAREERS_URL ||
+    `https://formspree.io/f/${process.env.FORMSPREE_CAREERS_ID || "xeopjgpz"}?ajax=true`;
+  const userAgent = request.headers.get("user-agent") || null;
+
+  const rawFields = {
+    fullName: String(incoming.get("fullName") ?? "").trim(),
+    email: String(incoming.get("email") ?? "").trim(),
+    phone: String(incoming.get("phone") ?? "").trim(),
+    positionInterest: String(incoming.get("positionInterest") ?? "").trim(),
+    message: String(incoming.get("message") ?? "").trim(),
+  };
+
   // 1. Honeypot trap (_gotcha or decoy website field)
   const gotcha = String(incoming.get("_gotcha") ?? "").trim();
   const website = String(incoming.get("website") ?? "").trim();
   if (gotcha.length > 0 || website.length > 0) {
+    await reportToEnterpriseIntake({
+      site: "geopetroleum.com",
+      formName: "careers",
+      formspreeUrl,
+      status: "spam",
+      spamReason: "honeypot",
+      forwardedToFormspree: false,
+      senderName: rawFields.fullName || null,
+      senderEmail: rawFields.email || null,
+      senderPhone: rawFields.phone || null,
+      subject: rawFields.positionInterest || null,
+      message: rawFields.message || null,
+      payload: rawFields,
+      ipAddress: ip,
+      userAgent,
+    });
     return NextResponse.json({ ok: true });
   }
 
@@ -125,6 +155,22 @@ export async function POST(request: Request) {
     !Number.isFinite(elapsedMs) ||
     elapsedMs < MIN_FORM_FILL_MS
   ) {
+    await reportToEnterpriseIntake({
+      site: "geopetroleum.com",
+      formName: "careers",
+      formspreeUrl,
+      status: "spam",
+      spamReason: "fast_submit_or_missing_js_token",
+      forwardedToFormspree: false,
+      senderName: rawFields.fullName || null,
+      senderEmail: rawFields.email || null,
+      senderPhone: rawFields.phone || null,
+      subject: rawFields.positionInterest || null,
+      message: rawFields.message || null,
+      payload: rawFields,
+      ipAddress: ip,
+      userAgent,
+    });
     return NextResponse.json({ ok: true });
   }
 
@@ -181,12 +227,28 @@ export async function POST(request: Request) {
   }
 
   // 3. Anti-spam payload heuristics: dot-stuffed Gmail / disposable email & high-entropy gibberish
-  if (
-    isSuspiciousEmail(email) ||
+  const suspiciousEmail = isSuspiciousEmail(email);
+  const gibberishPayload =
     containsGibberish(fullName) ||
     containsGibberish(positionInterest) ||
-    containsGibberish(message)
-  ) {
+    containsGibberish(message);
+  if (suspiciousEmail || gibberishPayload) {
+    await reportToEnterpriseIntake({
+      site: "geopetroleum.com",
+      formName: "careers",
+      formspreeUrl,
+      status: "spam",
+      spamReason: suspiciousEmail ? "suspicious_email" : "gibberish_payload",
+      forwardedToFormspree: false,
+      senderName: fullName,
+      senderEmail: email,
+      senderPhone: phone || null,
+      subject: positionInterest || null,
+      message,
+      payload: { fullName, email, phone, positionInterest, message },
+      ipAddress: ip,
+      userAgent,
+    });
     return NextResponse.json({ ok: true });
   }
 
@@ -248,9 +310,10 @@ export async function POST(request: Request) {
     outbound.append("resume", resumeEntry, resumeEntry.name);
   }
 
-  const formspreeUrl =
-    process.env.FORMSPREE_CAREERS_URL ||
-    `https://formspree.io/f/${process.env.FORMSPREE_CAREERS_ID || "xeopjgpz"}?ajax=true`;
+  const resumeMeta =
+    resumeEntry instanceof File && resumeEntry.size > 0
+      ? { resumeFileName: resumeEntry.name, resumeSizeBytes: resumeEntry.size }
+      : {};
 
   try {
     const upstream = await fetch(formspreeUrl, {
@@ -273,6 +336,29 @@ export async function POST(request: Request) {
         "Retry shortly or email your resume to info@geopetroleum.com.",
       );
     }
+
+    await reportToEnterpriseIntake({
+      site: "geopetroleum.com",
+      formName: "careers",
+      formspreeUrl,
+      status: "clean",
+      forwardedToFormspree: true,
+      senderName: fullName,
+      senderEmail: email,
+      senderPhone: phone || null,
+      subject: positionInterest || null,
+      message,
+      payload: {
+        fullName,
+        email,
+        phone,
+        positionInterest,
+        message,
+        ...resumeMeta,
+      },
+      ipAddress: ip,
+      userAgent,
+    });
 
     return NextResponse.json({ ok: true });
   } catch {
