@@ -23,11 +23,11 @@ const openSans = Open_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.geopetroleum.com"),
   title: {
-    default: "Geo Petroleum | Environmental & Petroleum Solutions in Houston, TX",
+    default: "Geo Petroleum | Environmental & Fuel Solutions Houston",
     template: "%s | Geo Petroleum",
   },
   description:
-    "Geo Petroleum delivers environmental risk assessments, TCEQ compliance solutions, UL-certified fuel tank manufacturing, and custom gas station canopy imaging across Houston, Texas, and the Southeast.",
+    "Geo Petroleum delivers TCEQ environmental compliance, UL-listed fuel tank manufacturing, and gas station canopy imaging across Houston and Texas.",
   icons: {
     icon: [
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },

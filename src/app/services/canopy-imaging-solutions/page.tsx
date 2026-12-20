@@ -10,10 +10,11 @@ import CISSchema from "@/components/schema/CISSchema";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title:
-    "Canopy Imaging Solutions in Houston, TX | Gas Station Branding & Design",
+  title: {
+    absolute: "Canopy Imaging Solutions Houston, TX | Geo Petroleum",
+  },
   description:
-    "Geo Petroleum designs, fabricates, and installs custom fuel station canopies across Houston, Texas, and the Southeast. Enhance brand visibility, safety, and curb appeal with our durable, weather-resistant canopy imaging solutions.",
+    "Geo Petroleum designs, fabricates, and installs custom gas station canopies across Houston and Texas—enhancing brand visibility, lighting, and safety.",
   keywords: [
     "Canopy Imaging Solutions",
     "Gas Station Canopy Design",

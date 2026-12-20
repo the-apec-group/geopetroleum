@@ -9,9 +9,11 @@ import ContactSchema from "@/components/schema/ContactSchema";
 import BreadcrumbSchema from "@/components/schema/BreadcrumbSchema";
 
 export const metadata: Metadata = {
-  title: "Contact Geo Petroleum | Environmental & Petroleum Experts in Houston, TX",
+  title: {
+    absolute: "Contact Geo Petroleum | Houston, TX Petroleum Experts",
+  },
   description:
-    "Get in touch with Geo Petroleum for environmental compliance, risk assessments, canopy imaging, and tank manufacturing across Houston, Texas, and the Southeast.",
+    "Contact Geo Petroleum for TCEQ environmental compliance, Phase I & II ESAs, canopy imaging, and UL-listed fuel tank manufacturing in Houston, TX.",
   keywords: [
     "Contact Geo Petroleum",
     "Petroleum Services Houston TX",

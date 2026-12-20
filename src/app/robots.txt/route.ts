@@ -4,7 +4,7 @@ export async function GET() {
   const content = `User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /_next/
+Disallow: /_next/static/media/*.map
 
 # Explicit AI & Answer Engine Crawler Access (GEO / AEO)
 User-agent: GPTBot
